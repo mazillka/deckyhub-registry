@@ -4,6 +4,10 @@ Read [README.md](README.md) for the registry format, validation, branching and p
 
 Repository skills live only in `.agents/skills/`; `.claude/skills` is a symlink to it for Claude Code (on Windows, run `git config core.symlinks true` before checking out). Edit them there; apply a skill when it is relevant to the task. For multi-file changes use `plan-then-implement`: plan with the strongest model, implement with a cheaper one.
 
+## User choice
+
+**The user decides** (the [user-choice skill](.agents/skills/user-choice/SKILL.md)): checks report signs, never verdicts, and every install or update says what, from where and at what risk. Follow it before changing badges, warnings, checks, confirmations or update sources.
+
 ## Branches and releases
 
 The `branches` skill has the shared branch strategy; this repo adds:
