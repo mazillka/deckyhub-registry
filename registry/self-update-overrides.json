@@ -1,0 +1,7 @@
+{
+ "exclude": {
+  "davnozdu/Decky-FrameGen-Hub": "The code the detector followed fetches the upscaler packages it manages; replacing the plugin itself isn't shown.",
+  "sauliiin/Jedi-LSFG-VK": "The code the detector followed unpacks the renderer it installs; replacing the plugin itself isn't shown."
+ },
+ "include": {}
+}
