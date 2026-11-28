@@ -12,6 +12,8 @@ It also writes stats.json for the catalog page, per plugin:
 - downloads: all-time, summed over the plugin ZIPs (the entry's asset filter) of every
   release. GitHub counts every download of a file, from DeckyHub, Decky, a browser...
 - stars: the repo's GitHub stars.
+- created: when the GitHub repository was created (DeckyHub marks a new one). For a fork it's the fork's own date.
+  It says how old the repository is, not the code in it.
 - updated: when the release DeckyHub shows (newest stable, else newest pre-release) came out.
 - root: whether that release's plugin.json asks Decky to run it as root.
 - fork: the owner/name a repo was forked from, for repos that are forks (missing otherwise):
@@ -279,7 +281,7 @@ def warnings_of(entry: dict, release: dict | None, audits: dict) -> list[str]:
     return audits.get((entry["repo"].casefold(), release.get("tag_name"))) or []
 
 
-def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False) -> dict:
+def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False, created: str | None = None) -> dict:
     channels = channel_releases(entry, releases)
     shown = channels["stable"] or channels["prerelease"]
     assets = matching_assets(entry, shown) if shown else []
@@ -294,6 +296,8 @@ def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset
         stats["fork"] = fork
     if rust:
         stats["rust"] = True
+    if created:
+        stats["created"] = created
     if store:
         stats["store"] = store
     if evidence := merge_ai_evidence(entry["repo"], ai):
@@ -398,7 +402,7 @@ def main() -> int:
         repo = github[entry["repo"].casefold()]
         fork = entry.get("upstream") or fork_of(repo)
         store = store_entry(entry, in_store, in_store_activity, contested, stable_versions, bool(fork))
-        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")))
+        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")), created=repo.get("created"))
 
     index = build(entries, lambda repo: github[repo.casefold()]["releases"], stats_of, version=lambda asset: plugin_version(*read(asset)))
     save_zip_cache(cache)
