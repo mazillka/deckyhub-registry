@@ -9705,6 +9705,114 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Bluetooth Speaker"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "hyrule-tracker",
+      "name": "Hyrule Tracker",
+      "description": "Track your Ocarina of Time Remake saves in Steam Deck Gaming Mode.",
+      "repo": "jv-prado/hyrule-tracker",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Hyrule Tracker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckplayer",
+      "name": "DeckSpeaker",
+      "description": "Use your Steam Deck as a Bluetooth speaker for your iPhone, controlled from the Quick Access Menu. Works without Wi-Fi.",
+      "repo": "yak3d/deckplayer",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckSpeaker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "oceanvagabond-decky-net-merge",
+      "name": "Net-Merge",
+      "description": "Split multi-connection traffic across Wi-Fi, USB tethering, and Ethernet using net-merge.",
+      "repo": "OceanVagabond/decky-net-merge",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Net-Merge"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-stream-hdr",
+      "name": "StreamHDR",
+      "description": "StreamHDR is a Decky plugin that brings BT.2020 PQ HDR streaming to Steam Remote Play.",
+      "repo": "gyuholee-dev/decky-stream-hdr",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["StreamHDR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "itsuhmedario-helixsr-decky",
+      "name": "HelixSR",
+      "description": "Install, update, apply, and live-configure HelixSR and HelixSR-Scaler entirely from SteamOS Game Mode.",
+      "repo": "ItsUhMeDario/HelixSR-Decky",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["HelixSR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-gameinfo",
+      "name": "decky-GameInfo",
+      "description": "Decky 插件：打开 Steam 商店游戏详情页时，在页面顶部插入一张可收缩的速查面板，显示四项信息： 国区实时查询史低 是否已在游戏库 含共享库 是否在 XGP 会员库 Epic 是否曾免费",
+      "repo": "jmac1990cn/Decky-Gameinfo",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["decky-GameInfo"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "hotbar-decky",
+      "name": "HotBar",
+      "description": "Use a phone as a keyboard, shortcut pad and pointer for games. Pairs with the HotBar app over the local network.",
+      "repo": "Neilfau/hotbar-decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["HotBar"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "gaming-status-decky",
+      "name": "Gaming Status",
+      "description": "Reports what you're playing to Home Assistant over MQTT, for the Gaming Status integration.",
+      "repo": "adamjthompson/Gaming-Status-Decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Gaming Status"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-git-client",
+      "name": "Git Client",
+      "description": "Commit all, Pull, Push, Sync and Reset to remote for git checkouts on the Deck, right from Game Mode.",
+      "repo": "ollidiemaus/decky-git-client",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Git Client"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "shiori-patches-deck",
+      "name": "Shiori Patches",
+      "description": "Find and install patches for your visual novels from the Shiori patch list: 18+ restorations, translations and fixes, with one-step removal.",
+      "repo": "OWCramer/shiori-patches-deck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Shiori Patches"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steam-unblock",
+      "name": "Steam Unblock",
+      "description": "Adds hosts-file overrides so the Steam store and community load on ISPs that block them.",
+      "repo": "terminhnator/steam-unblock",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Steam Unblock"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamos-update-lock",
+      "name": "SteamOS Update Lock",
+      "description": "Lucchetto per gli aggiornamenti di SteamOS (funziona anche senza Decky) + store delle versioni con changelog, upgrade e downgrade a una...",
+      "repo": "loddi-o/steamos-update-lock",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["SteamOS Update Lock"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

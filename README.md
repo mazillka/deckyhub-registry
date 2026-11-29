@@ -1190,6 +1190,18 @@ python scripts/build_decky_store.py releases.json out/store
 | Deck Stats | Game Libraries | [iwsen/deck-stats](https://github.com/iwsen/deck-stats) |
 | Replay Clips | Performance | [TomZandt/decky-replay-clips](https://github.com/TomZandt/decky-replay-clips) |
 | Bluetooth Speaker | Performance | [fotlim/decky-bt-speaker](https://github.com/fotlim/decky-bt-speaker) |
+| Hyrule Tracker | Utilities | [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) |
+| DeckSpeaker | Utilities | [yak3d/deckplayer](https://github.com/yak3d/deckplayer) |
+| Net-Merge | Utilities | [OceanVagabond/decky-net-merge](https://github.com/OceanVagabond/decky-net-merge) |
+| StreamHDR | Utilities | [gyuholee-dev/decky-stream-hdr](https://github.com/gyuholee-dev/decky-stream-hdr) |
+| HelixSR | Frame Generation | [ItsUhMeDario/HelixSR-Decky](https://github.com/ItsUhMeDario/HelixSR-Decky) |
+| decky-GameInfo | Game Libraries | [jmac1990cn/Decky-Gameinfo](https://github.com/jmac1990cn/Decky-Gameinfo) |
+| HotBar | Utilities | [Neilfau/hotbar-decky](https://github.com/Neilfau/hotbar-decky) |
+| Gaming Status | Utilities | [adamjthompson/Gaming-Status-Decky](https://github.com/adamjthompson/Gaming-Status-Decky) |
+| Git Client | Utilities | [ollidiemaus/decky-git-client](https://github.com/ollidiemaus/decky-git-client) |
+| Shiori Patches | Utilities | [OWCramer/shiori-patches-deck](https://github.com/OWCramer/shiori-patches-deck) |
+| Steam Unblock | Utilities | [terminhnator/steam-unblock](https://github.com/terminhnator/steam-unblock) |
+| SteamOS Update Lock | Utilities | [loddi-o/steamos-update-lock](https://github.com/loddi-o/steamos-update-lock) |
 
 ## Where the plugins come from
 
