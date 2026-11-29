@@ -1,0 +1,27 @@
+{
+  "plugins": {
+    "Fisch03/SDH-QuickLaunch": {
+      "source": "author",
+      "url": "https://github.com/Fisch03/SDH-QuickLaunch#readme"
+    },
+    "GedasFX/decky-cloud-save": {
+      "source": "author",
+      "url": "https://github.com/GedasFX/decky-cloud-save#readme",
+      "replacedBy": "GedasFX/decky-ludusavi"
+    },
+    "TiPSilva/egpu-switch": {
+      "source": "author",
+      "url": "https://github.com/TiPSilva/egpu-switch#readme",
+      "replacedBy": "TiPSilva/yby-egpu"
+    },
+    "leoredrum/Ai-deck": {
+      "source": "author",
+      "url": "https://github.com/leoredrum/Ai-deck#readme"
+    },
+    "safijari/steam-deck-battery-tracker": {
+      "source": "registry",
+      "url": "https://github.com/mazillka/deckyhub-registry/issues/306",
+      "replacedBy": "DeckFilter/steam-deck-battery-tracker"
+    }
+  }
+}

@@ -663,6 +663,16 @@
       "description": "Tracks battery usage over time.",
       "repo": "safijari/steam-deck-battery-tracker",
       "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Battery Tracker (Decky store)"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] },
+      "store": true
+    },
+    {
+      "id": "steam-deck-battery-tracker-deckfilter",
+      "name": "Battery Tracker",
+      "description": "Tracks battery usage over time (DeckFilter's fork, with support for more handhelds).",
+      "repo": "DeckFilter/steam-deck-battery-tracker",
+      "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Battery Tracker"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
