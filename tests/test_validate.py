@@ -208,6 +208,18 @@ class AiFilesTests(unittest.TestCase):
         self.assertEqual(validate.static_errors([{**app, "store": True}]), [])
         self.assertTrue(validate.static_errors([{**app, "store": "yes"}]))
 
+    def test_github_updates_needs_true_on_a_store_entry(self):
+        app = {"id": "a", "repo": "o/a", "detect": {"names": ["A"]}}
+        self.assertEqual(validate.static_errors([{**app, "store": True, "githubUpdates": True}]), [])
+        for bad in ({"githubUpdates": True}, {"store": True, "githubUpdates": False}):
+            self.assertTrue(validate.static_errors([{**app, **bad}]), bad)
+
+    def test_only_a_store_only_entry_skips_the_release_check(self):
+        app = {"id": "a", "repo": "o/a", "asset": {"include": [".zip"], "exclude": []}, "detect": {"names": ["A"]}, "store": True}
+        repo = {"full_name": "o/a", "releases": []}
+        self.assertEqual(validate.github_problems(app, repo)[0], [])
+        self.assertTrue(validate.github_problems({**app, "githubUpdates": True}, repo)[0])
+
     def test_ai_tools_as_commit_authors_and_in_commit_notes(self):
         def commit(number, message="Fix", name="Dev", email="dev@example.com"):
             return {"message": message, "url": f"https://github.com/o/a/commit/{number}", "author": {"name": name, "email": email}}

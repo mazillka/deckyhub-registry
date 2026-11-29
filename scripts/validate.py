@@ -51,7 +51,9 @@ def static_errors(apps: list[dict]) -> list[str]:
         if upstream is not None and (not isinstance(upstream, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", upstream) or upstream.casefold() == app["repo"].casefold()):
             errors.append(f"{app['id']}: upstream {upstream!r} must be another repo's owner/name")
         if "store" in app and app["store"] is not True:
-            errors.append(f"{app['id']}: store must be true when present (the plugin is installed from the Decky store, not from GitHub)")
+            errors.append(f"{app['id']}: store must be true when present (the Decky store lists the plugin)")
+        if "githubUpdates" in app and (app["githubUpdates"] is not True or app.get("store") is not True):
+            errors.append(f"{app['id']}: githubUpdates must be true when present, on an entry with store: true")
     return errors
 
 
@@ -291,8 +293,8 @@ def github_problems(app: dict, repo: dict | None = None) -> tuple[list[str], lis
         warnings.append(f"{label}: {app['repo']} was renamed to {repo['full_name']}; update repo")
     if repo.get("archived"):
         warnings.append(f"{label}: {repo['full_name']} is archived")
-    if app.get("store"):
-        return errors, warnings  # installed from the Decky store: its GitHub releases aren't offered, so they aren't checked
+    if app.get("store") and not app.get("githubUpdates"):
+        return errors, warnings  # store only: its GitHub releases aren't offered, so they aren't checked
     channels = channel_releases(app, repo["releases"])
     if not channels["prerelease"]:
         where = f" matching releaseTagInclude {app.get('releaseTagInclude')!r}" if app.get("releaseTagInclude") else ""
