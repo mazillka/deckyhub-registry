@@ -923,7 +923,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Offline Wiki Packs | Utilities | [Sabissimo/decky-offline-wiki-packs](https://github.com/Sabissimo/decky-offline-wiki-packs) |
 | AreUOK | Utilities | [flomonce/AreUOK-Decky-Plugin](https://github.com/flomonce/AreUOK-Decky-Plugin) |
 | Legion Go S Rumble | Controllers | [PacificSilent/decky-legion-go-s-rumble-config](https://github.com/PacificSilent/decky-legion-go-s-rumble-config) |
-| Decky Notifications | Utilities | [zany130/decky-notifications](https://github.com/zany130/decky-notifications) |
+| Decky Notifications | Utilities | [Firemoon777/decky-notifications](https://github.com/Firemoon777/decky-notifications) |
 | Decky Sbox | Utilities | [ljm625/decky-sbox](https://github.com/ljm625/decky-sbox) |
 | Custom Brightness | Game Libraries | [0xKim/decky-custom-brightness](https://github.com/0xKim/decky-custom-brightness) |
 | Family View Numpad | Controllers | [JamesDAdams/decky-family-pin-code](https://github.com/JamesDAdams/decky-family-pin-code) |

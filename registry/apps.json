@@ -7278,10 +7278,11 @@
       "id": "decky-notifications",
       "name": "Decky Notifications",
       "description": "Receive notifications from smartphone using KDE Connect Protocol",
-      "repo": "zany130/decky-notifications",
+      "repo": "Firemoon777/decky-notifications",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Notifications"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "asset": { "include": [".zip"], "exclude": ["source"] },
+      "store": true
     },
     {
       "id": "decky-sbox",
