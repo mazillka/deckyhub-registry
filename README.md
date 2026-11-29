@@ -924,6 +924,7 @@ python scripts/build_decky_store.py releases.json out/store
 | AreUOK | Utilities | [flomonce/AreUOK-Decky-Plugin](https://github.com/flomonce/AreUOK-Decky-Plugin) |
 | Legion Go S Rumble | Controllers | [PacificSilent/decky-legion-go-s-rumble-config](https://github.com/PacificSilent/decky-legion-go-s-rumble-config) |
 | Decky Notifications | Utilities | [Firemoon777/decky-notifications](https://github.com/Firemoon777/decky-notifications) |
+| Decky Notifications | Utilities | [zany130/decky-notifications](https://github.com/zany130/decky-notifications) |
 | Decky Sbox | Utilities | [ljm625/decky-sbox](https://github.com/ljm625/decky-sbox) |
 | Custom Brightness | Game Libraries | [0xKim/decky-custom-brightness](https://github.com/0xKim/decky-custom-brightness) |
 | Family View Numpad | Controllers | [JamesDAdams/decky-family-pin-code](https://github.com/JamesDAdams/decky-family-pin-code) |
@@ -1251,13 +1252,15 @@ Open a pull request against `develop` that adds one entry to [`registry/apps.jso
 | `id` | Unique, lowercase, kebab-case. |
 | `name`, `description`, `category` | What Discover shows. Reuse an existing category where one fits. |
 | `repo` | The plugin's GitHub `owner/name`. DeckyHub only ever downloads this repository's release assets. |
-| `detect.names` | The plugin's name exactly as its `plugin.json` reports it, so DeckyHub recognises it once installed. |
+| `detect.names` | The plugin's name exactly as its `plugin.json` reports it, so DeckyHub recognises it once installed. No two entries may share one: see **Two plugins with one name** below. |
 | `asset.include` / `asset.exclude` | Words that pick exactly one release ZIP. |
 | `releaseTagInclude` | Optional: only releases whose tag contains this, for repos that publish other releases too. |
 | `upstream` | Optional: the `owner/name` of the project this plugin was forked from, for a fork GitHub doesn't mark as one (the code was copied, not forked with the **Fork** button). It gets the **Fork** badge, linking to that project, like a GitHub fork. Older DeckyHub releases ignore it. |
 | `store` | Optional, `true`: the Decky store lists the plugin. Without `githubUpdates` it is **store only**: DeckyHub keeps the entry (it still shows in Discover and is recognised once installed) but offers no GitHub download, its page says to install it from the Decky store, and its GitHub releases aren't checked. Older DeckyHub releases ignore the key and keep offering the ZIP. |
 | `githubUpdates` | Optional, `true`, only with `store`: the Decky store is the default update source, and the user may choose GitHub for that plugin. Its releases are checked like any other entry's. DeckyHub releases that read `store` but not this key treat the entry as store only. |
 | `knownIssues` | Optional: known problems with the plugin itself (a release tag that doesn't match its version, a Decky Loader bug it hits...), listed in its **Manage** window: `[{"title": "...", "url": "https://..."}]`, each linking to its report. Remove one once it's fixed. Shown by DeckyHub releases after 3.2.2; older ones ignore it. |
+
+**Two plugins with one name** (usually a store plugin and a fork of it): list both, with the same `name`; DeckyHub titles them "Name by owner". The one installed from GitHub keeps the real name in `detect.names`. The store original, `"store": true`, gets `"Name (Decky store)"` there. Give each its own `description`. An installed copy is matched by the `repository` in its `package.json`, so a copy naming the original belongs to the original's entry even though the detect name differs. A fork that still names its original there is taken for the original once installed, until its author changes it.
 
 Every released DeckyHub reads this file, so keep changes additive. A change older versions can't read must bump `schemaVersion` (they reject it and keep their cached list) rather than reshape version 1.
 
