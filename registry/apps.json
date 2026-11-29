@@ -212,8 +212,7 @@
       "repo": "Hooandee/panel-de-control",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Panel de Control"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] },
-      "knownIssues": [{ "title": "Installed plugin identity could not be verified: the 0.86.1 release ZIP does not declare its GitHub repository.", "url": "https://github.com/Hooandee/panel-de-control/issues/1232" }]
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "deckyshare",
@@ -773,8 +772,7 @@
       "repo": "MoYoez/Decky-LocalSend",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Localsend"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] },
-      "knownIssues": [{ "title": "Shows an update that never sticks: its release tag v0.45 doesn't match the plugin's version 0.4.5", "url": "https://github.com/MoYoez/Decky-LocalSend/issues/3" }]
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "decky-ludusavi",
