@@ -1274,7 +1274,7 @@ CI runs on every pull request, on pushes to `main` and `develop`, and weekly bec
   ```bash
   DECKYHUB_REGISTRY=../deckyhub-registry/registry/apps.json python -m unittest tests.test_registry_schema
   ```
-- **Entries:** `scripts/validate.py` checks each entry the way DeckyHub will see it: the repository exists, each channel's newest release has exactly one ZIP matching `asset`, and that ZIP's `plugin.json` name is in `detect.names`. It warns when that ZIP's version doesn't match the release tag. It also rejects shared ids, repos and detect names, `DeckyHub` as a detect name, and a README table that doesn't match `apps.json`. `--offline` skips the GitHub checks.
+- **Entries:** `scripts/validate.py` checks each entry the way DeckyHub will see it: the repository exists, each channel's newest release has exactly one ZIP matching `asset`, and that ZIP's `plugin.json` name is in `detect.names`. It warns when that ZIP's version doesn't match the release tag, or when its `package.json` (else `plugin.json`) doesn't declare the entry's repository, which DeckyHub needs to verify the installed plugin. It also rejects shared ids, repos and detect names, `DeckyHub` as a detect name, and a README table that doesn't match `apps.json`. `--offline` skips the GitHub checks.
   ```bash
   GITHUB_TOKEN=$(gh auth token) python scripts/validate.py
   ```
