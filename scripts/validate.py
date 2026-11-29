@@ -441,7 +441,7 @@ def releases_query(repo: str, first: int, after: str | None = None) -> str:
                 f"readme: object(expression: \"HEAD:README.md\") {{ ... on Blob {{ text }} }} readmeLower: object(expression: \"HEAD:readme.md\") {{ ... on Blob {{ text }} }} "
                 f"readmeTitle: object(expression: \"HEAD:Readme.md\") {{ ... on Blob {{ text }} }} "
                 f"recentHistory: defaultBranchRef {{ target {{ ... on Commit {{ history(first: {HISTORY}) {{ nodes {{ message url author {{ name email }} }} }} }} }} }} ")
-    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description isArchived isFork stargazerCount "
+    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description createdAt isArchived isFork stargazerCount "
             # backend: where a Decky plugin keeps Rust code (rust_backend reads it with the root).
             f"backend: object(expression: \"HEAD:backend\") {{ {TREE} }} "
             f"{ai_signs}"
@@ -541,7 +541,7 @@ def fetch_github(repos: list[str], every_release: bool = False) -> dict[str, dic
                 continue
             found[repo.casefold()] = {
                 "full_name": result["nameWithOwner"], "name": result["name"], "description": result["description"],
-                "archived": result["isArchived"], "stars": result["stargazerCount"],
+                "archived": result["isArchived"], "stars": result["stargazerCount"], "created": result.get("createdAt"),
                 # AI-assistant files on the default branch (see AI_FILES) and AI wording in
                 # its README (AI_README): [] when none.
                 "ai": ai_files(result),

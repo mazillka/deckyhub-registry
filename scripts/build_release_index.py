@@ -12,6 +12,8 @@ It also writes stats.json for the catalog page, per plugin:
 - downloads: all-time, summed over the plugin ZIPs (the entry's asset filter) of every
   release. GitHub counts every download of a file, from DeckyHub, Decky, a browser...
 - stars: the repo's GitHub stars.
+- created: when the GitHub repository was created (DeckyHub marks a new one). For a fork it's the fork's own date.
+  It says how old the repository is, not the code in it.
 - updated: when the release DeckyHub shows (newest stable, else newest pre-release) came out.
 - root: whether that release's plugin.json asks Decky to run it as root.
 - fork: the owner/name a repo was forked from, for repos that are forks (missing otherwise):
@@ -23,6 +25,10 @@ It also writes stats.json for the catalog page, per plugin:
   when there are none; no files isn't proof no AI was used.
 - rust: true when the repo ships Rust code (a Cargo.toml or rust-toolchain file at its root, or a Cargo.toml in backend/). Missing
   otherwise; it says what the plugin is written in, nothing about its quality or safety.
+- selfUpdate: how the plugin's own code updates it, missing when no updater was found (which proves nothing):
+  "own" replaces its files around Decky Loader's installer, "decky" hands the new release to that installer. From
+  registry/self-updaters.json (see scan_self_updaters.py). selfUpdateSigns: where the check matched, as "path:line"
+  on the default branch. Both are signs a check found, not a verdict on what the plugin does.
 - store: {downloads} when either Decky store lists a plugin of that name (detect names, then display
   name; the store names no repository). This keeps the larger of the two store counts, as before.
   Optional activity: {downloads, updates}, summed across the main and testing stores when either
@@ -56,6 +62,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from scan_self_updaters import OVERRIDES, RESULTS, load, marked, signs
 from validate import load_registry_apps, REGISTRY, channel_releases, fetch, fetch_github, inherited_ai, installable_releases, load_zip_cache, matching_assets, plugin_version, save_zip_cache, zip_plugin_files
 
 AUDIT_URL = "https://decky-extended-plugins.beallio.com/audit.json"
@@ -279,7 +286,7 @@ def warnings_of(entry: dict, release: dict | None, audits: dict) -> list[str]:
     return audits.get((entry["repo"].casefold(), release.get("tag_name"))) or []
 
 
-def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False) -> dict:
+def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False, created: str | None = None, self_update: str | None = None, self_update_signs: list[str] | None = None) -> dict:
     channels = channel_releases(entry, releases)
     shown = channels["stable"] or channels["prerelease"]
     assets = matching_assets(entry, shown) if shown else []
@@ -294,6 +301,12 @@ def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset
         stats["fork"] = fork
     if rust:
         stats["rust"] = True
+    if self_update:
+        stats["selfUpdate"] = self_update
+        if self_update_signs:
+            stats["selfUpdateSigns"] = self_update_signs
+    if created:
+        stats["created"] = created
     if store:
         stats["store"] = store
     if evidence := merge_ai_evidence(entry["repo"], ai):
@@ -393,12 +406,16 @@ def main() -> int:
     files = functools.lru_cache(maxsize=None)(lambda url, size: zip_plugin_files({"browser_download_url": url, "size": size}))
     read = lambda asset: files(asset["browser_download_url"], asset["size"])  # noqa: E731
 
+    # What was found in each plugin's code and reviewed: registry/self-updaters.json with the overrides on top.
+    updaters = marked(load(RESULTS), load(OVERRIDES))
+    matched = signs(load(RESULTS), load(OVERRIDES))
+
     def stats_of(entry: dict, releases: list[dict]) -> dict:
         """One plugin's stats.json entry, from everything fetched above."""
         repo = github[entry["repo"].casefold()]
         fork = entry.get("upstream") or fork_of(repo)
         store = store_entry(entry, in_store, in_store_activity, contested, stable_versions, bool(fork))
-        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")))
+        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")), created=repo.get("created"), self_update=updaters.get(entry["repo"].casefold()), self_update_signs=matched.get(entry["repo"].casefold()))
 
     index = build(entries, lambda repo: github[repo.casefold()]["releases"], stats_of, version=lambda asset: plugin_version(*read(asset)))
     save_zip_cache(cache)

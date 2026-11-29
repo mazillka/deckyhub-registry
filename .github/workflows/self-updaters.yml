@@ -1,0 +1,61 @@
+name: Self-updaters
+
+# Daily: scripts/scan_self_updaters.py reads the repositories that changed since the last run, looks for their own
+# updaters (scripts/self_update.py) and, when what it finds changes, opens a pull request against develop with the
+# evidence for review. Never merges, so no plugin is marked before a person has seen why. Skips the run while an
+# earlier one is still open.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 4 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+  # To start CI on the new branch: a PR opened with this token doesn't trigger it.
+  actions: write
+
+concurrency:
+  group: self-updaters
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+      - id: open
+        run: echo "count=$(gh pr list --state open --search 'head:self-updaters/' --json number --jq length)" >> "$GITHUB_OUTPUT"
+      # Which commit of each repository was read last, and what it showed.
+      - if: steps.open.outputs.count == '0'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .self-updater-state.json
+          key: self-updaters-${{ github.run_id }}
+          restore-keys: self-updaters-
+      - if: steps.open.outputs.count == '0'
+        run: |
+          set -o pipefail
+          python3 scripts/scan_self_updaters.py --state .self-updater-state.json | tee "$RUNNER_TEMP/found.txt"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.open.outputs.count == '0'
+        run: |
+          git diff --quiet -- registry/self-updaters.json && { echo "No mark changed."; exit 0; }
+          branch="self-updaters/$(date -u +%Y-%m-%d-%H%M)"
+          git switch -c "$branch"
+          git add registry/self-updaters.json
+          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qm "chore: update the self-updater marks"
+          git push -q origin "$branch"
+          {
+            echo "What \`scripts/scan_self_updaters.py\` found since the last run. The detector reads source from each default branch and can be wrong both ways."
+            echo
+            echo "**Review each line before merging:** does the code it points at update the plugin itself, not a game, add-on or tool it manages? If it's wrong, add the plugin to \`exclude\` in \`registry/self-update-overrides.json\` with the reason."
+            echo
+            cat "$RUNNER_TEMP/found.txt"
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base develop --head "$branch" --title "chore: update the self-updater marks ($(date -u +%Y-%m-%d))" --body-file "$RUNNER_TEMP/body.md"
+          gh workflow run ci.yml --ref "$branch"

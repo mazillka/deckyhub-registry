@@ -189,6 +189,18 @@ class BuildReleaseIndexTests(unittest.TestCase):
         self.assertIs(plugin_stats(entry(), history, stars=lambda repo: 0, manifest=lambda asset: {}, rust=True)["rust"], True)
         self.assertNotIn("rust", plugin_stats(entry(), history, stars=lambda repo: 0, manifest=lambda asset: {}))
 
+    def test_stats_say_when_the_repository_was_created_if_github_told(self):
+        history = [release("v1", 1, [("plugin.zip", 5)])]
+        facts = {"stars": lambda repo: 0, "manifest": lambda asset: {}}
+        self.assertEqual(plugin_stats(entry(), history, created="2026-11-28T12:52:40Z", **facts)["created"], "2026-11-28T12:52:40Z")
+        self.assertNotIn("created", plugin_stats(entry(), history, **facts))
+
+    def test_stats_say_how_a_plugin_updates_itself_only_when_found(self):
+        facts = {"stars": lambda repo: 0, "manifest": lambda asset: {}}
+        history = [release("v1", 1, [("plugin.zip", 5)])]
+        self.assertEqual(plugin_stats(entry(), history, self_update="own", **facts)["selfUpdate"], "own")
+        self.assertNotIn("selfUpdate", plugin_stats(entry(), history, **facts))
+
     def test_a_project_formed_from_an_ai_made_one_inherits_its_evidence(self):
         nothing = lambda name: None  # noqa: E731
         parent = {"full_name": "Orig/A", "ai": ["CLAUDE.md", "AGENTS.md"]}

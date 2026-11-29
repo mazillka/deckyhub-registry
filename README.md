@@ -6,7 +6,7 @@
 
 [![Support Development & Maintenance](https://img.shields.io/badge/Support_Development_%26_Maintenance-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/mazillka)
 
-**The list of Steam Deck plugins that [DeckyHub](https://github.com/mazillka/deckyhub-plugin) shows on Discover.**
+**The list of Decky plugins that [DeckyHub](https://github.com/mazillka/deckyhub-plugin) shows on Discover, with the release data, stats and safety checks that go with it.**
 
 English · [Українська](README.uk.md)
 
@@ -26,19 +26,41 @@ English · [Українська](README.uk.md)
 > [!CAUTION]
 > **DeckyHub only fetches releases from their authors' GitHub repositories. It doesn't make, review or vouch for these plugins and isn't responsible for anything they do to your device or data. Install at your own risk.**
 
-## Installing DeckyHub
+## Start here
 
-New to DeckyHub? The [installation guide](https://github.com/mazillka/deckyhub-plugin#installing-deckyhub) covers the Desktop Mode installer and the options available when Decky Loader is already installed. The Desktop Mode installer explains each step and shows progress as it installs.
+| I want to… | Go to |
+| --- | --- |
+| Install DeckyHub | The [installation guide](https://github.com/mazillka/deckyhub-plugin#installing-deckyhub): a Desktop Mode installer that explains each step, plus options for when Decky Loader is already installed |
+| Browse the plugins | The [catalog](https://deckyhub.com/plugins/), or the [Repositories](#repositories) table |
+| Suggest or add a plugin | [Adding a plugin](#adding-a-plugin) |
+| Remove my plugin, or send people to the Decky store | [Taking a plugin off DeckyHub](#taking-a-plugin-off-deckyhub-or-sending-it-to-the-decky-store) |
+| Read the published data | [DATA.md](DATA.md): every file, who reads it and its schema |
+| Work on the scripts | [Development](#development) |
+| Run my own list | [Your own registry](#your-own-registry) |
+
+This repository is for DeckyHub's users, for plugin authors who want their plugin listed, and for anyone who reads its data. It has no app of its own: GitHub Actions workflows turn one hand-editable file, [`registry/apps.json`](registry/apps.json), into the data that DeckyHub, [deckyhub.com](https://deckyhub.com/) and the [browser extension](https://github.com/mazillka/deckyhub-ext) read.
 
 ## How it works
 
-DeckyHub downloads [`registry/apps.json`](registry/apps.json) every time it starts and keeps the last good copy for offline use. A change shipped to `main` reaches every installed DeckyHub on its next restart, with no DeckyHub release needed. Each change to the file is also published as a [release](https://github.com/mazillka/deckyhub-registry/releases) with notes on what changed ([registry-release workflow](.github/workflows/registry-release.yml)): DeckyHub 3.1.0 and newer read `apps.json` from the newest one first and fall back to `main`'s file, which older releases read directly. A stable release with plugin changes is also announced on Telegram when the `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` repository secrets are set (`scripts/telegram_post.py`); without them the step only prints the message.
+- [The plugin list](#the-plugin-list) · [Release index](#release-index) · [Catalog stats and badges](#catalog-stats-and-badges)
+- [Virus scans](#virus-scans) · [DeckyHub's own audit](#deckyhubs-own-audit) · [MetaDefender and VirusTotal](#metadefender-and-virustotal)
+- [Finding new plugins](#finding-new-plugins)
+
+### The plugin list
+
+DeckyHub downloads [`registry/apps.json`](registry/apps.json) every time it starts and keeps the last good copy for offline use. A change shipped to `main` reaches every installed DeckyHub on its next restart, with no DeckyHub release needed.
+
+Each change to the file is also published as a [release](https://github.com/mazillka/deckyhub-registry/releases) with notes on what changed ([registry-release workflow](.github/workflows/registry-release.yml)): DeckyHub 3.1.0 and newer read `apps.json` from the newest one first and fall back to `main`'s file, which older releases read directly. A stable release with plugin changes is also announced on Telegram when the `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` repository secrets are set (`scripts/telegram_post.py`); without them the step only prints the message.
 
 Testers can see changes before they ship: the opt-in **Registry Channel: Pre-release**, in DeckyHub's own **Manage** window (Quick Access → DeckyHub → **Manage**), reads `develop` instead (the newest registry release, pre-releases included, else `develop`'s file), both its `registry/apps.json` and a release index the same workflow publishes on the `release-index-develop` branch (copied from `main`'s when the two branches match). It falls back to `main`'s files when `develop`'s can't be read. **Stable** is the default.
+
+### Release index
 
 DeckyHub also reads every listed plugin's recent releases from one file (its 5 newest installable releases, plus the newest stable one if that's older), so it doesn't spend a GitHub API call per plugin (60 an hour without a token). The [release-index workflow](.github/workflows/release-index.yml) runs [`scripts/build_release_index.py`](scripts/build_release_index.py) every hour and whenever `apps.json` changes, and publishes `releases.json` on the [`release-index`](https://github.com/mazillka/deckyhub-registry/tree/release-index) branch. A new release can take up to an hour to show up in DeckyHub.
 
 Each channel's newest release in `releases.json` also says which version its ZIP installs as (`pluginVersion`: its `plugin.json`'s version, else its `package.json`'s). DeckyHub compares the installed plugin with that, not with the tag, so a plugin tagged `v0.45` that calls itself `0.4.5` isn't shown an update forever. `validate.py` warns about every such mismatch, so its author can be asked to make the tag and the version match.
+
+### Catalog stats and badges
 
 The same job writes `stats.json` for the [catalog](https://deckyhub.com/plugins/), which shows these on each card and can sort by them:
 
@@ -48,19 +70,39 @@ The same job writes `stats.json` for the [catalog](https://deckyhub.com/plugins/
 - **Last updated:** when the release DeckyHub shows came out; over a year ago reads **No release in a year**.
 - **Fork:** the repository is a fork; the catalog says of what. Discovery lists a fork only while it's the active one: its original is archived, gone, or hasn't released since.
 - **Runs as root:** that release's `plugin.json` has `"root"` in its `flags`, so Decky Loader runs the plugin's backend as the `root` user. It can then read and change anything on the Deck: system files, other plugins, your data. Plenty of plugins need that for real reasons (fan and power control, drivers, VPNs, system settings), so it isn't a red flag by itself, but a bug or a malicious update can do far more harm.
+- **Self-update signs:** a check of the source found signs that the plugin can update itself: replacing its files around Decky Loader's installer, or handing a new release to that installer. They are signs, not proof of what it does; `selfUpdateSigns` says where each matched. Scans and warnings cover only the release they looked at, not what it fetches later. [`self-updaters.yml`](.github/workflows/self-updaters.yml) reads changed repositories daily ([`scan_self_updaters.py`](scripts/scan_self_updaters.py), rules in [`self_update.py`](scripts/self_update.py)) and opens a pull request with the file and line behind each new mark; nothing is published until it's merged. Fix a wrong or missing mark in [`self-update-overrides.json`](registry/self-update-overrides.json). The detector reads source on the default branch, not the release ZIP, and misses updaters it can't recognise, so **no mark doesn't mean no updater**.
 - **AI:** the repository has files that set it up for AI coding assistants on its default branch (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.claude/`, `.cursor/`, `.github/copilot-instructions.md` and similar; `AI_FILES` in `validate.py`), its README says it's made with AI ("vibe-coded", "100% AI", "built with Claude Code", "written with the help of an AI assistant" and similar; `AI_README` in `validate.py`, not counting a negation like "not vibe-coded"), or one of the latest 100 default-branch commits was written, co-written (`Co-authored-by`) or signed ("Generated with Claude Code") by an AI tool: Claude, Codex, GitHub Copilot, Cursor, Aider, Devin, Jules or Amp, recognised by the tool's own email address (`AI_IDENTITIES` in `validate.py`). A plugin formed from another project (the entry's `upstream`, else the repository GitHub says it was forked from, but not a template) also shows that project's evidence, marked "From owner/name:". The badge's hint lists the evidence found, including commit links. A small set of reviewed commit links is kept as curated evidence after it ages out of that 100-commit window. These are signs of AI help, not proof of how much was used; no badge isn't proof no AI was used. The badge says nothing about quality or safety.
 - **Audit warnings:** what [Decky Extended Plugins' automated audit](https://decky-extended-plugins.beallio.com/audit) found in that release (matched by the ZIP's sha256, else by tag), or in a newer pre-release, that's worth a warning: **Blocked by audit** (malware or a broken archive), **Reads private data** (Steam login data, SSH keys, environment secrets), **Changes system startup** (shell profiles, `LD_PRELOAD`, kernel modules, udev rules), **Code not in its repo** (scripts or programs in the ZIP that aren't in its source), **Hidden code** (encoded or packed code), **Skips HTTPS checks**, **Runs downloaded scripts** (`curl … | sh`) and **Known vulnerabilities** (bundled libraries with published CVEs). Routine findings like `sudo`, `mount` or `systemctl` aren't shown: many plugins need them on SteamOS, and **Runs as root** already covers that. The mapping is `WARNINGS` in `build_release_index.py`. A warning isn't proof of harm and no warning isn't proof of safety. The workflow keeps one **Audit warnings** issue up to date: it's edited whenever warnings change (what's new first, then every plugin's current warnings), reopened when new ones appear and closed when nothing is flagged. If the audit site is down, the stats go out without warnings.
 
-Every plugin ZIP DeckyHub can install is also scanned for viruses with [ClamAV](https://www.clamav.net/), and the files inside it with [YARA](https://virustotal.github.io/yara/) and [YARA Forge](https://github.com/YARAHQ/yara-forge)'s core rules (its set tuned for few false positives, with many rules for Linux malware), DeckyHub's own releases included. The [virus-scan workflow](.github/workflows/virus-scan.yml) runs [`scripts/virus_scan.py`](scripts/virus_scan.py) every 3 hours, right after the release index picks up a new release (so a new version doesn't wait for the schedule, which GitHub sometimes skips), and on every push to `develop` or `main` that changes the scanner, over both branches' `releases.json`: it downloads each ZIP it has no report for (every plugin's Stable and Pre-release channel releases first, then older pre-releases and stable versions, a few GB per run), scans it with that day's ClamAV signatures and that week's YARA Forge rules, and publishes one report per ZIP as `scans.json` on the [`virus-scans`](https://github.com/mazillka/deckyhub-registry/tree/virus-scans) branch: its sha256, the result (**clean**, **infected** with what ClamAV matched, **incomplete** when the ZIP went past ClamAV's size limits, or **error** with why: the download failed, or ClamAV couldn't read the file or couldn't run), the ClamAV and signature versions, and when, plus the same for YARA under `yara` (**infected** lists the YARA rules that matched; **incomplete** names the files in the ZIP it couldn't look at). The top-level fields stay ClamAV's alone, so DeckyHub releases from before YARA still read them as they did. A failed scan never stops the workflow: the ZIP gets an error report and is tried again on the next run, while one that already had a good report keeps it, for each scanner on its own. A report without a YARA result is scanned again, so the ZIPs scanned before YARA was added get one over the next few runs. A ZIP replaced under the same name is scanned again, and reports older than a month are redone with newer signatures. Every listed plugin ends up with a report for both channels, pre-releases included; each run's log says how many are still waiting. It also publishes [shields.io](https://shields.io/badges/endpoint-badge) badges for every plugin's Stable release (else its Pre-release one), one per scanner, which plugin authors can put in their READMEs: `https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/mazillka/deckyhub-registry/virus-scans/badges/<owner>/<name>/clamav.json` (or `yara.json`), with `<owner>/<name>` in lowercase. The run also publishes `plugins.json` there: the same results per plugin, for the ZIP each channel installs, which the [catalog](https://deckyhub.com/plugins/) shows as a **Nothing flagged** / **Threat found** / **Not fully scanned** badge with each scanner's result on hover. DeckyHub's **Manage** window shows the report for the release you're about to install, or says it hasn't been scanned yet. It also has a **VirusTotal** button that looks the ZIP's sha256 up on [VirusTotal](https://www.virustotal.com/) in Steam's browser. Nothing is uploaded from your device: the VirusTotal backfill below sends VirusTotal the ZIPs it hasn't seen yet. A report is information, not a block: whether to install is up to you. ClamAV knows Linux malware less well than Windows malware: a clean report isn't proof of safety.
+### Virus scans
 
-The same ZIP scan also runs DeckyHub’s own independent audit, separately from the community audit above. Without executing plugin code, it checks the manifest for root and looks for selected patterns involving sensitive files, persistence, privilege changes, disabled TLS and downloads piped to a shell. It compares eligible release files with the repository’s current source for the release tag, and inventories identifiable installed packages and native binaries. Identified package versions are checked against [OSV](https://osv.dev/); package names and versions are sent to OSV for that lookup. Generated files, unknown binaries and bundled code may not be comparable or identifiable. Reports record ZIP paths and scan status separately for each check in `scans.json` and `plugins.json`. Missing, incomplete and failed checks are not clean results; even completed checks cannot prove safety. Results are tied to the ZIP’s SHA-256 and backfilled within scan budgets.
+Every plugin ZIP DeckyHub can install is also scanned for viruses with [ClamAV](https://www.clamav.net/), and the files inside it with [YARA](https://virustotal.github.io/yara/) and [YARA Forge](https://github.com/YARAHQ/yara-forge)'s core rules (its set tuned for few false positives, with many rules for Linux malware), DeckyHub's own releases included.
 
-New plugins are found automatically too. Every three hours the [discover workflow](.github/workflows/discover.yml) runs [`scripts/discover.py`](scripts/discover.py) over two community catalogs, [Decky Plugins Explorer](https://safetzahirovic.github.io/decky-plugins-explorer/)'s nightly list of every public repository with a Decky `plugin.json` and [Decky Extended Plugins](https://decky-extended-plugins.beallio.com/) (the Decky store plus community plugins), our own GitHub search, and optionally Reddit's [r/deckyloader](https://www.reddit.com/r/deckyloader/). Reddit discovery uses only the approved OAuth Data API, reads recent post links/text and a bounded set of comments, and runs only when maintainers configure the `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` GitHub Actions secrets. Without them, the other sources continue normally. Plugins that aren't listed yet, pass the same checks as `validate.py` (on their newest stable release, else their newest pre-release, so plugins with pre-releases only are found too), whose `plugin.json` is a Decky Loader one (a `flags` list, or `api_version` with a `publish` block; other apps' plugins have a `plugin.json` too) and don't look unfinished ([`scripts/quality.py`](scripts/quality.py): a `0.0.x` version or no description; those are tried again later) are opened as a pull request against `develop`, at most 50 at a time. Nothing is merged without review.
+The [virus-scan workflow](.github/workflows/virus-scan.yml) runs [`scripts/virus_scan.py`](scripts/virus_scan.py) every 3 hours, right after the release index picks up a new release (so a new version doesn't wait for the schedule, which GitHub sometimes skips), and on every push to `develop` or `main` that changes the scanner, over both branches' `releases.json`: it downloads each ZIP it has no report for (every plugin's Stable and Pre-release channel releases first, then older pre-releases and stable versions, a few GB per run), scans it with that day's ClamAV signatures and that week's YARA Forge rules, and publishes one report per ZIP as `scans.json` on the [`virus-scans`](https://github.com/mazillka/deckyhub-registry/tree/virus-scans) branch: its sha256, the result (**clean**, **infected** with what ClamAV matched, **incomplete** when the ZIP went past ClamAV's size limits, or **error** with why: the download failed, or ClamAV couldn't read the file or couldn't run), the ClamAV and signature versions, and when, plus the same for YARA under `yara` (**infected** lists the YARA rules that matched; **incomplete** names the files in the ZIP it couldn't look at). The top-level fields stay ClamAV's alone, so DeckyHub releases from before YARA still read them as they did.
 
+A failed scan never stops the workflow: the ZIP gets an error report and is tried again on the next run, while one that already had a good report keeps it, for each scanner on its own. A report without a YARA result is scanned again, so the ZIPs scanned before YARA was added get one over the next few runs. A ZIP replaced under the same name is scanned again, and reports older than a month are redone with newer signatures. Every listed plugin ends up with a report for both channels, pre-releases included; each run's log says how many are still waiting.
+
+It also publishes [shields.io](https://shields.io/badges/endpoint-badge) badges for every plugin's Stable release (else its Pre-release one), one per scanner, which plugin authors can put in their READMEs: `https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/mazillka/deckyhub-registry/virus-scans/badges/<owner>/<name>/clamav.json` (or `yara.json`), with `<owner>/<name>` in lowercase. The run also publishes `plugins.json` there: the same results per plugin, for the ZIP each channel installs, which the [catalog](https://deckyhub.com/plugins/) shows as a **Nothing flagged** / **Threat found** / **Not fully scanned** badge with each scanner's result on hover.
+
+DeckyHub's **Manage** window shows the report for the release you're about to install, or says it hasn't been scanned yet. It also has a **VirusTotal** button that looks the ZIP's sha256 up on [VirusTotal](https://www.virustotal.com/) in Steam's browser. Nothing is uploaded from your device: the VirusTotal backfill below sends VirusTotal the ZIPs it hasn't seen yet. A report is information, not a block: whether to install is up to you. ClamAV knows Linux malware less well than Windows malware: a clean report isn't proof of safety.
+
+### DeckyHub’s own audit
+
+The same ZIP scan also runs DeckyHub’s own independent audit, separately from the community audit above. Without executing plugin code, it checks the manifest for root and looks for selected patterns involving sensitive files, persistence, privilege changes, disabled TLS and downloads piped to a shell. It compares eligible release files with the repository’s current source for the release tag, and inventories identifiable installed packages and native binaries. Identified package versions are checked against [OSV](https://osv.dev/); package names and versions are sent to OSV for that lookup. Generated files, unknown binaries and bundled code may not be comparable or identifiable.
+
+Reports record ZIP paths and scan status separately for each check in `scans.json` and `plugins.json`. Missing, incomplete and failed checks are not clean results; even completed checks cannot prove safety. Results are tied to the ZIP’s SHA-256 and backfilled within scan budgets.
+
+### MetaDefender and VirusTotal
 
 The [MetaDefender backfill](.github/workflows/metadefender-scan.yml) looks up public plugin ZIPs by SHA-256 and uploads the ZIP to MetaDefender Cloud if it has no report. Uploaded files are shared with that service. It works through the backlog within the API quota and publishes separate results on `metadefender-reports`; missing, pending, oversized, or failed scans are not clean verdicts. Set the registry's `METADEFENDER_API_KEY` secret to enable it.
 
 The [VirusTotal backfill](.github/workflows/virustotal-scan.yml) runs daily: it looks each public plugin ZIP up by SHA-256 and uploads it to VirusTotal if VirusTotal hasn't seen it, so uploaded files become public there. It works through the backlog within the free API's request budget and publishes the results as `reports.json` on `virustotal-reports`, which DeckyHub and the plugin pages read; pending, oversized or failed lookups are not clean verdicts. Set the registry's `VIRUSTOTAL_API_KEY` secret to enable it.
+
+### Finding new plugins
+
+New plugins are found automatically too. Every three hours the [discover workflow](.github/workflows/discover.yml) runs [`scripts/discover.py`](scripts/discover.py) over two community catalogs, [Decky Plugins Explorer](https://safetzahirovic.github.io/decky-plugins-explorer/)'s nightly list of every public repository with a Decky `plugin.json` and [Decky Extended Plugins](https://decky-extended-plugins.beallio.com/) (the Decky store plus community plugins), our own GitHub search, and optionally Reddit's [r/deckyloader](https://www.reddit.com/r/deckyloader/). Reddit discovery uses only the approved OAuth Data API, reads recent post links/text and a bounded set of comments, and runs only when maintainers configure the `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` GitHub Actions secrets. Without them, the other sources continue normally.
+
+Plugins that aren't listed yet, pass the same checks as `validate.py` (on their newest stable release, else their newest pre-release, so plugins with pre-releases only are found too), whose `plugin.json` is a Decky Loader one (a `flags` list, or `api_version` with a `publish` block; other apps' plugins have a `plugin.json` too) and don't look unfinished ([`scripts/quality.py`](scripts/quality.py): a `0.0.x` version or no description; those are tried again later) are opened as a pull request against `develop`, at most 50 at a time. Nothing is merged without review.
 
 ## Use this registry in the official Decky store
 
@@ -1142,9 +1184,12 @@ python scripts/build_decky_store.py releases.json out/store
 | Deck Notch | Frame Generation | [pietruh00s/Deck-Notch](https://github.com/pietruh00s/Deck-Notch) |
 | DeckyPlex | Controllers | [opstormhq/DeckyPlex](https://github.com/opstormhq/DeckyPlex) |
 | CheevoViewer | Game Libraries | [JDLKMR/Decky-CheevoViewer](https://github.com/JDLKMR/Decky-CheevoViewer) |
+| Satur8 | Customization | [NtrpyDev/satur8](https://github.com/NtrpyDev/satur8) |
+| SteamOS Chromoting | Utilities | [georgesak/SteamOS-Chromoting](https://github.com/georgesak/SteamOS-Chromoting) |
+| gg.deals | Utilities | [Marshy-Madness/gg-deals](https://github.com/Marshy-Madness/gg-deals) |
+| Deck Stats | Game Libraries | [iwsen/deck-stats](https://github.com/iwsen/deck-stats) |
 | Replay Clips | Performance | [TomZandt/decky-replay-clips](https://github.com/TomZandt/decky-replay-clips) |
 | Bluetooth Speaker | Performance | [fotlim/decky-bt-speaker](https://github.com/fotlim/decky-bt-speaker) |
-| OnionDeck | Utilities | [modernbarbarian/OnionDeck](https://github.com/modernbarbarian/OnionDeck) |
 
 ## Where the plugins come from
 
@@ -1218,6 +1263,27 @@ CI runs on every pull request, on pushes to `main` and `develop`, and weekly bec
 - **Website:** everything is on deckyhub.com, built by mazillka/deckyhub-site: the [plugins](https://deckyhub.com/plugins/), [how to contribute](https://deckyhub.com/contribute/) and the [registry editor](https://deckyhub.com/contribute/editor.html). This repository has no website of its own.
 - **Tests:** `python -m unittest discover -s tests` covers the scripts, and also checks that `apps.json` stays well under the 4 MB DeckyHub accepts (3.0.0 and older, which stopped at 512 KB, are no longer kept in step), that the catalog page's script parses, and that `stats.json` keeps every field and warning the DeckyHub people run reads (against deckyhub-plugin's `main`, which CI checks out).
 
+## Development
+
+You need Python 3; the script check in the tests also needs Node.js. CI uses Node.js 24.
+
+```bash
+pip install -r requirements-dev.txt
+python -m unittest discover -s tests   # the scripts and the shared data files
+python scripts/validate.py --offline   # apps.json and the Repositories table, without GitHub
+```
+
+Without `--offline`, `validate.py` also checks every entry against its repository (see [Checks](#checks)). Tests that compare against DeckyHub or the extension look for `deckyhub-plugin` and `deckyhub-ext` next to this checkout (or at `DECKYHUB_PLUGIN` and `DECKYHUB_EXT`) and are skipped without them. The [deckyhub](https://github.com/mazillka/deckyhub) umbrella repository lays them out that way.
+
+| Path | What's there |
+| --- | --- |
+| `registry/` | `apps.json`, the shared warning texts and cases, and a JSON schema for each published file |
+| `scripts/` | Validation, the release index and stats, virus scans and audit, discovery, the Decky store export |
+| `tests/` | Tests for the scripts and the data |
+| `.github/workflows/` | What runs the scripts and publishes the results |
+
+Read [AGENTS.md](AGENTS.md) before changing anything; the repository's skills are in [`.agents/skills/`](.agents/skills/). Installed DeckyHubs can't be changed, so published fields are only ever added to.
+
 ## Taking a plugin off DeckyHub, or sending it to the Decky store
 
 The plugin's author (or any maintainer) can ask for either with a [removal request](https://github.com/mazillka/deckyhub-registry/issues/new?template=remove_plugin.yml): **remove** it, so DeckyHub stops listing it, or **keep it listed but send people to the Decky store** (the entry gets `"store": true` and DeckyHub offers no GitHub download). Use the second when a plugin has an old GitHub release you don't want installed any more but people still look for it.
@@ -1225,6 +1291,13 @@ The plugin's author (or any maintainer) can ask for either with a [removal reque
 ## Your own registry
 
 DeckyHub's **Settings** → **Repositories** → **Custom Registries** accepts `owner/repo` for any repository laid out like this one (`registry/apps.json` on the default branch), or any HTTPS `.json` URL. Fork this repository as a starting point, or build a list in the [registry editor](https://deckyhub.com/contribute/editor.html) and host the file it exports. An added registry can add apps but never replace one from this list.
+
+## Related projects
+
+- [deckyhub-plugin](https://github.com/mazillka/deckyhub-plugin): DeckyHub itself, the plugin that reads this list
+- [deckyhub-site](https://github.com/mazillka/deckyhub-site): the website, [deckyhub.com](https://deckyhub.com/)
+- [deckyhub-ext](https://github.com/mazillka/deckyhub-ext): the browser extension that shows this data on GitHub
+- [deckyhub](https://github.com/mazillka/deckyhub): all the DeckyHub repositories in one clone
 
 ## Disclaimer
 
