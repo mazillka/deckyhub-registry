@@ -55,7 +55,8 @@
           }
         },
         "upstream": { "$ref": "#/$defs/repo" },
-        "store": { "const": true }
+        "store": { "const": true },
+        "githubUpdates": { "const": true }
       }
     }
   }
