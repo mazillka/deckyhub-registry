@@ -1188,6 +1188,8 @@ python scripts/build_decky_store.py releases.json out/store
 | SteamOS Chromoting | Utilities | [georgesak/SteamOS-Chromoting](https://github.com/georgesak/SteamOS-Chromoting) |
 | gg.deals | Utilities | [Marshy-Madness/gg-deals](https://github.com/Marshy-Madness/gg-deals) |
 | Deck Stats | Game Libraries | [iwsen/deck-stats](https://github.com/iwsen/deck-stats) |
+| Replay Clips | Performance | [TomZandt/decky-replay-clips](https://github.com/TomZandt/decky-replay-clips) |
+| Bluetooth Speaker | Performance | [fotlim/decky-bt-speaker](https://github.com/fotlim/decky-bt-speaker) |
 
 ## Where the plugins come from
 

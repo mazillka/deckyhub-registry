@@ -9687,6 +9687,24 @@
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Deck Stats"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-replay-clips",
+      "name": "Replay Clips",
+      "description": "Always-on replay buffer using gpu-screen-recorder.",
+      "repo": "TomZandt/decky-replay-clips",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Replay Clips"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-bt-speaker",
+      "name": "Bluetooth Speaker",
+      "description": "Turn your Steam Deck into a Bluetooth speaker: phones, tablets and PCs can connect and play music straight out of the Deck's stereo speakers.",
+      "repo": "fotlim/decky-bt-speaker",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Bluetooth Speaker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
