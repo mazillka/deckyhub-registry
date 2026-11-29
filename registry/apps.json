@@ -7280,9 +7280,18 @@
       "description": "Receive notifications from smartphone using KDE Connect Protocol",
       "repo": "Firemoon777/decky-notifications",
       "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["Decky Notifications"] },
+      "detect": { "type": "decky-plugin", "names": ["Decky Notifications (Decky store)"] },
       "asset": { "include": [".zip"], "exclude": ["source"] },
       "store": true
+    },
+    {
+      "id": "decky-notifications-zany130",
+      "name": "Decky Notifications",
+      "description": "Receive notifications from smartphone using KDE Connect Protocol (zany130's fork, with changes for newer KDE Connect versions and Python 3.14)",
+      "repo": "zany130/decky-notifications",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Notifications"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "decky-sbox",
