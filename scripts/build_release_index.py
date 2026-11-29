@@ -197,11 +197,15 @@ def store_entry(entry: dict, found: dict[str, int], activity: dict[str, dict[str
     """The store listing of a registry entry: the store doesn't say which repository a plugin
     came from, so it is matched by name (its detect names, then its display name); {downloads}, or None.
     A name several entries share (contested) goes only to the entry whose GitHub owner is the store's author.
+    An entry declared the store's original ("... (Decky store)" with store: true) gets it whatever its owner.
     versions (from the stable store) drive DeckyHub's updates, so a fork gets them only when its owner is that
     author: otherwise the listing may be the original's."""
     owner = entry.get("repo", "").split("/")[0].casefold()
+    # Declared the store's original beside a same-named plugin (the same-name rule): the store's author is often a
+    # person's name, not the GitHub owner.
+    declared = entry.get("store") is True and any(name.endswith(" (Decky store)") for name in entry.get("detect", {}).get("names", []))
     for name in entry_names(entry):
-        if contested and name.casefold() in contested and owner not in contested[name.casefold()]:
+        if not declared and contested and name.casefold() in contested and owner not in contested[name.casefold()]:
             continue
         if name.casefold() in found:
             result = {"downloads": found[name.casefold()]}
@@ -286,7 +290,24 @@ def warnings_of(entry: dict, release: dict | None, audits: dict) -> list[str]:
     return audits.get((entry["repo"].casefold(), release.get("tag_name"))) or []
 
 
-def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False, created: str | None = None, self_update: str | None = None, self_update_signs: list[str] | None = None) -> dict:
+DEPRECATED = REGISTRY.parent / "deprecated.json"
+
+
+def deprecation(entry: dict, repo: dict, marks: dict) -> dict:
+    """stats.json's deprecation fields: the reviewed mark in registry/deprecated.json (its author says so, or the
+    registry's maintainers do), else that the repository is archived on GitHub; {} when neither."""
+    mark = marks.get(entry["repo"].casefold())
+    if mark:
+        fields = {"deprecated": mark["source"], "deprecatedUrl": mark["url"]}
+        if mark.get("replacedBy"):
+            fields["replacedBy"] = mark["replacedBy"]
+        return fields
+    if repo.get("archived"):
+        return {"deprecated": "archived", "deprecatedUrl": f"https://github.com/{entry['repo']}"}
+    return {}
+
+
+def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False, created: str | None = None, self_update: str | None = None, self_update_signs: list[str] | None = None, deprecated: dict | None = None) -> dict:
     channels = channel_releases(entry, releases)
     shown = channels["stable"] or channels["prerelease"]
     assets = matching_assets(entry, shown) if shown else []
@@ -309,6 +330,7 @@ def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset
         stats["created"] = created
     if store:
         stats["store"] = store
+    stats.update(deprecated or {})
     if evidence := merge_ai_evidence(entry["repo"], ai):
         stats["ai"] = evidence
     if audits:
@@ -409,13 +431,14 @@ def main() -> int:
     # What was found in each plugin's code and reviewed: registry/self-updaters.json with the overrides on top.
     updaters = marked(load(RESULTS), load(OVERRIDES))
     matched = signs(load(RESULTS), load(OVERRIDES))
+    marks = {name.casefold(): mark for name, mark in json.loads(DEPRECATED.read_text(encoding="utf-8"))["plugins"].items()}
 
     def stats_of(entry: dict, releases: list[dict]) -> dict:
         """One plugin's stats.json entry, from everything fetched above."""
         repo = github[entry["repo"].casefold()]
         fork = entry.get("upstream") or fork_of(repo)
         store = store_entry(entry, in_store, in_store_activity, contested, stable_versions, bool(fork))
-        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")), created=repo.get("created"), self_update=updaters.get(entry["repo"].casefold()), self_update_signs=matched.get(entry["repo"].casefold()))
+        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")), created=repo.get("created"), self_update=updaters.get(entry["repo"].casefold()), self_update_signs=matched.get(entry["repo"].casefold()), deprecated=deprecation(entry, repo, marks))
 
     index = build(entries, lambda repo: github[repo.casefold()]["releases"], stats_of, version=lambda asset: plugin_version(*read(asset)))
     save_zip_cache(cache)

@@ -8,7 +8,7 @@ name: Release index
 on:
   push:
     branches: [main, develop]
-    paths: [registry/apps.json, registry/self-updaters.json, registry/self-update-overrides.json, scripts/build_release_index.py]
+    paths: [registry/apps.json, registry/self-updaters.json, registry/self-update-overrides.json, registry/deprecated.json, scripts/build_release_index.py]
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
