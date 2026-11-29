@@ -43,6 +43,8 @@
           }
         },
         "ai": { "type": "array", "items": { "type": "string" } },
+        "selfUpdate": { "enum": ["own", "decky"], "description": "The plugin's code updates itself: around Decky Loader's installer (own) or through it (decky). Missing when none was found, which proves nothing." },
+        "selfUpdateSigns": { "type": "array", "items": { "type": "string" }, "description": "Where the self-update check matched, as path:line on the repository's default branch." },
         "rust": { "const": true, "description": "The repo ships Rust code; written only when true." },
         "warnings": { "$ref": "#/$defs/warnings" },
         "prereleaseWarnings": { "$ref": "#/$defs/warnings" }
