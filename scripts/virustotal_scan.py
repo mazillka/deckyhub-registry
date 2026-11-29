@@ -19,6 +19,13 @@ class BudgetExhausted(Exception):
     pass
 
 
+class HttpsRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urlsplit(newurl).scheme != "https":
+            raise ValueError("ZIP redirected off HTTPS")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class VirusTotal:
     def __init__(self, key):
         self.key = key
@@ -48,9 +55,8 @@ class VirusTotal:
             raise
 
     def upload(self, url, digest):
-        with urllib.request.urlopen(url, timeout=120) as response:
-            if urlsplit(response.geturl()).scheme != "https":
-                raise ValueError("ZIP redirected off HTTPS")
+        opener = urllib.request.build_opener(HttpsRedirect())
+        with opener.open(url, timeout=120) as response:
             data = response.read(MAX_ZIP + 1)
         if len(data) > MAX_ZIP:
             return {"state": "unsupported", "reason": "ZIP exceeds VirusTotal's upload limit"}
