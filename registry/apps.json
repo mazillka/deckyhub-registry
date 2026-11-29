@@ -9833,6 +9833,33 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SteamOS Update Lock"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-wishlist-browser",
+      "name": "Wishlist Browser",
+      "description": "Controller-friendly Steam Wishlist browser with filters, sorting, HowLongToBeat times, and IsThereAnyDeal historical lows & multi-store...",
+      "repo": "MatthewJohnstonDev/decky-wishlist-browser",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Wishlist Browser"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-simple-hud",
+      "name": "Simple HUD",
+      "description": "A minimal four-item performance bar: time, FPS, battery %, and battery time left.",
+      "repo": "alexanderclin/decky-simple-hud",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Simple HUD"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "alexanderclin-mangopeel",
+      "name": "MangoPeel Stretch",
+      "description": "An independently maintained MangoPeel fork for customizing Steam Deck performance overlay styles.",
+      "repo": "alexanderclin/MangoPeel",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["MangoPeel Stretch"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

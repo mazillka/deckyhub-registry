@@ -1205,6 +1205,9 @@ python scripts/build_decky_store.py releases.json out/store
 | Shiori Patches | Utilities | [OWCramer/shiori-patches-deck](https://github.com/OWCramer/shiori-patches-deck) |
 | Steam Unblock | Utilities | [terminhnator/steam-unblock](https://github.com/terminhnator/steam-unblock) |
 | SteamOS Update Lock | Utilities | [loddi-o/steamos-update-lock](https://github.com/loddi-o/steamos-update-lock) |
+| Wishlist Browser | Controllers | [MatthewJohnstonDev/decky-wishlist-browser](https://github.com/MatthewJohnstonDev/decky-wishlist-browser) |
+| Simple HUD | Performance | [alexanderclin/decky-simple-hud](https://github.com/alexanderclin/decky-simple-hud) |
+| MangoPeel Stretch | Performance | [alexanderclin/MangoPeel](https://github.com/alexanderclin/MangoPeel) |
 
 ## Where the plugins come from
 
