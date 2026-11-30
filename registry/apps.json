@@ -202,8 +202,7 @@
       "repo": "bonorca/DeckSMB",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckSMB"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] },
-      "knownIssues": [{ "title": "Installed plugin identity could not be verified: the 1.0.3 release ZIP declares the Decky plugin template instead of this repository.", "url": "https://github.com/bonorca/DeckSMB/issues/2" }]
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "panel-de-control",
