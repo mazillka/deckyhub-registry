@@ -9855,7 +9855,7 @@
     {
       "id": "alexanderclin-mangopeel",
       "name": "MangoPeel Stretch",
-      "description": "An independently maintained MangoPeel fork for customizing Steam Deck performance overlay styles.",
+      "description": "MangoPeel Neo fork with an option to fit the horizontal overlay to its items. Installing it replaces MangoPeel Neo and keeps its settings.",
       "repo": "alexanderclin/MangoPeel",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["MangoPeel Stretch"] },
