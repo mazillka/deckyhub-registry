@@ -9848,6 +9848,15 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["MangoPeel Stretch"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "heroic-gog-achievements",
+      "name": "Heroic GOG Achievements",
+      "description": "Shows achievement notifications for GOG games launched through Heroic Games Launcher.",
+      "repo": "pbujanowski/heroic-gog-achievements",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Heroic GOG Achievements"] },
+      "asset": { "include": ["heroic-gog-achievements.zip"], "exclude": ["source"] }
     }
   ]
 }
