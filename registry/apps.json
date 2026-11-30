@@ -1331,7 +1331,7 @@
       "repo": "silverfoxy/decktation",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decktation"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "asset": { "include": [".zip"], "exclude": ["source", "rootless"] }
     },
     {
       "id": "decky-optiscaler",
@@ -7021,15 +7021,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "steamdeck-display",
-      "name": "DeckDisplay",
-      "description": "Turns the Steam Deck into a wired, low-latency touchscreen monitor for a PC over USB Type-C.",
-      "repo": "Roskud/steamdeck-display",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["DeckDisplay"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "claude-decky-loader-plugin",
       "name": "Claude Sessions",
       "description": "Browse, read and continue your Claude Code sessions from Steam Big Picture / Game Mode.",
@@ -7617,11 +7608,11 @@
     },
     {
       "id": "droid-deck-loader",
-      "name": "Droid Deck Loader",
-      "description": "Install and update DroidDeck Proton and DroidDeck Turnip from GitHub releases.",
-      "repo": "evoluketion/droid-deck-loader",
+      "name": "Decky Compat Loader",
+      "description": "Install and update DroidDeck Proton, DroidDeck Turnip and Lepton 14 from GitHub releases.",
+      "repo": "evoluketion/decky-compat-loader",
       "category": "Launch Options",
-      "detect": { "type": "decky-plugin", "names": ["Droid Deck Loader"] },
+      "detect": { "type": "decky-plugin", "names": ["Decky Compat Loader", "Droid Deck Loader"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
