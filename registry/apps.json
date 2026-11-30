@@ -9850,13 +9850,13 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "heroic-gog-achievements",
-      "name": "Heroic GOG Achievements",
-      "description": "Shows achievement notifications for GOG games launched through Heroic Games Launcher.",
-      "repo": "pbujanowski/heroic-gog-achievements",
+      "id": "heroic-achievements",
+      "name": "Heroic Achievements",
+      "description": "Shows achievement notifications for supported games launched through Heroic Games Launcher.",
+      "repo": "pbujanowski/heroic-achievements",
       "category": "Game Libraries",
-      "detect": { "type": "decky-plugin", "names": ["Heroic GOG Achievements"] },
-      "asset": { "include": ["heroic-gog-achievements.zip"], "exclude": ["source"] }
+      "detect": { "type": "decky-plugin", "names": ["Heroic Achievements"] },
+      "asset": { "include": ["heroic-achievements.zip"], "exclude": ["source"] }
     }
   ]
 }

@@ -1207,7 +1207,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Wishlist Browser | Controllers | [MatthewJohnstonDev/decky-wishlist-browser](https://github.com/MatthewJohnstonDev/decky-wishlist-browser) |
 | Simple HUD | Performance | [alexanderclin/decky-simple-hud](https://github.com/alexanderclin/decky-simple-hud) |
 | MangoPeel Stretch | Performance | [alexanderclin/MangoPeel](https://github.com/alexanderclin/MangoPeel) |
-| Heroic GOG Achievements | Game Libraries | [pbujanowski/heroic-gog-achievements](https://github.com/pbujanowski/heroic-gog-achievements) |
+| Heroic Achievements | Game Libraries | [pbujanowski/heroic-achievements](https://github.com/pbujanowski/heroic-achievements) |
 
 ## Where the plugins come from
 
