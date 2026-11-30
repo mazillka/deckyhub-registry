@@ -160,6 +160,19 @@ class PluginVersionTests(unittest.TestCase):
             self.assertFalse(validate.version_mismatch(tag, version), tag)
 
 
+class DeclaredRepositoryTests(unittest.TestCase):
+    def test_reads_what_deckyhub_reads(self):
+        for value, expected in (
+            ({"url": "git+https://github.com/Owner/Name.git"}, "owner/name"),
+            ("github:owner/name", "owner/name"),
+            ("git+ssh://git@github.com/owner/name.git", None),
+            ("https://github.com/SteamDeckHomebrew/decky-plugin-template", None),
+            (None, None),
+        ):
+            self.assertEqual(validate.declared_repository({}, {"repository": value})[1], expected, value)
+        self.assertEqual(validate.declared_repository({"repository": "owner/name"}, {})[1], "owner/name")
+
+
 class AiFilesTests(unittest.TestCase):
     def test_finds_ai_assistant_files_at_the_root_and_in_dot_github(self):
         result = {

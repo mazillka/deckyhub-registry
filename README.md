@@ -896,7 +896,6 @@ python scripts/build_decky_store.py releases.json out/store
 | PDF Viewer | Customization | [IANmO0ne/pdf-viewer](https://github.com/IANmO0ne/pdf-viewer) |
 | T3 Code | Utilities | [PaoloDelCasale/decky-t3code](https://github.com/PaoloDelCasale/decky-t3code) |
 | LSFG-VK-Profile-Copier | Frame Generation | [hydroxycarbamide/decky-lsfg-vk-profile-copier](https://github.com/hydroxycarbamide/decky-lsfg-vk-profile-copier) |
-| DeckDisplay | Utilities | [Roskud/steamdeck-display](https://github.com/Roskud/steamdeck-display) |
 | Claude Sessions | Utilities | [brunoccst/claude-decky-loader-plugin](https://github.com/brunoccst/claude-decky-loader-plugin) |
 | SAM | Game Libraries | [Kowalski-coder/SAM-for-Decky-Loader](https://github.com/Kowalski-coder/SAM-for-Decky-Loader) |
 | ClarifyDeck | Utilities | [Amooomo/Clarifydeck](https://github.com/Amooomo/Clarifydeck) |
@@ -962,7 +961,7 @@ python scripts/build_decky_store.py releases.json out/store
 | TouchMouse | Utilities | [ax-zwk/decky-touchmouse](https://github.com/ax-zwk/decky-touchmouse) |
 | Decky Overlay | Game Libraries | [powange/decky-overlay](https://github.com/powange/decky-overlay) |
 | Decky SoT | Utilities | [powange/decky-sot](https://github.com/powange/decky-sot) |
-| Droid Deck Loader | Launch Options | [evoluketion/droid-deck-loader](https://github.com/evoluketion/droid-deck-loader) |
+| Decky Compat Loader | Launch Options | [evoluketion/decky-compat-loader](https://github.com/evoluketion/decky-compat-loader) |
 | OverTone | Customization | [SuicideFromVenus/OverTone](https://github.com/SuicideFromVenus/OverTone) |
 | zipline-uploader | Utilities | [Marshy-Madness/zipline-auto-uploader](https://github.com/Marshy-Madness/zipline-auto-uploader) |
 | DeckDepot | Utilities | [zany130/deckdepot](https://github.com/zany130/deckdepot) |
@@ -1277,7 +1276,7 @@ CI runs on every pull request, on pushes to `main` and `develop`, and weekly bec
   ```bash
   DECKYHUB_REGISTRY=../deckyhub-registry/registry/apps.json python -m unittest tests.test_registry_schema
   ```
-- **Entries:** `scripts/validate.py` checks each entry the way DeckyHub will see it: the repository exists, each channel's newest release has exactly one ZIP matching `asset`, and that ZIP's `plugin.json` name is in `detect.names`. It warns when that ZIP's version doesn't match the release tag. It also rejects shared ids, repos and detect names, `DeckyHub` as a detect name, and a README table that doesn't match `apps.json`. `--offline` skips the GitHub checks.
+- **Entries:** `scripts/validate.py` checks each entry the way DeckyHub will see it: the repository exists, each channel's newest release has exactly one ZIP matching `asset`, and that ZIP's `plugin.json` name is in `detect.names`. It warns when that ZIP's version doesn't match the release tag, or when its `package.json` (else `plugin.json`) doesn't declare the entry's repository, which DeckyHub needs to verify the installed plugin. It also rejects shared ids, repos and detect names, `DeckyHub` as a detect name, and a README table that doesn't match `apps.json`. `--offline` skips the GitHub checks.
   ```bash
   GITHUB_TOKEN=$(gh auth token) python scripts/validate.py
   ```

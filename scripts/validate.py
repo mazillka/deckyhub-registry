@@ -250,6 +250,26 @@ def plugin_version(manifest: dict | None, package: dict) -> str | None:
     return str(version) if version else None
 
 
+# Plugins made from Decky's template often keep its repository in package.json: that says nothing about them.
+TEMPLATE_REPOSITORIES = {"steamdeckhomebrew/decky-plugin-template"}
+
+
+def declared_repository(manifest: dict | None, package: dict) -> tuple[object, str | None]:
+    """(the repository value as written, the owner/name DeckyHub reads from it, else None): _plugin_repository in the
+    plugin's py_modules/deckyhub/apps.py, which matches an installed plugin to its entry by this."""
+    value = package.get("repository", (manifest or {}).get("repository"))
+    if isinstance(value, dict):
+        value = value.get("url")
+    if not isinstance(value, str):
+        return value, None
+    match = re.fullmatch(r"(?:(?:git\+)?https://github\.com/|git@github\.com:|github:)([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?",
+                         value, re.IGNORECASE)
+    repo = (match.group(1) if match else value).removesuffix(".git")
+    if not re.fullmatch(r"(?!\.+/)[A-Za-z0-9_.-]+/(?!\.+$)[A-Za-z0-9_.-]+", repo) or repo.casefold() in TEMPLATE_REPOSITORIES:
+        return value, None
+    return value, repo.casefold()
+
+
 def _version_number(value: str) -> list[int] | None:
     match = re.search(r"\d+(?:\.\d+)+", value)
     if not match:
@@ -330,6 +350,10 @@ def github_problems(app: dict, repo: dict | None = None) -> tuple[list[str], lis
             errors.append(f"{where}: plugin.json name {name!r} isn't in detect.names {app['detect']['names']}")
         if version_mismatch(release["tag_name"], version := plugin_version(manifest, package)):
             warnings.append(f"{where}: the ZIP installs as version {version}, which doesn't match the tag; ask the author to make them match")
+        written, declared = declared_repository(manifest, package)
+        if name is not None and declared != app["repo"].casefold():
+            says = f"declares repository {written!r}" if written else "declares no repository"
+            warnings.append(f"{where}: the ZIP {says}, so DeckyHub can't verify the installed plugin as {app['repo']}")
     return errors, warnings
 
 
