@@ -1204,6 +1204,16 @@ python scripts/build_decky_store.py releases.json out/store
 | Shiori Patches | Utilities | [OWCramer/shiori-patches-deck](https://github.com/OWCramer/shiori-patches-deck) |
 | Steam Unblock | Utilities | [terminhnator/steam-unblock](https://github.com/terminhnator/steam-unblock) |
 | SteamOS Update Lock | Utilities | [loddi-o/steamos-update-lock](https://github.com/loddi-o/steamos-update-lock) |
+| Wishlist Browser | Controllers | [MatthewJohnstonDev/decky-wishlist-browser](https://github.com/MatthewJohnstonDev/decky-wishlist-browser) |
+| Simple HUD | Performance | [alexanderclin/decky-simple-hud](https://github.com/alexanderclin/decky-simple-hud) |
+| MangoPeel Stretch | Performance | [alexanderclin/MangoPeel](https://github.com/alexanderclin/MangoPeel) |
+| Ally HUD | Performance | [Keithastic/ally-hud](https://github.com/Keithastic/ally-hud) |
+| Decky Sub Translator | Performance | [vumaquan/decky-sub-translator](https://github.com/vumaquan/decky-sub-translator) |
+| Awaken | Utilities | [twicestruck/decky-awaken](https://github.com/twicestruck/decky-awaken) |
+| Heroic Achievements | Game Libraries | [pbujanowski/heroic-achievements](https://github.com/pbujanowski/heroic-achievements) |
+| Decky Game Profiles | Frame Generation | [Antonioescp/decky-game-profiles](https://github.com/Antonioescp/decky-game-profiles) |
+| MangoPeel Alphonso | Performance | [alexanderclin/decky-mangopeel-alphonso](https://github.com/alexanderclin/decky-mangopeel-alphonso) |
+| Decky Sync | Utilities | [MatthewJohnstonDev/decky-setup-sync](https://github.com/MatthewJohnstonDev/decky-setup-sync) |
 
 ## Where the plugins come from
 

@@ -33,6 +33,14 @@
     "src/updates.ts:32: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", url, \"Deckyfin\", version, null, 2);"
    ]
   },
+  "bassobr/decky-ally-dsp": {
+   "method": "decky",
+   "evidence": [
+    "install.sh:22: AG=\"$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" | grep '\"tag_name\"' | head -1 | sed 's/.*\"tag_name\": *\"\\([^\"",
+    "src/strings.ts:34: installUpdate: \"Install update\",",
+    "src/backend.ts:21: string, string, string, number], void>(\"utilities/install_plugin\");"
+   ]
+  },
   "bassobr/decky-cachyos-updater": {
    "method": "own",
    "evidence": [
@@ -130,9 +138,9 @@
    "method": "own",
    "evidence": [
     "get-egpu-buddy.sh:18: TAG=$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p' | head -1)",
-    "decky-plugin/egpu-buddy/main.py:1179: def _update_plugin_files(version):",
+    "decky-plugin/egpu-buddy/main.py:1181: def _update_plugin_files(version):",
     "calls: _update_plugin_files",
-    "decky-plugin/egpu-buddy/main.py:1187: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
+    "decky-plugin/egpu-buddy/main.py:1189: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
    ]
   },
   "dmitrii-galantsev/vaportype": {
@@ -206,7 +214,7 @@
    "method": "own",
    "evidence": [
     "install.sh:11: y GITHUB_API_URL=\"https://api.github.com/repos/${GITHUB_REPO}/releases/latest\"",
-    "powerdeck/plugin.py:666: async def update_plugin(self) -> bool:",
+    "powerdeck/plugin.py:1002: async def update_plugin(self) -> bool:",
     "calls: update_plugin -> update_plugin -> install_staged_update",
     "powerdeck/updates.py:217: zf.extractall(tmpdir)"
    ]

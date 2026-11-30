@@ -6037,7 +6037,7 @@
       "repo": "redsoap-blip/DeckyFontPicker",
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Font Picker"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "asset": { "include": [".zip"], "exclude": ["source", "-lite"] }
     },
     {
       "id": "vistazo-decky",
@@ -9820,6 +9820,96 @@
       "repo": "loddi-o/steamos-update-lock",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SteamOS Update Lock"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-wishlist-browser",
+      "name": "Wishlist Browser",
+      "description": "Controller-friendly Steam Wishlist browser with filters, sorting, HowLongToBeat times, and IsThereAnyDeal historical lows & multi-store...",
+      "repo": "MatthewJohnstonDev/decky-wishlist-browser",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Wishlist Browser"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-simple-hud",
+      "name": "Simple HUD",
+      "description": "A minimal four-item performance bar: time, FPS, battery %, and battery time left.",
+      "repo": "alexanderclin/decky-simple-hud",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Simple HUD"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "alexanderclin-mangopeel",
+      "name": "MangoPeel Stretch",
+      "description": "MangoPeel Neo fork with an option to fit the horizontal overlay to its items. Installing it replaces MangoPeel Neo and keeps its settings.",
+      "repo": "alexanderclin/MangoPeel",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["MangoPeel Stretch"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ally-hud",
+      "name": "Ally HUD",
+      "description": "A readable MangoApp performance overlay for ROG Xbox Ally X.",
+      "repo": "Keithastic/ally-hud",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Ally HUD"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-sub-translator",
+      "name": "Decky Sub Translator",
+      "description": "Real-time on-screen subtitle and text translator for Steam Deck using Gemini Vision or Google Translate, optimized for Vietnamese and...",
+      "repo": "vumaquan/decky-sub-translator",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Decky Sub Translator"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-awaken",
+      "name": "Awaken",
+      "description": "Awaken: Wake-on-LAN plugin for Steam Deck (Decky Loader).",
+      "repo": "twicestruck/decky-awaken",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Awaken"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "heroic-achievements",
+      "name": "Heroic Achievements",
+      "description": "Displays native Steam notifications with achievement details and icons for GOG games launched via Heroic Games Launcher.",
+      "repo": "pbujanowski/heroic-achievements",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Heroic Achievements"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-game-profiles",
+      "name": "Decky Game Profiles",
+      "description": "One stop for tuning games by power state: TDP, resolution, Steam FSR and Lossless Scaling per profile, per game and per mode (battery /...",
+      "repo": "Antonioescp/decky-game-profiles",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["Decky Game Profiles"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-mangopeel-alphonso",
+      "name": "MangoPeel Alphonso",
+      "description": "alexanderclin's standalone version of a MangoPeel Neo fork, with a switch to stretch the horizontal overlay or fit it to its items. Installing it replaces MangoPeel Neo.",
+      "repo": "alexanderclin/decky-mangopeel-alphonso",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["MangoPeel Alphonso"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-setup-sync",
+      "name": "Decky Sync",
+      "description": "Snapshot your installed Decky Loader plugins and settings to a private GitHub repository and selectively sync setups across SteamOS...",
+      "repo": "MatthewJohnstonDev/decky-setup-sync",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Sync"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]

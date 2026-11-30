@@ -61,14 +61,19 @@ jobs:
       # A push that changes neither the list nor what checks it (docs, tests, other workflows)
       # can't change the answer: it's the weekly run and a manual start that catch a plugin's
       # new release breaking its entry.
-      - if: github.event_name != 'pull_request'
+      - id: scope
+        if: github.event_name == 'push'
         run: |
-          if [ "${{ github.event_name }}" = push ] && ! git diff --name-only HEAD^1 HEAD | grep -qE '^(registry/apps\.json|README\.md|scripts/|\.github/workflows/ci\.yml)'; then
-            echo "Nothing the entries are checked with changed; only the offline checks run."
-            python3 scripts/validate.py --offline
-            exit 0
+          if ! git diff --name-only HEAD^1 HEAD | grep -qE '^(registry/apps\.json|README\.md|scripts/|\.github/workflows/ci\.yml)'; then
+            echo "offline=true" >> "$GITHUB_OUTPUT"
           fi
-          python3 scripts/validate.py
+      - name: Offline checks only (nothing the entries are checked with changed)
+        if: steps.scope.outputs.offline == 'true'
+        run: python3 scripts/validate.py --offline
+      # CI alert closes a branch's "CI is failing" issue only when this step passed: keep its name in step with ci-alert.yml.
+      - name: Check every entry against its repository
+        if: github.event_name != 'pull_request' && steps.scope.outputs.offline != 'true'
+        run: python3 scripts/validate.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
           VALIDATE_CACHE: ${{ github.event_name != 'schedule' && format('{0}/zip-reads.json', runner.temp) || '' }}
