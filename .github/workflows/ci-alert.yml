@@ -2,7 +2,8 @@ name: CI alert
 
 # One rolling issue per branch ("CI is failing on develop"), opened when CI fails on main or
 # develop (a push, or the weekly run catching a plugin's new release breaking its entry) and
-# closed when CI passes there again, so a red branch isn't left unnoticed for days.
+# closed when a run that checked every entry passes there again, so a red branch isn't left unnoticed for days. A
+# passing run that checked only some entries or none live (offline, or a pull request's) proves nothing about the failure.
 # GitHub runs workflow_run workflows only from the default branch, so this starts working once
 # it's on main.
 on:
@@ -12,6 +13,7 @@ on:
     branches: [main, develop]
 
 permissions:
+  actions: read
   issues: write
 
 jobs:
@@ -25,6 +27,7 @@ jobs:
       RUN_URL: ${{ github.event.workflow_run.html_url }}
       SHA: ${{ github.event.workflow_run.head_sha }}
       EVENT: ${{ github.event.workflow_run.event }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
     steps:
       - run: |
           title="CI is failing on $BRANCH"
@@ -39,5 +42,10 @@ jobs:
               gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
             fi
           elif [ -n "$number" ]; then
+            checked=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '[.jobs[].steps[] | select(.name == "Check every entry against its repository" and .conclusion == "success")] | length')
+            if [ "$checked" = 0 ]; then
+              echo "This run didn't check every entry, so the issue stays open."
+              exit 0
+            fi
             gh issue close "$number" --repo "$GITHUB_REPOSITORY" --reason completed --comment "CI passes on \`$BRANCH\` again: $RUN_URL"
           fi

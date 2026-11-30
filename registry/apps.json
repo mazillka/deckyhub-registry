@@ -6037,7 +6037,7 @@
       "repo": "redsoap-blip/DeckyFontPicker",
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Font Picker"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "asset": { "include": [".zip"], "exclude": ["source", "-lite"] }
     },
     {
       "id": "vistazo-decky",
