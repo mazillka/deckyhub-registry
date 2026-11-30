@@ -9897,7 +9897,7 @@
     {
       "id": "decky-mangopeel-alphonso",
       "name": "MangoPeel Alphonso",
-      "description": "An independently maintained MangoPeel fork for customizing Steam Deck performance overlay styles.",
+      "description": "alexanderclin's standalone version of a MangoPeel Neo fork, with a switch to stretch the horizontal overlay or fit it to its items. Installing it replaces MangoPeel Neo.",
       "repo": "alexanderclin/decky-mangopeel-alphonso",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["MangoPeel Alphonso"] },
