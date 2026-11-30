@@ -1,9 +1,12 @@
 import sys
+import json
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
+from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
+from validate import REGISTRY, load_registry_apps
 from validate import rest_shape  # noqa: E402
 
 
@@ -261,6 +264,34 @@ class BuildReleaseIndexTests(unittest.TestCase):
             "assets": [{"name": "a.zip", "browser_download_url": "d", "size": 3, "digest": "sha256:ab", "download_count": 5}],
         })
 
+
+class DeprecationTests(unittest.TestCase):
+    def test_a_reviewed_mark_wins_over_the_archive_flag_and_nothing_is_said_without_either(self):
+        entry = {"repo": "o/a"}
+        self.assertEqual(deprecation(entry, {"archived": False}, {}), {})
+        self.assertEqual(deprecation(entry, {"archived": True}, {}), {"deprecated": "archived", "deprecatedUrl": "https://github.com/o/a"})
+        mark = {"o/a": {"source": "author", "url": "https://x", "replacedBy": "o/b"}}
+        self.assertEqual(deprecation(entry, {"archived": True}, mark), {"deprecated": "author", "deprecatedUrl": "https://x", "replacedBy": "o/b"})
+
+    def test_every_mark_names_a_listed_plugin_and_says_where_it_can_be_read(self):
+        listed = {app["repo"].casefold() for app in load_registry_apps(REGISTRY)}
+        for repo, mark in json.loads(DEPRECATED.read_text(encoding="utf-8"))["plugins"].items():
+            with self.subTest(repo=repo):
+                self.assertIn(repo.casefold(), listed)
+                self.assertIn(mark["source"], ("author", "registry"))
+                self.assertTrue(mark["url"].startswith("https://"))
+                self.assertLessEqual(set(mark), {"source", "url", "replacedBy"})
+                self.assertRegex(mark.get("replacedBy", "o/a"), r"^[\w.-]+/[\w.-]+$")
+
+
+class DeclaredStoreOriginalTests(unittest.TestCase):
+    def test_a_shared_name_goes_to_the_declared_store_original_and_not_to_the_fork(self):
+        original = {"name": "Tool", "repo": "someone/tool", "detect": {"names": ["Tool (Decky store)"]}, "store": True}
+        fork = {"name": "Tool", "repo": "other/tool", "detect": {"names": ["Tool"]}}
+        contested = contested_names([original, fork], {"tool": {"a person"}})
+        stable = {"tool": ("a person", ["1.0.0"])}
+        self.assertEqual(store_entry(original, {"tool": 5}, contested=contested, stable=stable), {"downloads": 5, "versions": ["1.0.0"]})
+        self.assertIsNone(store_entry(fork, {"tool": 5}, contested=contested, stable=stable, fork=True))
 
 if __name__ == "__main__":
     unittest.main()

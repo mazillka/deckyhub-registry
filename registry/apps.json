@@ -216,8 +216,7 @@
       "repo": "bonorca/DeckSMB",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckSMB"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] },
-      "knownIssues": [{ "title": "Installed plugin identity could not be verified: the 1.0.3 release ZIP declares the Decky plugin template instead of this repository.", "url": "https://github.com/bonorca/DeckSMB/issues/2" }]
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "panel-de-control",
@@ -226,8 +225,7 @@
       "repo": "Hooandee/panel-de-control",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Panel de Control"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] },
-      "knownIssues": [{ "title": "Installed plugin identity could not be verified: the 0.86.1 release ZIP does not declare its GitHub repository.", "url": "https://github.com/Hooandee/panel-de-control/issues/1232" }]
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "deckyshare",
@@ -687,10 +685,18 @@
       "description": "Tracks battery usage over time.",
       "repo": "safijari/steam-deck-battery-tracker",
       "category": "Performance",
-      "detect": { "type": "decky-plugin", "names": ["Battery Tracker"] },
+      "detect": { "type": "decky-plugin", "names": ["Battery Tracker (Decky store)"] },
       "asset": { "include": [".zip"], "exclude": ["source"] },
-      "store": true,
-      "githubUpdates": true
+      "store": true
+    },
+    {
+      "id": "steam-deck-battery-tracker-deckfilter",
+      "name": "Battery Tracker",
+      "description": "Tracks battery usage over time (DeckFilter's fork, with support for more handhelds).",
+      "repo": "DeckFilter/steam-deck-battery-tracker",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Battery Tracker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "betterkeyboard",
@@ -808,7 +814,6 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Localsend"] },
       "asset": { "include": [".zip"], "exclude": ["source"] },
-      "knownIssues": [{ "title": "Shows an update that never sticks: its release tag v0.45 doesn't match the plugin's version 0.4.5", "url": "https://github.com/MoYoez/Decky-LocalSend/issues/3" }],
       "store": true,
       "githubUpdates": true
     },
@@ -1440,7 +1445,7 @@
       "repo": "silverfoxy/decktation",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decktation"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "asset": { "include": [".zip"], "exclude": ["source", "rootless"] }
     },
     {
       "id": "decky-optiscaler",
@@ -7152,15 +7157,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "steamdeck-display",
-      "name": "DeckDisplay",
-      "description": "Turns the Steam Deck into a wired, low-latency touchscreen monitor for a PC over USB Type-C.",
-      "repo": "Roskud/steamdeck-display",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["DeckDisplay"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "claude-decky-loader-plugin",
       "name": "Claude Sessions",
       "description": "Browse, read and continue your Claude Code sessions from Steam Big Picture / Game Mode.",
@@ -7416,6 +7412,16 @@
       "id": "decky-notifications",
       "name": "Decky Notifications",
       "description": "Receive notifications from smartphone using KDE Connect Protocol",
+      "repo": "Firemoon777/decky-notifications",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Notifications (Decky store)"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] },
+      "store": true
+    },
+    {
+      "id": "decky-notifications-zany130",
+      "name": "Decky Notifications",
+      "description": "Receive notifications from smartphone using KDE Connect Protocol (zany130's fork, with changes for newer KDE Connect versions and Python 3.14)",
       "repo": "zany130/decky-notifications",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Notifications"] },
@@ -7738,11 +7744,11 @@
     },
     {
       "id": "droid-deck-loader",
-      "name": "Droid Deck Loader",
-      "description": "Install and update DroidDeck Proton and DroidDeck Turnip from GitHub releases.",
-      "repo": "evoluketion/droid-deck-loader",
+      "name": "Decky Compat Loader",
+      "description": "Install and update DroidDeck Proton, DroidDeck Turnip and Lepton 14 from GitHub releases.",
+      "repo": "evoluketion/decky-compat-loader",
       "category": "Launch Options",
-      "detect": { "type": "decky-plugin", "names": ["Droid Deck Loader"] },
+      "detect": { "type": "decky-plugin", "names": ["Decky Compat Loader", "Droid Deck Loader"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
@@ -9842,6 +9848,141 @@
       "repo": "fotlim/decky-bt-speaker",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Bluetooth Speaker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "hyrule-tracker",
+      "name": "Hyrule Tracker",
+      "description": "Track your Ocarina of Time Remake saves in Steam Deck Gaming Mode.",
+      "repo": "jv-prado/hyrule-tracker",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Hyrule Tracker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckplayer",
+      "name": "DeckSpeaker",
+      "description": "Use your Steam Deck as a Bluetooth speaker for your iPhone, controlled from the Quick Access Menu. Works without Wi-Fi.",
+      "repo": "yak3d/deckplayer",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckSpeaker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "oceanvagabond-decky-net-merge",
+      "name": "Net-Merge",
+      "description": "Split multi-connection traffic across Wi-Fi, USB tethering, and Ethernet using net-merge.",
+      "repo": "OceanVagabond/decky-net-merge",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Net-Merge"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-stream-hdr",
+      "name": "StreamHDR",
+      "description": "StreamHDR is a Decky plugin that brings BT.2020 PQ HDR streaming to Steam Remote Play.",
+      "repo": "gyuholee-dev/decky-stream-hdr",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["StreamHDR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "itsuhmedario-helixsr-decky",
+      "name": "HelixSR",
+      "description": "Install, update, apply, and live-configure HelixSR and HelixSR-Scaler entirely from SteamOS Game Mode.",
+      "repo": "ItsUhMeDario/HelixSR-Decky",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["HelixSR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-gameinfo",
+      "name": "decky-GameInfo",
+      "description": "Decky 插件：打开 Steam 商店游戏详情页时，在页面顶部插入一张可收缩的速查面板，显示四项信息： 国区实时查询史低 是否已在游戏库 含共享库 是否在 XGP 会员库 Epic 是否曾免费",
+      "repo": "jmac1990cn/Decky-Gameinfo",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["decky-GameInfo"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "hotbar-decky",
+      "name": "HotBar",
+      "description": "Use a phone as a keyboard, shortcut pad and pointer for games. Pairs with the HotBar app over the local network.",
+      "repo": "Neilfau/hotbar-decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["HotBar"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "gaming-status-decky",
+      "name": "Gaming Status",
+      "description": "Reports what you're playing to Home Assistant over MQTT, for the Gaming Status integration.",
+      "repo": "adamjthompson/Gaming-Status-Decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Gaming Status"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-git-client",
+      "name": "Git Client",
+      "description": "Commit all, Pull, Push, Sync and Reset to remote for git checkouts on the Deck, right from Game Mode.",
+      "repo": "ollidiemaus/decky-git-client",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Git Client"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "shiori-patches-deck",
+      "name": "Shiori Patches",
+      "description": "Find and install patches for your visual novels from the Shiori patch list: 18+ restorations, translations and fixes, with one-step removal.",
+      "repo": "OWCramer/shiori-patches-deck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Shiori Patches"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steam-unblock",
+      "name": "Steam Unblock",
+      "description": "Adds hosts-file overrides so the Steam store and community load on ISPs that block them.",
+      "repo": "terminhnator/steam-unblock",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Steam Unblock"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamos-update-lock",
+      "name": "SteamOS Update Lock",
+      "description": "Lucchetto per gli aggiornamenti di SteamOS (funziona anche senza Decky) + store delle versioni con changelog, upgrade e downgrade a una...",
+      "repo": "loddi-o/steamos-update-lock",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["SteamOS Update Lock"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-wishlist-browser",
+      "name": "Wishlist Browser",
+      "description": "Controller-friendly Steam Wishlist browser with filters, sorting, HowLongToBeat times, and IsThereAnyDeal historical lows & multi-store...",
+      "repo": "MatthewJohnstonDev/decky-wishlist-browser",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Wishlist Browser"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-simple-hud",
+      "name": "Simple HUD",
+      "description": "A minimal four-item performance bar: time, FPS, battery %, and battery time left.",
+      "repo": "alexanderclin/decky-simple-hud",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Simple HUD"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "alexanderclin-mangopeel",
+      "name": "MangoPeel Stretch",
+      "description": "MangoPeel Neo fork with an option to fit the horizontal overlay to its items. Installing it replaces MangoPeel Neo and keeps its settings.",
+      "repo": "alexanderclin/MangoPeel",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["MangoPeel Stretch"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]

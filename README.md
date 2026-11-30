@@ -71,6 +71,7 @@ The same job writes `stats.json` for the [catalog](https://deckyhub.com/plugins/
 - **Fork:** the repository is a fork; the catalog says of what. Discovery lists a fork only while it's the active one: its original is archived, gone, or hasn't released since.
 - **Runs as root:** that release's `plugin.json` has `"root"` in its `flags`, so Decky Loader runs the plugin's backend as the `root` user. It can then read and change anything on the Deck: system files, other plugins, your data. Plenty of plugins need that for real reasons (fan and power control, drivers, VPNs, system settings), so it isn't a red flag by itself, but a bug or a malicious update can do far more harm.
 - **Self-update signs:** a check of the source found signs that the plugin can update itself: replacing its files around Decky Loader's installer, or handing a new release to that installer. They are signs, not proof of what it does; `selfUpdateSigns` says where each matched. Scans and warnings cover only the release they looked at, not what it fetches later. [`self-updaters.yml`](.github/workflows/self-updaters.yml) reads changed repositories daily ([`scan_self_updaters.py`](scripts/scan_self_updaters.py), rules in [`self_update.py`](scripts/self_update.py)) and opens a pull request with the file and line behind each new mark; nothing is published until it's merged. Fix a wrong or missing mark in [`self-update-overrides.json`](registry/self-update-overrides.json). The detector reads source on the default branch, not the release ZIP, and misses updaters it can't recognise, so **no mark doesn't mean no updater**.
+- **Deprecated:** `stats.json`'s `deprecated` says why: `archived` (the repository is archived on GitHub), `author` (its author says it is deprecated or no longer maintained) or `registry` (the registry's maintainers marked it, for example because another repository carries the plugin on; its author may not have said so). `deprecatedUrl` is where to read it, and `replacedBy` names a replacement when there is one. The last two sources are added by hand in `registry/deprecated.json`, after reading the page they link to. No mark proves nothing.
 - **AI:** the repository has files that set it up for AI coding assistants on its default branch (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.claude/`, `.cursor/`, `.github/copilot-instructions.md` and similar; `AI_FILES` in `validate.py`), its README says it's made with AI ("vibe-coded", "100% AI", "built with Claude Code", "written with the help of an AI assistant" and similar; `AI_README` in `validate.py`, not counting a negation like "not vibe-coded"), or one of the latest 100 default-branch commits was written, co-written (`Co-authored-by`) or signed ("Generated with Claude Code") by an AI tool: Claude, Codex, GitHub Copilot, Cursor, Aider, Devin, Jules or Amp, recognised by the tool's own email address (`AI_IDENTITIES` in `validate.py`). A plugin formed from another project (the entry's `upstream`, else the repository GitHub says it was forked from, but not a template) also shows that project's evidence, marked "From owner/name:". The badge's hint lists the evidence found, including commit links. A small set of reviewed commit links is kept as curated evidence after it ages out of that 100-commit window. These are signs of AI help, not proof of how much was used; no badge isn't proof no AI was used. The badge says nothing about quality or safety.
 - **Audit warnings:** what [Decky Extended Plugins' automated audit](https://decky-extended-plugins.beallio.com/audit) found in that release (matched by the ZIP's sha256, else by tag), or in a newer pre-release, that's worth a warning: **Blocked by audit** (malware or a broken archive), **Reads private data** (Steam login data, SSH keys, environment secrets), **Changes system startup** (shell profiles, `LD_PRELOAD`, kernel modules, udev rules), **Code not in its repo** (scripts or programs in the ZIP that aren't in its source), **Hidden code** (encoded or packed code), **Skips HTTPS checks**, **Runs downloaded scripts** (`curl … | sh`) and **Known vulnerabilities** (bundled libraries with published CVEs). Routine findings like `sudo`, `mount` or `systemctl` aren't shown: many plugins need them on SteamOS, and **Runs as root** already covers that. The mapping is `WARNINGS` in `build_release_index.py`. A warning isn't proof of harm and no warning isn't proof of safety. The workflow keeps one **Audit warnings** issue up to date: it's edited whenever warnings change (what's new first, then every plugin's current warnings), reopened when new ones appear and closed when nothing is flagged. If the audit site is down, the stats go out without warnings.
 
@@ -191,6 +192,7 @@ python scripts/build_decky_store.py releases.json out/store
 | AutoFlatpaks | Utilities | [jurassicplayer/decky-autoflatpaks](https://github.com/jurassicplayer/decky-autoflatpaks) |
 | AutoSuspend | Performance | [jurassicplayer/decky-autosuspend](https://github.com/jurassicplayer/decky-autosuspend) |
 | Battery Tracker | Performance | [safijari/steam-deck-battery-tracker](https://github.com/safijari/steam-deck-battery-tracker) |
+| Battery Tracker | Performance | [DeckFilter/steam-deck-battery-tracker](https://github.com/DeckFilter/steam-deck-battery-tracker) |
 | Better Keyboard | Utilities | [chenx-dust/BetterKeyboard](https://github.com/chenx-dust/BetterKeyboard) |
 | Bluetooth | Utilities | [Outpox/Bluetooth](https://github.com/Outpox/Bluetooth) |
 | CheatDeck | Launch Options | [SheffeyG/CheatDeck](https://github.com/SheffeyG/CheatDeck) |
@@ -894,7 +896,6 @@ python scripts/build_decky_store.py releases.json out/store
 | PDF Viewer | Customization | [IANmO0ne/pdf-viewer](https://github.com/IANmO0ne/pdf-viewer) |
 | T3 Code | Utilities | [PaoloDelCasale/decky-t3code](https://github.com/PaoloDelCasale/decky-t3code) |
 | LSFG-VK-Profile-Copier | Frame Generation | [hydroxycarbamide/decky-lsfg-vk-profile-copier](https://github.com/hydroxycarbamide/decky-lsfg-vk-profile-copier) |
-| DeckDisplay | Utilities | [Roskud/steamdeck-display](https://github.com/Roskud/steamdeck-display) |
 | Claude Sessions | Utilities | [brunoccst/claude-decky-loader-plugin](https://github.com/brunoccst/claude-decky-loader-plugin) |
 | SAM | Game Libraries | [Kowalski-coder/SAM-for-Decky-Loader](https://github.com/Kowalski-coder/SAM-for-Decky-Loader) |
 | ClarifyDeck | Utilities | [Amooomo/Clarifydeck](https://github.com/Amooomo/Clarifydeck) |
@@ -923,6 +924,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Offline Wiki Packs | Utilities | [Sabissimo/decky-offline-wiki-packs](https://github.com/Sabissimo/decky-offline-wiki-packs) |
 | AreUOK | Utilities | [flomonce/AreUOK-Decky-Plugin](https://github.com/flomonce/AreUOK-Decky-Plugin) |
 | Legion Go S Rumble | Controllers | [PacificSilent/decky-legion-go-s-rumble-config](https://github.com/PacificSilent/decky-legion-go-s-rumble-config) |
+| Decky Notifications | Utilities | [Firemoon777/decky-notifications](https://github.com/Firemoon777/decky-notifications) |
 | Decky Notifications | Utilities | [zany130/decky-notifications](https://github.com/zany130/decky-notifications) |
 | Decky Sbox | Utilities | [ljm625/decky-sbox](https://github.com/ljm625/decky-sbox) |
 | Custom Brightness | Game Libraries | [0xKim/decky-custom-brightness](https://github.com/0xKim/decky-custom-brightness) |
@@ -959,7 +961,7 @@ python scripts/build_decky_store.py releases.json out/store
 | TouchMouse | Utilities | [ax-zwk/decky-touchmouse](https://github.com/ax-zwk/decky-touchmouse) |
 | Decky Overlay | Game Libraries | [powange/decky-overlay](https://github.com/powange/decky-overlay) |
 | Decky SoT | Utilities | [powange/decky-sot](https://github.com/powange/decky-sot) |
-| Droid Deck Loader | Launch Options | [evoluketion/droid-deck-loader](https://github.com/evoluketion/droid-deck-loader) |
+| Decky Compat Loader | Launch Options | [evoluketion/decky-compat-loader](https://github.com/evoluketion/decky-compat-loader) |
 | OverTone | Customization | [SuicideFromVenus/OverTone](https://github.com/SuicideFromVenus/OverTone) |
 | zipline-uploader | Utilities | [Marshy-Madness/zipline-auto-uploader](https://github.com/Marshy-Madness/zipline-auto-uploader) |
 | DeckDepot | Utilities | [zany130/deckdepot](https://github.com/zany130/deckdepot) |
@@ -1190,6 +1192,21 @@ python scripts/build_decky_store.py releases.json out/store
 | Deck Stats | Game Libraries | [iwsen/deck-stats](https://github.com/iwsen/deck-stats) |
 | Replay Clips | Performance | [TomZandt/decky-replay-clips](https://github.com/TomZandt/decky-replay-clips) |
 | Bluetooth Speaker | Performance | [fotlim/decky-bt-speaker](https://github.com/fotlim/decky-bt-speaker) |
+| Hyrule Tracker | Utilities | [jv-prado/hyrule-tracker](https://github.com/jv-prado/hyrule-tracker) |
+| DeckSpeaker | Utilities | [yak3d/deckplayer](https://github.com/yak3d/deckplayer) |
+| Net-Merge | Utilities | [OceanVagabond/decky-net-merge](https://github.com/OceanVagabond/decky-net-merge) |
+| StreamHDR | Utilities | [gyuholee-dev/decky-stream-hdr](https://github.com/gyuholee-dev/decky-stream-hdr) |
+| HelixSR | Frame Generation | [ItsUhMeDario/HelixSR-Decky](https://github.com/ItsUhMeDario/HelixSR-Decky) |
+| decky-GameInfo | Game Libraries | [jmac1990cn/Decky-Gameinfo](https://github.com/jmac1990cn/Decky-Gameinfo) |
+| HotBar | Utilities | [Neilfau/hotbar-decky](https://github.com/Neilfau/hotbar-decky) |
+| Gaming Status | Utilities | [adamjthompson/Gaming-Status-Decky](https://github.com/adamjthompson/Gaming-Status-Decky) |
+| Git Client | Utilities | [ollidiemaus/decky-git-client](https://github.com/ollidiemaus/decky-git-client) |
+| Shiori Patches | Utilities | [OWCramer/shiori-patches-deck](https://github.com/OWCramer/shiori-patches-deck) |
+| Steam Unblock | Utilities | [terminhnator/steam-unblock](https://github.com/terminhnator/steam-unblock) |
+| SteamOS Update Lock | Utilities | [loddi-o/steamos-update-lock](https://github.com/loddi-o/steamos-update-lock) |
+| Wishlist Browser | Controllers | [MatthewJohnstonDev/decky-wishlist-browser](https://github.com/MatthewJohnstonDev/decky-wishlist-browser) |
+| Simple HUD | Performance | [alexanderclin/decky-simple-hud](https://github.com/alexanderclin/decky-simple-hud) |
+| MangoPeel Stretch | Performance | [alexanderclin/MangoPeel](https://github.com/alexanderclin/MangoPeel) |
 
 ## Where the plugins come from
 
@@ -1239,13 +1256,15 @@ Open a pull request against `develop` that adds one entry to [`registry/apps.jso
 | `id` | Unique, lowercase, kebab-case. |
 | `name`, `description`, `category` | What Discover shows. Reuse an existing category where one fits. |
 | `repo` | The plugin's GitHub `owner/name`. DeckyHub only ever downloads this repository's release assets. |
-| `detect.names` | The plugin's name exactly as its `plugin.json` reports it, so DeckyHub recognises it once installed. |
+| `detect.names` | The plugin's name exactly as its `plugin.json` reports it, so DeckyHub recognises it once installed. No two entries may share one: see **Two plugins with one name** below. |
 | `asset.include` / `asset.exclude` | Words that pick exactly one release ZIP. |
 | `releaseTagInclude` | Optional: only releases whose tag contains this, for repos that publish other releases too. |
 | `upstream` | Optional: the `owner/name` of the project this plugin was forked from, for a fork GitHub doesn't mark as one (the code was copied, not forked with the **Fork** button). It gets the **Fork** badge, linking to that project, like a GitHub fork. Older DeckyHub releases ignore it. |
 | `store` | Optional, `true`: the Decky store lists the plugin. Without `githubUpdates` it is **store only**: DeckyHub keeps the entry (it still shows in Discover and is recognised once installed) but offers no GitHub download, its page says to install it from the Decky store, and its GitHub releases aren't checked. Older DeckyHub releases ignore the key and keep offering the ZIP. |
 | `githubUpdates` | Optional, `true`, only with `store`: the Decky store is the default update source, and the user may choose GitHub for that plugin. Its releases are checked like any other entry's. DeckyHub releases that read `store` but not this key treat the entry as store only. |
 | `knownIssues` | Optional: known problems with the plugin itself (a release tag that doesn't match its version, a Decky Loader bug it hits...), listed in its **Manage** window: `[{"title": "...", "url": "https://..."}]`, each linking to its report. Remove one once it's fixed. Shown by DeckyHub releases after 3.2.2; older ones ignore it. |
+
+**Two plugins with one name** (usually a store plugin and a fork of it): list both, with the same `name`; DeckyHub titles them "Name by owner". The one installed from GitHub keeps the real name in `detect.names`. The store original, `"store": true`, gets `"Name (Decky store)"` there. Give each its own `description`. An installed copy is matched by the `repository` in its `package.json`, so a copy naming the original belongs to the original's entry even though the detect name differs. A fork that still names its original there is taken for the original once installed, until its author changes it.
 
 Every released DeckyHub reads this file, so keep changes additive. A change older versions can't read must bump `schemaVersion` (they reject it and keep their cached list) rather than reshape version 1.
 
@@ -1257,7 +1276,7 @@ CI runs on every pull request, on pushes to `main` and `develop`, and weekly bec
   ```bash
   DECKYHUB_REGISTRY=../deckyhub-registry/registry/apps.json python -m unittest tests.test_registry_schema
   ```
-- **Entries:** `scripts/validate.py` checks each entry the way DeckyHub will see it: the repository exists, each channel's newest release has exactly one ZIP matching `asset`, and that ZIP's `plugin.json` name is in `detect.names`. It warns when that ZIP's version doesn't match the release tag. It also rejects shared ids, repos and detect names, `DeckyHub` as a detect name, and a README table that doesn't match `apps.json`. `--offline` skips the GitHub checks.
+- **Entries:** `scripts/validate.py` checks each entry the way DeckyHub will see it: the repository exists, each channel's newest release has exactly one ZIP matching `asset`, and that ZIP's `plugin.json` name is in `detect.names`. It warns when that ZIP's version doesn't match the release tag, or when its `package.json` (else `plugin.json`) doesn't declare the entry's repository, which DeckyHub needs to verify the installed plugin. It also rejects shared ids, repos and detect names, `DeckyHub` as a detect name, and a README table that doesn't match `apps.json`. `--offline` skips the GitHub checks.
   ```bash
   GITHUB_TOKEN=$(gh auth token) python scripts/validate.py
   ```
