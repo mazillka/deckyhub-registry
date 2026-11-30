@@ -160,6 +160,19 @@ class PluginVersionTests(unittest.TestCase):
             self.assertFalse(validate.version_mismatch(tag, version), tag)
 
 
+class DeclaredRepositoryTests(unittest.TestCase):
+    def test_reads_what_deckyhub_reads(self):
+        for value, expected in (
+            ({"url": "git+https://github.com/Owner/Name.git"}, "owner/name"),
+            ("github:owner/name", "owner/name"),
+            ("git+ssh://git@github.com/owner/name.git", None),
+            ("https://github.com/SteamDeckHomebrew/decky-plugin-template", None),
+            (None, None),
+        ):
+            self.assertEqual(validate.declared_repository({}, {"repository": value})[1], expected, value)
+        self.assertEqual(validate.declared_repository({"repository": "owner/name"}, {})[1], "owner/name")
+
+
 class AiFilesTests(unittest.TestCase):
     def test_finds_ai_assistant_files_at_the_root_and_in_dot_github(self):
         result = {
@@ -207,6 +220,18 @@ class AiFilesTests(unittest.TestCase):
         app = {"id": "a", "repo": "o/a", "detect": {"names": ["A"]}}
         self.assertEqual(validate.static_errors([{**app, "store": True}]), [])
         self.assertTrue(validate.static_errors([{**app, "store": "yes"}]))
+
+    def test_github_updates_needs_true_on_a_store_entry(self):
+        app = {"id": "a", "repo": "o/a", "detect": {"names": ["A"]}}
+        self.assertEqual(validate.static_errors([{**app, "store": True, "githubUpdates": True}]), [])
+        for bad in ({"githubUpdates": True}, {"store": True, "githubUpdates": False}):
+            self.assertTrue(validate.static_errors([{**app, **bad}]), bad)
+
+    def test_only_a_store_only_entry_skips_the_release_check(self):
+        app = {"id": "a", "repo": "o/a", "asset": {"include": [".zip"], "exclude": []}, "detect": {"names": ["A"]}, "store": True}
+        repo = {"full_name": "o/a", "releases": []}
+        self.assertEqual(validate.github_problems(app, repo)[0], [])
+        self.assertTrue(validate.github_problems({**app, "githubUpdates": True}, repo)[0])
 
     def test_ai_tools_as_commit_authors_and_in_commit_notes(self):
         def commit(number, message="Fix", name="Dev", email="dev@example.com"):

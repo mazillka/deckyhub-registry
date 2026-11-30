@@ -1,9 +1,12 @@
 import sys
+import json
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
+from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
+from validate import REGISTRY, load_registry_apps
 from validate import rest_shape  # noqa: E402
 
 
@@ -189,6 +192,18 @@ class BuildReleaseIndexTests(unittest.TestCase):
         self.assertIs(plugin_stats(entry(), history, stars=lambda repo: 0, manifest=lambda asset: {}, rust=True)["rust"], True)
         self.assertNotIn("rust", plugin_stats(entry(), history, stars=lambda repo: 0, manifest=lambda asset: {}))
 
+    def test_stats_say_when_the_repository_was_created_if_github_told(self):
+        history = [release("v1", 1, [("plugin.zip", 5)])]
+        facts = {"stars": lambda repo: 0, "manifest": lambda asset: {}}
+        self.assertEqual(plugin_stats(entry(), history, created="2026-11-28T12:52:40Z", **facts)["created"], "2026-11-28T12:52:40Z")
+        self.assertNotIn("created", plugin_stats(entry(), history, **facts))
+
+    def test_stats_say_how_a_plugin_updates_itself_only_when_found(self):
+        facts = {"stars": lambda repo: 0, "manifest": lambda asset: {}}
+        history = [release("v1", 1, [("plugin.zip", 5)])]
+        self.assertEqual(plugin_stats(entry(), history, self_update="own", **facts)["selfUpdate"], "own")
+        self.assertNotIn("selfUpdate", plugin_stats(entry(), history, **facts))
+
     def test_a_project_formed_from_an_ai_made_one_inherits_its_evidence(self):
         nothing = lambda name: None  # noqa: E731
         parent = {"full_name": "Orig/A", "ai": ["CLAUDE.md", "AGENTS.md"]}
@@ -249,6 +264,34 @@ class BuildReleaseIndexTests(unittest.TestCase):
             "assets": [{"name": "a.zip", "browser_download_url": "d", "size": 3, "digest": "sha256:ab", "download_count": 5}],
         })
 
+
+class DeprecationTests(unittest.TestCase):
+    def test_a_reviewed_mark_wins_over_the_archive_flag_and_nothing_is_said_without_either(self):
+        entry = {"repo": "o/a"}
+        self.assertEqual(deprecation(entry, {"archived": False}, {}), {})
+        self.assertEqual(deprecation(entry, {"archived": True}, {}), {"deprecated": "archived", "deprecatedUrl": "https://github.com/o/a"})
+        mark = {"o/a": {"source": "author", "url": "https://x", "replacedBy": "o/b"}}
+        self.assertEqual(deprecation(entry, {"archived": True}, mark), {"deprecated": "author", "deprecatedUrl": "https://x", "replacedBy": "o/b"})
+
+    def test_every_mark_names_a_listed_plugin_and_says_where_it_can_be_read(self):
+        listed = {app["repo"].casefold() for app in load_registry_apps(REGISTRY)}
+        for repo, mark in json.loads(DEPRECATED.read_text(encoding="utf-8"))["plugins"].items():
+            with self.subTest(repo=repo):
+                self.assertIn(repo.casefold(), listed)
+                self.assertIn(mark["source"], ("author", "registry"))
+                self.assertTrue(mark["url"].startswith("https://"))
+                self.assertLessEqual(set(mark), {"source", "url", "replacedBy"})
+                self.assertRegex(mark.get("replacedBy", "o/a"), r"^[\w.-]+/[\w.-]+$")
+
+
+class DeclaredStoreOriginalTests(unittest.TestCase):
+    def test_a_shared_name_goes_to_the_declared_store_original_and_not_to_the_fork(self):
+        original = {"name": "Tool", "repo": "someone/tool", "detect": {"names": ["Tool (Decky store)"]}, "store": True}
+        fork = {"name": "Tool", "repo": "other/tool", "detect": {"names": ["Tool"]}}
+        contested = contested_names([original, fork], {"tool": {"a person"}})
+        stable = {"tool": ("a person", ["1.0.0"])}
+        self.assertEqual(store_entry(original, {"tool": 5}, contested=contested, stable=stable), {"downloads": 5, "versions": ["1.0.0"]})
+        self.assertIsNone(store_entry(fork, {"tool": 5}, contested=contested, stable=stable, fork=True))
 
 if __name__ == "__main__":
     unittest.main()

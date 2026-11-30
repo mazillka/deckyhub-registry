@@ -51,7 +51,9 @@ def static_errors(apps: list[dict]) -> list[str]:
         if upstream is not None and (not isinstance(upstream, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", upstream) or upstream.casefold() == app["repo"].casefold()):
             errors.append(f"{app['id']}: upstream {upstream!r} must be another repo's owner/name")
         if "store" in app and app["store"] is not True:
-            errors.append(f"{app['id']}: store must be true when present (the plugin is installed from the Decky store, not from GitHub)")
+            errors.append(f"{app['id']}: store must be true when present (the Decky store lists the plugin)")
+        if "githubUpdates" in app and (app["githubUpdates"] is not True or app.get("store") is not True):
+            errors.append(f"{app['id']}: githubUpdates must be true when present, on an entry with store: true")
     return errors
 
 
@@ -248,6 +250,26 @@ def plugin_version(manifest: dict | None, package: dict) -> str | None:
     return str(version) if version else None
 
 
+# Plugins made from Decky's template often keep its repository in package.json: that says nothing about them.
+TEMPLATE_REPOSITORIES = {"steamdeckhomebrew/decky-plugin-template"}
+
+
+def declared_repository(manifest: dict | None, package: dict) -> tuple[object, str | None]:
+    """(the repository value as written, the owner/name DeckyHub reads from it, else None): _plugin_repository in the
+    plugin's py_modules/deckyhub/apps.py, which matches an installed plugin to its entry by this."""
+    value = package.get("repository", (manifest or {}).get("repository"))
+    if isinstance(value, dict):
+        value = value.get("url")
+    if not isinstance(value, str):
+        return value, None
+    match = re.fullmatch(r"(?:(?:git\+)?https://github\.com/|git@github\.com:|github:)([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?",
+                         value, re.IGNORECASE)
+    repo = (match.group(1) if match else value).removesuffix(".git")
+    if not re.fullmatch(r"(?!\.+/)[A-Za-z0-9_.-]+/(?!\.+$)[A-Za-z0-9_.-]+", repo) or repo.casefold() in TEMPLATE_REPOSITORIES:
+        return value, None
+    return value, repo.casefold()
+
+
 def _version_number(value: str) -> list[int] | None:
     match = re.search(r"\d+(?:\.\d+)+", value)
     if not match:
@@ -291,8 +313,8 @@ def github_problems(app: dict, repo: dict | None = None) -> tuple[list[str], lis
         warnings.append(f"{label}: {app['repo']} was renamed to {repo['full_name']}; update repo")
     if repo.get("archived"):
         warnings.append(f"{label}: {repo['full_name']} is archived")
-    if app.get("store"):
-        return errors, warnings  # installed from the Decky store: its GitHub releases aren't offered, so they aren't checked
+    if app.get("store") and not app.get("githubUpdates"):
+        return errors, warnings  # store only: its GitHub releases aren't offered, so they aren't checked
     channels = channel_releases(app, repo["releases"])
     if not channels["prerelease"]:
         where = f" matching releaseTagInclude {app.get('releaseTagInclude')!r}" if app.get("releaseTagInclude") else ""
@@ -328,6 +350,10 @@ def github_problems(app: dict, repo: dict | None = None) -> tuple[list[str], lis
             errors.append(f"{where}: plugin.json name {name!r} isn't in detect.names {app['detect']['names']}")
         if version_mismatch(release["tag_name"], version := plugin_version(manifest, package)):
             warnings.append(f"{where}: the ZIP installs as version {version}, which doesn't match the tag; ask the author to make them match")
+        written, declared = declared_repository(manifest, package)
+        if name is not None and declared != app["repo"].casefold():
+            says = f"declares repository {written!r}" if written else "declares no repository"
+            warnings.append(f"{where}: the ZIP {says}, so DeckyHub can't verify the installed plugin as {app['repo']}")
     return errors, warnings
 
 
@@ -441,7 +467,7 @@ def releases_query(repo: str, first: int, after: str | None = None) -> str:
                 f"readme: object(expression: \"HEAD:README.md\") {{ ... on Blob {{ text }} }} readmeLower: object(expression: \"HEAD:readme.md\") {{ ... on Blob {{ text }} }} "
                 f"readmeTitle: object(expression: \"HEAD:Readme.md\") {{ ... on Blob {{ text }} }} "
                 f"recentHistory: defaultBranchRef {{ target {{ ... on Commit {{ history(first: {HISTORY}) {{ nodes {{ message url author {{ name email }} }} }} }} }} }} ")
-    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description isArchived isFork stargazerCount "
+    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description createdAt isArchived isFork stargazerCount "
             # backend: where a Decky plugin keeps Rust code (rust_backend reads it with the root).
             f"backend: object(expression: \"HEAD:backend\") {{ {TREE} }} "
             f"{ai_signs}"
@@ -541,7 +567,7 @@ def fetch_github(repos: list[str], every_release: bool = False) -> dict[str, dic
                 continue
             found[repo.casefold()] = {
                 "full_name": result["nameWithOwner"], "name": result["name"], "description": result["description"],
-                "archived": result["isArchived"], "stars": result["stargazerCount"],
+                "archived": result["isArchived"], "stars": result["stargazerCount"], "created": result.get("createdAt"),
                 # AI-assistant files on the default branch (see AI_FILES) and AI wording in
                 # its README (AI_README): [] when none.
                 "ai": ai_files(result),

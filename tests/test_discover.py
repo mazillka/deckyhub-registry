@@ -152,6 +152,13 @@ class DiscoverTests(unittest.TestCase):
         self.assertEqual([(entry["repo"], entry["downloads"]) for entry in found], [("o/date", 9), ("O/DUPLICATE", 3), ("o/type", 1)])
         self.assertEqual(malformed["latest_release"]["published_at"], "not-a-date")
 
+    def test_candidates_skip_an_item_with_no_usable_repo_instead_of_raising(self):
+        no_repo = item("o/busy", "Busy", downloads=5)
+        del no_repo["repo"]
+        wrong_type = {**item("o/quiet", "Quiet", downloads=1), "repo": None}
+        found = candidates([no_repo, wrong_type, item("o/good", "Good")], LISTED, NOW)
+        self.assertEqual([entry["repo"] for entry in found], ["o/good"])
+
     def test_extended_items_take_the_main_repo_and_store_details(self):
         storefront = {"plugins": {
             "a": {"name": "A", "versions": [{"repository": "o/a"}, {"repository": "o/a"}, {"repository": "fork/a"}]},
