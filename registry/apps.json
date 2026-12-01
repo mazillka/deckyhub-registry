@@ -9956,6 +9956,15 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Happ"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-chatpad",
+      "name": "Chatpad",
+      "description": "Type on your phone and Chatpad types it into the game. Built for MMO chat (WoW presets included).",
+      "repo": "GallagherSam/decky-chatpad",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Chatpad"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
