@@ -199,4 +199,4 @@ python scripts/validate.py --offline   # apps.json і таблиця Repositorie
 
 Copyright © 2026 Andrii Shevchuk-Yuhanets ([mazillka](https://github.com/mazillka)).
 
-[GPL-3.0](LICENSE.md). Кожен плагін зі списку належить своїм авторам і має власну ліцензію.
+[GPL-3.0-or-later](LICENSE.md). Кожен плагін зі списку належить своїм авторам і має власну ліцензію.
