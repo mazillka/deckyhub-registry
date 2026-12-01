@@ -25,7 +25,7 @@ Reject, and say why, when the repo:
 - is private, archived or missing;
 - has no release with a plugin ZIP (source-only repos can't be installed);
 - isn't a Decky plugin (no `plugin.json`, or the README describes something else);
-- is already listed (`repo` or a `detect.names` value in `registry/apps.json`), or uses the name `DeckyHub`;
+- is already listed (its `repo` is in `registry/apps.json`; only its name being taken is not a reason: follow the `same-name-plugins` skill), or uses the name `DeckyHub`;
 - is malware-shaped: asks for root or sudo outside Decky's own flags, downloads and runs unrelated binaries, or the README and code disagree. Flag it to the user instead of adding it.
 
 A plugin that is also in the official Decky store is fine to list.

@@ -272,6 +272,8 @@ def candidates(explorer: list[dict], apps: list[dict], now: datetime, ignored: s
     names = {name.casefold() for app in apps for name in app["detect"]["names"]} | {"deckyhub"}
     by_repo = {}
     for item in explorer:
+        if not isinstance(item.get("repo"), str) or not item["repo"]:
+            continue
         name = ((item.get("plugin") or {}).get("name") or "").strip()
         release = item.get("latest_release")
         published = None

@@ -68,4 +68,4 @@ The plugin repo's `tests/test_registry_schema.py` (this repo's CI runs it from t
 ## Security rules
 
 - Registry entries are trusted project data, but only GitHub release assets of the entry's own `repo` can ever be downloaded.
-- Never give an entry a `detect.names` value another entry already uses, and never `DeckyHub`; the plugin drops user-added entries that try, and the official list should never need to.
+- Never give an entry a `detect.names` value another entry already uses (two plugins with one name: the `same-name-plugins` skill), and never `DeckyHub`; the plugin drops user-added entries that try, and the official list should never need to.
