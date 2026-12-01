@@ -1214,6 +1214,12 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Game Profiles | Frame Generation | [Antonioescp/decky-game-profiles](https://github.com/Antonioescp/decky-game-profiles) |
 | MangoPeel Alphonso | Performance | [alexanderclin/decky-mangopeel-alphonso](https://github.com/alexanderclin/decky-mangopeel-alphonso) |
 | Decky Sync | Utilities | [MatthewJohnstonDev/decky-setup-sync](https://github.com/MatthewJohnstonDev/decky-setup-sync) |
+| QAM Rail | Customization | [pascaltll/qam-rail](https://github.com/pascaltll/qam-rail) |
+| Jedi-ReFrameShade4All-Armada | Frame Generation | [sauliiin/Jedi-ReFrameShade4All-Armada](https://github.com/sauliiin/Jedi-ReFrameShade4All-Armada) |
+| DS Bridge | Controllers | [Flairman30/ds-bridge](https://github.com/Flairman30/ds-bridge) |
+| Decky-instant-gaming | Utilities | [src893/Decky-instant-gaming](https://github.com/src893/Decky-instant-gaming) |
+| Deck Alarm | Utilities | [alexanderclin/decky-alarm](https://github.com/alexanderclin/decky-alarm) |
+| Happ | Utilities | [wyaredaze/decky-happ](https://github.com/wyaredaze/decky-happ) |
 
 ## Where the plugins come from
 

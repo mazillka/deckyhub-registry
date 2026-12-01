@@ -9911,6 +9911,60 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Sync"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "qam-rail",
+      "name": "QAM Rail",
+      "description": "QAM como barra lateral de iconos con lanzador rápido de apps.",
+      "repo": "pascaltll/qam-rail",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["QAM Rail"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "jedi-reframeshade4all-armada",
+      "name": "Jedi-ReFrameShade4All-Armada",
+      "description": "Jedi ReFrameShade4All for Armada (ARM64): OptiScaler ARM64EC upscaling (SGSR 2, FSR 2/3, XeSS) + ReShade (with addons) in a single...",
+      "repo": "sauliiin/Jedi-ReFrameShade4All-Armada",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["Jedi-ReFrameShade4All-Armada"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ds-bridge",
+      "name": "DS Bridge",
+      "description": "Experimental Bluetooth to virtual-USB bridge for DualShock 4 / DualSense.",
+      "repo": "Flairman30/ds-bridge",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["DS Bridge"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-instant-gaming",
+      "name": "Decky-instant-gaming",
+      "description": "Shows the Instant Gaming price (with stock status) beside the Steam price in your Steam store and wishlist.",
+      "repo": "src893/Decky-instant-gaming",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky-instant-gaming"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-alarm",
+      "name": "Deck Alarm",
+      "description": "Clock alarms, a countdown timer, and an on-the-hour / every-30-minutes chime. Fires a Steam toast plus a sound, even while you play.",
+      "repo": "alexanderclin/decky-alarm",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Deck Alarm"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-happ",
+      "name": "Happ",
+      "description": "Control Happ Proxy Utility from the Steam Deck Quick Access Menu.",
+      "repo": "wyaredaze/decky-happ",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Happ"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
