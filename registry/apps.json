@@ -9911,6 +9911,51 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Sync"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "qam-rail",
+      "name": "QAM Rail",
+      "description": "Turns the Quick Access Menu into a sidebar of icons with an app launcher. Its author calls it experimental, tested mostly on a ROG Ally.",
+      "repo": "pascaltll/qam-rail",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["QAM Rail"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "jedi-reframeshade4all-armada",
+      "name": "Jedi-ReFrameShade4All-Armada",
+      "description": "Jedi ReFrameShade4All for ARM64 handhelds running Armada: OptiScaler upscaling and Lossless Scaling frame generation. ReShade there is experimental.",
+      "repo": "sauliiin/Jedi-ReFrameShade4All-Armada",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["Jedi-ReFrameShade4All-Armada"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-instant-gaming",
+      "name": "Decky Instant Gaming",
+      "description": "Shows Instant Gaming prices in euros beside Steam's prices on your wishlist. Needs Allow Remote CEF Debugging turned on in Decky.",
+      "repo": "src893/Decky-instant-gaming",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky-instant-gaming"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-alarm",
+      "name": "Deck Alarm",
+      "description": "Clock alarms, a countdown timer, and an on-the-hour / every-30-minutes chime. Fires a Steam toast plus a sound, even while you play.",
+      "repo": "alexanderclin/decky-alarm",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Deck Alarm"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-happ",
+      "name": "Happ",
+      "description": "Controls the Happ proxy app from the Quick Access Menu. It can also download Happ and set up its system service.",
+      "repo": "wyaredaze/decky-happ",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Happ"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
