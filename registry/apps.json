@@ -9956,6 +9956,15 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Happ"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "animated-header-avatar",
+      "name": "Animated Header Avatar",
+      "description": "Animates your equipped Steam avatar frame in Game Mode's top bar, with optional avatar animation and status-strip hiding.",
+      "repo": "WondrousAtelier/decky-animated-header-avatar",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Animated Header Avatar"] },
+      "asset": { "include": ["animated-header-avatar-v", ".zip"], "exclude": ["source"] }
     }
   ]
 }

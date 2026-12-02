@@ -1219,6 +1219,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Instant Gaming | Utilities | [src893/Decky-instant-gaming](https://github.com/src893/Decky-instant-gaming) |
 | Deck Alarm | Utilities | [alexanderclin/decky-alarm](https://github.com/alexanderclin/decky-alarm) |
 | Happ | Utilities | [wyaredaze/decky-happ](https://github.com/wyaredaze/decky-happ) |
+| Animated Header Avatar | Customization | [WondrousAtelier/decky-animated-header-avatar](https://github.com/WondrousAtelier/decky-animated-header-avatar) |
 
 ## Where the plugins come from
 
