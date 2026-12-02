@@ -181,6 +181,15 @@ class AiFilesTests(unittest.TestCase):
         }
         self.assertEqual(validate.ai_files(result), [".cursorrules", ".github/copilot-instructions.md", "CLAUDE.md", "agents.MD"])
 
+    def test_funding_links_keep_only_https_on_the_platforms_own_domain(self):
+        link = lambda platform, url: {"platform": platform, "url": url}  # noqa: E731
+        good = [link("GITHUB", "https://github.com/sponsors/a"), link("KO_FI", "https://ko-fi.com/a"), link("CUSTOM", "https://example.org/donate")]
+        bad = [link("KO_FI", "http://ko-fi.com/a"), link("KO_FI", "https://evil.example/a"), link("PATREON", "https://user:pw@patreon.com/a"),
+               link("NEW_THING", "https://x.example/a"), link("CUSTOM", "javascript:alert(1)"), link("GITHUB", "https://github.com/sponsors/a"), link("KO_FI", ""), {}]
+        self.assertEqual(validate.funding_links(good + bad), good)
+        self.assertEqual(validate.funding_links(None), [])
+        self.assertEqual(len(validate.funding_links([link("CUSTOM", f"https://e.org/{i}") for i in range(9)])), validate.MAX_FUNDING)
+
     def test_rust_backend_is_a_cargo_toml_at_the_root_or_in_backend(self):
         tree = lambda *names: {"entries": [{"name": name} for name in names]}  # noqa: E731
         self.assertTrue(validate.rust_backend({"root": tree("main.py", "Cargo.toml")}))
