@@ -1220,6 +1220,9 @@ python scripts/build_decky_store.py releases.json out/store
 | Deck Alarm | Utilities | [alexanderclin/decky-alarm](https://github.com/alexanderclin/decky-alarm) |
 | Happ | Utilities | [wyaredaze/decky-happ](https://github.com/wyaredaze/decky-happ) |
 | Chatpad | Utilities | [GallagherSam/decky-chatpad](https://github.com/GallagherSam/decky-chatpad) |
+| SaveSync | Launch Options | [savesync-app/savesync-decky](https://github.com/savesync-app/savesync-decky) |
+| Legion Controls | Performance | [JPZ13/decky-legion](https://github.com/JPZ13/decky-legion) |
+| DeckBild | Frame Generation | [linuskemmann-bot/DeckBild](https://github.com/linuskemmann-bot/DeckBild) |
 
 ## Where the plugins come from
 

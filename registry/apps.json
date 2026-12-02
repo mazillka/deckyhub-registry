@@ -9965,6 +9965,33 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Chatpad"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "savesync-decky",
+      "name": "SaveSync",
+      "description": "Syncs and versions game saves (Steam, Switch emulators, RetroArch and more) with your own SaveSync server. Runs a bundled background program and can update itself.",
+      "repo": "savesync-app/savesync-decky",
+      "category": "Launch Options",
+      "detect": { "type": "decky-plugin", "names": ["SaveSync"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-legion",
+      "name": "Legion Controls",
+      "description": "Legion Go hardware controls, starting with the 80% battery charge limit.",
+      "repo": "JPZ13/decky-legion",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Legion Controls"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckbild",
+      "name": "DeckBild",
+      "description": "Upscaling and frame generation profiles for Vulkan and DirectX 12 games on Steam Deck OLED. Documentation is in German; the repository has no source code, only the release ZIP does.",
+      "repo": "linuskemmann-bot/DeckBild",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["DeckBild"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
