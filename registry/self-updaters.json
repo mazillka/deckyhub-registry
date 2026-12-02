@@ -475,7 +475,7 @@
   "mazillka/deckyhub-plugin": {
    "method": "decky",
    "evidence": [
-    "installer/install-deckyhub.sh:35: ZIP_URL=\"https://github.com/${REPO}/releases/download/${TAG}/DeckyHub-${TAG}.zip\"",
+    "installer/install-deckyhub.sh:38: ZIP_URL=\"https://github.com/${REPO}/releases/download/${TAG}/DeckyHub-${TAG}.zip\"",
     "src/components/DeckyHubUpdate.tsx:20: function selfUpdate(t: TFunc, release: Version[\"release\"]) {",
     "src/install.ts:35: // global `utilities/install_plugin` route to tell its native installer what"
    ]
@@ -495,7 +495,7 @@
     "lib/plugin_updater.py:25: _RELEASES_URL = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
     "lib/plugin_updater.py:1: \"\"\"Self-update logic for the Trailer TV plugin.",
     "calls: the plugin's updater module",
-    "lib/plugin_updater.py:342: zf.extractall(tmp_extract)"
+    "lib/plugin_updater.py:359: zf.extractall(tmp_extract)"
    ]
   },
   "mdeloughry/azeroth-addons": {
@@ -550,6 +550,14 @@
     "decky-dualsense-wired/py_modules/updater.py:96: z.extractall(stage)"
    ]
   },
+  "mubaraknumann/unifideck": {
+   "method": "decky",
+   "evidence": [
+    "py_modules/unifideck/auth/edge_browser/chrome_installer.py:48: f\"releases/download/{_RELEASE}/{_ARCHIVE_DIR}.tar.xz\"",
+    "src/lib/plugin-update.ts:4: * Split out of `components/settings/PluginUpdater.tsx` when the updater's",
+    "src/components/modals/PluginUpdateModal.tsx:389: \"utilities/install_plugin\","
+   ]
+  },
   "mwgih/deckymultiframegen": {
    "method": "decky",
    "evidence": [
@@ -570,9 +578,9 @@
   "necrosiak/bonecast": {
    "method": "decky",
    "evidence": [
-    "defaults/updater.py:45: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1101: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1110: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
+    "src/index.tsx:1152: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1161: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
@@ -588,7 +596,7 @@
    "method": "own",
    "evidence": [
     "defaults/updater.py:52: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "main.py:1270: async def apply_update(cls, url):",
+    "main.py:1273: async def apply_update(cls, url):",
     "calls: apply_update -> apply -> _apply_blocking",
     "defaults/updater.py:298: def _apply_blocking(url: str) -> None:"
    ]
@@ -617,6 +625,15 @@
     "src/components/UpdateBanner.tsx:16: * `utilities/install_plugin` route its store and \"Install Plugin from URL\" use."
    ]
   },
+  "pascaltll/qam-rail": {
+   "method": "own",
+   "evidence": [
+    "py_modules/qam_updates.py:33: return f\"https://{API_HOST}/repos/{repo}/releases?per_page=15\"",
+    "main.py:964: async def self_update(self) -> dict:",
+    "calls: self_update",
+    "main.py:969: return {\"ok\": False, \"error\": \"la versión dev no se actualiza desde GitHub (usa install.sh --dev)\"}"
+   ]
+  },
   "paulorband/decky-system-monitor": {
    "method": "own",
    "evidence": [
@@ -629,7 +646,7 @@
   "perotuncay/deckyhelixsrmanager": {
    "method": "decky",
    "evidence": [
-    "main.py:42: RELEASES_API = \"https://api.github.com/repos/lonewolf0622/HelixSR/releases?per_page=100\"",
+    "main.py:44: RELEASES_API = \"https://api.github.com/repos/lonewolf0622/HelixSR/releases?per_page=100\"",
     "src/index.tsx:2459: async function installPluginUpdate(u: PluginUpdate) {",
     "src/index.tsx:2460: tall = window.DeckyBackend?.callable?.(\"utilities/install_plugin\");"
    ]
@@ -653,9 +670,9 @@
   "polgonite/decky-wireguard": {
    "method": "decky",
    "evidence": [
-    "src/updater.tsx:7: st releasesURL = `https://api.github.com/repos/${repository}/releases?per_page=100`;",
-    "src/updater.tsx:1: import { fetchNoCors } from \"@decky/api\";",
-    "src/updater.tsx:86: await backend.call(\"utilities/install_plugin\", build.url, \"WireGuard\", build.version, build.hash, 2);"
+    "src/updater.tsx:8: st releasesURL = `https://api.github.com/repos/${repository}/releases`;",
+    "src/updater.tsx:1: import { fetchNoCors, toaster } from \"@decky/api\";",
+    "src/updater.tsx:169: await backend.call(\"utilities/install_plugin\", build.url, \"WireGuard\", build.version, build.hash, 2);"
    ]
   },
   "qualbyyy/decky-native-home": {
