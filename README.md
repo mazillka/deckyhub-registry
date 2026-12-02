@@ -1219,6 +1219,10 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Instant Gaming | Utilities | [src893/Decky-instant-gaming](https://github.com/src893/Decky-instant-gaming) |
 | Deck Alarm | Utilities | [alexanderclin/decky-alarm](https://github.com/alexanderclin/decky-alarm) |
 | Happ | Utilities | [wyaredaze/decky-happ](https://github.com/wyaredaze/decky-happ) |
+| Chatpad | Utilities | [GallagherSam/decky-chatpad](https://github.com/GallagherSam/decky-chatpad) |
+| SaveSync | Launch Options | [savesync-app/savesync-decky](https://github.com/savesync-app/savesync-decky) |
+| Legion Controls | Performance | [JPZ13/decky-legion](https://github.com/JPZ13/decky-legion) |
+| DeckBild | Frame Generation | [linuskemmann-bot/DeckBild](https://github.com/linuskemmann-bot/DeckBild) |
 | Animated Header Avatar | Customization | [WondrousAtelier/decky-animated-header-avatar](https://github.com/WondrousAtelier/decky-animated-header-avatar) |
 
 ## Where the plugins come from
