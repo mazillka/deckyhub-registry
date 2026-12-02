@@ -1223,6 +1223,7 @@ python scripts/build_decky_store.py releases.json out/store
 | SaveSync | Launch Options | [savesync-app/savesync-decky](https://github.com/savesync-app/savesync-decky) |
 | Legion Controls | Performance | [JPZ13/decky-legion](https://github.com/JPZ13/decky-legion) |
 | DeckBild | Frame Generation | [linuskemmann-bot/DeckBild](https://github.com/linuskemmann-bot/DeckBild) |
+| Animated Header Avatar | Customization | [WondrousAtelier/decky-animated-header-avatar](https://github.com/WondrousAtelier/decky-animated-header-avatar) |
 
 ## Where the plugins come from
 
