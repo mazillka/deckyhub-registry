@@ -9969,7 +9969,7 @@
     {
       "id": "savesync-decky",
       "name": "SaveSync",
-      "description": "Sync and version your saves from Steam, Switch emulators (Eden, Lichii, Ryujinx …), recomps, RetroArch and non-Steam games with your own...",
+      "description": "Syncs and versions game saves (Steam, Switch emulators, RetroArch and more) with your own SaveSync server. Runs a bundled background program and can update itself.",
       "repo": "savesync-app/savesync-decky",
       "category": "Launch Options",
       "detect": { "type": "decky-plugin", "names": ["SaveSync"] },
@@ -9987,7 +9987,7 @@
     {
       "id": "deckbild",
       "name": "DeckBild",
-      "description": "Bildprofile für Vulkan- und DirectX-12-Spiele auf dem Steam Deck OLED.",
+      "description": "Upscaling and frame generation profiles for Vulkan and DirectX 12 games on Steam Deck OLED. Documentation is in German; the repository has no source code, only the release ZIP does.",
       "repo": "linuskemmann-bot/DeckBild",
       "category": "Frame Generation",
       "detect": { "type": "decky-plugin", "names": ["DeckBild"] },
