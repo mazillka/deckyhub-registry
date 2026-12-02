@@ -467,7 +467,7 @@ def releases_query(repo: str, first: int, after: str | None = None) -> str:
                 f"readme: object(expression: \"HEAD:README.md\") {{ ... on Blob {{ text }} }} readmeLower: object(expression: \"HEAD:readme.md\") {{ ... on Blob {{ text }} }} "
                 f"readmeTitle: object(expression: \"HEAD:Readme.md\") {{ ... on Blob {{ text }} }} "
                 f"recentHistory: defaultBranchRef {{ target {{ ... on Commit {{ history(first: {HISTORY}) {{ nodes {{ message url author {{ name email }} }} }} }} }} }} ")
-    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description createdAt isArchived isFork stargazerCount "
+    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description createdAt isArchived isFork stargazerCount fundingLinks {{ platform url }} "
             # backend: where a Decky plugin keeps Rust code (rust_backend reads it with the root).
             f"backend: object(expression: \"HEAD:backend\") {{ {TREE} }} "
             f"{ai_signs}"
@@ -572,6 +572,8 @@ def fetch_github(repos: list[str], every_release: bool = False) -> dict[str, dic
                 # its README (AI_README): [] when none.
                 "ai": ai_files(result),
                 "rust": rust_backend(result),
+                # The repo's .github/FUNDING.yml, as GitHub parses it: [{platform, url}], [] when none.
+                "funding": [{"platform": link["platform"], "url": link["url"]} for link in result.get("fundingLinks") or [] if link.get("url")],
                 # A fork of a template (Decky's plugin template) is a new plugin, not a copy of one.
                 "fork": result["isFork"] and not (result["parent"] or {}).get("isTemplate"),
                 # The repo it was forked from: its name, whether it's archived and its newest release date.
