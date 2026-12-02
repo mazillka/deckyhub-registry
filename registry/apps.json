@@ -9956,6 +9956,15 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Happ"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-chatpad",
+      "name": "Chatpad",
+      "description": "Types text from your phone on your device, with WoW chat presets. Runs as root and starts a local web server by default; traffic isn't encrypted.",
+      "repo": "GallagherSam/decky-chatpad",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Chatpad"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
