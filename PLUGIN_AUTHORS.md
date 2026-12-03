@@ -1,0 +1,57 @@
+# For plugin authors
+
+DeckyHub lists Decky plugins straight from their GitHub releases. This page says what it reads from your release, so your plugin is listed correctly, installs, and shows updates. Nothing here is a quality or safety judgement: it only decides whether DeckyHub can find, install and update your plugin.
+
+## What your release needs
+
+DeckyHub downloads the plugin ZIP of your latest GitHub release and reads two files inside it. These are the files in the ZIP, not the ones in your source tree.
+
+| What | Where DeckyHub reads it | Why |
+| --- | --- | --- |
+| **One plugin ZIP per release** | The release's assets: any `.zip` whose name doesn't contain `source` | With two or more, it can't tell which is the plugin. Name an extra ZIP with `source` in it, or publish it elsewhere. |
+| **A `plugin.json` at the top of the ZIP** (or inside one folder) | Decky Loader's own file, with a `name` and a `flags` list | The `name` is what Decky Loader shows and what DeckyHub matches an installed copy by. |
+| **A `version`** | `plugin.json`, else `package.json` | DeckyHub compares this with the release to decide if an update exists. |
+| **A tag that matches that version** | The release tag, e.g. `v1.2.0`, against `1.2.0` | If they differ, the installed version never equals the release, so the same update is offered forever. |
+| **A `repository`** | `package.json` in the ZIP (else `plugin.json`): `"repository": "https://github.com/owner/name"` | DeckyHub recognises an installed plugin by this. A missing one, or Decky's template repository, means it can't tell your plugin from another with the same name. |
+
+## Check a release
+
+From a checkout of this repository:
+
+```bash
+# the latest release on GitHub
+python scripts/check_release.py owner/name
+
+# a ZIP you haven't published yet
+python scripts/check_release.py plugin.zip --tag v1.2.0 --repo owner/name
+```
+
+It prints what DeckyHub finds and what to change for each problem, and exits 1 if there is one. Set `GITHUB_TOKEN` to get past GitHub's 60 requests/hour limit. It uses the same reads as the registry's own check, so a release that passes here passes there.
+
+To check every release automatically, add a workflow to your plugin's repository:
+
+```yaml
+name: DeckyHub check
+on:
+  release:
+    types: [published]
+jobs:
+  deckyhub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mazillka/deckyhub-registry
+      - run: python3 scripts/check_release.py "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+```
+
+## Getting listed, and fixing your listing
+
+- **New plugin:** [open an issue](https://github.com/mazillka/deckyhub-registry/issues/new) with the repository, or see [Adding a plugin](README.md#adding-a-plugin) in the README. Plugins that pass the checks above are also found and proposed automatically.
+- **Wrong name, description, category or icon:** open an issue with the plugin and the change you want. The description and tags in your `plugin.json` (`publish`) are the best source, so keep them current.
+- **A release DeckyHub can't use:** run the check above, fix what it names in your next release and tell us. Listed plugins can also have a per-plugin asset filter in `registry/apps.json`, so a second ZIP isn't always a problem for a listed entry.
+- **Remove your plugin, or send people to the Decky store:** [the README](README.md#taking-a-plugin-off-deckyhub-or-sending-it-to-the-decky-store) says how.
+
+You don't need to publish to the Decky store for any of this: DeckyHub reads the GitHub release.
