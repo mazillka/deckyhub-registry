@@ -18,6 +18,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -208,25 +209,29 @@ def _read_json(archive: zipfile.ZipFile, name: str):
 
 def _read_zip_plugin_files(asset: dict) -> tuple[dict | None, dict]:
     with zipfile.ZipFile(RangedFile(asset["browser_download_url"], asset["size"])) as archive:
-        manifests = []
-        # The raw entry names (orig_filename), not Python's: on Windows zipfile turns a backslash into "/", but Linux, where Decky
-        # runs, unpacks "A\plugin.json" as a file with that name, so such a ZIP has no plugin.json there.
-        for entry in archive.infolist():
-            parts = entry.orig_filename.split("/")
-            if not entry.is_dir() and parts[-1] == "plugin.json" and "node_modules" not in parts[:-1]:
-                manifests.append(entry)
-        if not manifests:
-            return None, {}
-        depth = min(entry.orig_filename.count("/") for entry in manifests)
-        candidates = [entry for entry in manifests if entry.orig_filename.count("/") == depth]
-        if len(candidates) > 1:
-            names = ", ".join(repr(entry.filename) for entry in candidates)
-            raise ValueError(f"ambiguous plugin.json manifests in ZIP: {names}")
-        try:
-            package = _read_json(archive, candidates[0].filename.removesuffix("plugin.json") + "package.json")
-        except (KeyError, ValueError):
-            package = {}
-        return _read_json(archive, candidates[0].filename), package if isinstance(package, dict) else {}
+        return plugin_files_in(archive)
+
+
+def plugin_files_in(archive: zipfile.ZipFile) -> tuple[dict | None, dict]:
+    manifests = []
+    # The raw entry names (orig_filename), not Python's: on Windows zipfile turns a backslash into "/", but Linux, where Decky
+    # runs, unpacks "A\plugin.json" as a file with that name, so such a ZIP has no plugin.json there.
+    for entry in archive.infolist():
+        parts = entry.orig_filename.split("/")
+        if not entry.is_dir() and parts[-1] == "plugin.json" and "node_modules" not in parts[:-1]:
+            manifests.append(entry)
+    if not manifests:
+        return None, {}
+    depth = min(entry.orig_filename.count("/") for entry in manifests)
+    candidates = [entry for entry in manifests if entry.orig_filename.count("/") == depth]
+    if len(candidates) > 1:
+        names = ", ".join(repr(entry.filename) for entry in candidates)
+        raise ValueError(f"ambiguous plugin.json manifests in ZIP: {names}")
+    try:
+        package = _read_json(archive, candidates[0].filename.removesuffix("plugin.json") + "package.json")
+    except (KeyError, ValueError):
+        package = {}
+    return _read_json(archive, candidates[0].filename), package if isinstance(package, dict) else {}
 
 
 def zip_plugin_manifest(asset: dict) -> dict | None:
@@ -467,7 +472,7 @@ def releases_query(repo: str, first: int, after: str | None = None) -> str:
                 f"readme: object(expression: \"HEAD:README.md\") {{ ... on Blob {{ text }} }} readmeLower: object(expression: \"HEAD:readme.md\") {{ ... on Blob {{ text }} }} "
                 f"readmeTitle: object(expression: \"HEAD:Readme.md\") {{ ... on Blob {{ text }} }} "
                 f"recentHistory: defaultBranchRef {{ target {{ ... on Commit {{ history(first: {HISTORY}) {{ nodes {{ message url author {{ name email }} }} }} }} }} }} ")
-    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description createdAt isArchived isFork stargazerCount "
+    return (f"repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner name description createdAt isArchived isFork stargazerCount fundingLinks {{ platform url }} "
             # backend: where a Decky plugin keeps Rust code (rust_backend reads it with the root).
             f"backend: object(expression: \"HEAD:backend\") {{ {TREE} }} "
             f"{ai_signs}"
@@ -534,6 +539,30 @@ def inherited_ai(own: list[str] | None, source: str | None, source_ai: list[str]
     return own + [f"From {source}: {item}" for item in source_ai or [] if source and item not in own]
 
 
+# The domains of the platforms GitHub knows in FUNDING.yml (its fundingLinks builds their URLs); CUSTOM may be any site.
+FUNDING_HOSTS = {"GITHUB": {"github.com"}, "KO_FI": {"ko-fi.com"}, "PATREON": {"patreon.com"}, "OPEN_COLLECTIVE": {"opencollective.com"},
+                 "BUY_ME_A_COFFEE": {"buymeacoffee.com"}, "LIBERAPAY": {"liberapay.com"}, "TIDELIFT": {"tidelift.com"}, "POLAR": {"polar.sh"},
+                 "THANKS_DEV": {"thanks.dev"}, "COMMUNITY_BRIDGE": {"funding.communitybridge.org"}, "ISSUEHUNT": {"issuehunt.io"},
+                 "LFX_CROWDFUNDING": {"crowdfunding.lfx.linuxfoundation.org"}, "OTECHIE": {"otechie.com"}, "CUSTOM": None}
+MAX_FUNDING = 5
+
+
+def funding_links(links: list | None) -> list[dict]:
+    """The funding links worth showing, as [{platform, url}]: an https address with a host and no login in it, on the
+    platform's own domain (any site for CUSTOM), once each, at most MAX_FUNDING. Anything else is dropped."""
+    kept: list[dict] = []
+    for link in links or []:
+        platform, url = str((link or {}).get("platform") or ""), str((link or {}).get("url") or "")
+        parts = urllib.parse.urlsplit(url)
+        host = (parts.hostname or "").lower().removeprefix("www.")
+        allowed = FUNDING_HOSTS.get(platform, None)
+        if (parts.scheme != "https" or not host or parts.username or parts.password or " " in url or platform not in FUNDING_HOSTS
+                or (allowed is not None and host not in allowed) or any(item["url"] == url for item in kept)):
+            continue
+        kept.append({"platform": platform, "url": url})
+    return kept[:MAX_FUNDING]
+
+
 def fetch_github(repos: list[str], every_release: bool = False) -> dict[str, dict]:
     """Each repo's facts and newest RECENT releases (every_release: all of them, for an
     all-time download count), in the REST API's shape, keyed by the lowercase owner/name
@@ -572,6 +601,8 @@ def fetch_github(repos: list[str], every_release: bool = False) -> dict[str, dic
                 # its README (AI_README): [] when none.
                 "ai": ai_files(result),
                 "rust": rust_backend(result),
+                # The repo's .github/FUNDING.yml, as GitHub parses it: [{platform, url}], [] when none.
+                "funding": funding_links(result.get("fundingLinks")),
                 # A fork of a template (Decky's plugin template) is a new plugin, not a copy of one.
                 "fork": result["isFork"] and not (result["parent"] or {}).get("isTemplate"),
                 # The repo it was forked from: its name, whether it's archived and its newest release date.

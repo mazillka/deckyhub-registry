@@ -33,6 +33,7 @@ English · [Українська](README.uk.md)
 | Install DeckyHub | The [installation guide](https://github.com/mazillka/deckyhub-plugin#installing-deckyhub): a Desktop Mode installer that explains each step, plus options for when Decky Loader is already installed |
 | Browse the plugins | The [catalog](https://deckyhub.com/plugins/), or the [Repositories](#repositories) table |
 | Suggest or add a plugin | [Adding a plugin](#adding-a-plugin) |
+| Make my release work with DeckyHub, or check it | [PLUGIN_AUTHORS.md](PLUGIN_AUTHORS.md): what DeckyHub reads from a release, and a check you can run |
 | Remove my plugin, or send people to the Decky store | [Taking a plugin off DeckyHub](#taking-a-plugin-off-deckyhub-or-sending-it-to-the-decky-store) |
 | Read the published data | [DATA.md](DATA.md): every file, who reads it and its schema |
 | Work on the scripts | [Development](#development) |
@@ -861,7 +862,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Ubermoc Speech | Performance | [ubermoc/Ubermoc-Speech](https://github.com/ubermoc/Ubermoc-Speech) |
 | Wicked Dupe | Utilities | [koua29/decky-wicked-dupe](https://github.com/koua29/decky-wicked-dupe) |
 | Lurkbox | Utilities | [lurkbox/decky-lurkbox](https://github.com/lurkbox/decky-lurkbox) |
-| Hoard | Mod Managers | [godvig/decky-hoard](https://github.com/godvig/decky-hoard) |
+| Hoard | Utilities | [godvig/decky-hoard](https://github.com/godvig/decky-hoard) |
 | Clip Converter | Utilities | [Lexodeus/ClipConverter](https://github.com/Lexodeus/ClipConverter) |
 | Bedtime | Utilities | [paulmiro/decky-bedtime](https://github.com/paulmiro/decky-bedtime) |
 | PS5 Quiet | Performance | [honkhonk-mi/ps5-quiet](https://github.com/honkhonk-mi/ps5-quiet) |
@@ -1219,6 +1220,18 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Instant Gaming | Utilities | [src893/Decky-instant-gaming](https://github.com/src893/Decky-instant-gaming) |
 | Deck Alarm | Utilities | [alexanderclin/decky-alarm](https://github.com/alexanderclin/decky-alarm) |
 | Happ | Utilities | [wyaredaze/decky-happ](https://github.com/wyaredaze/decky-happ) |
+| Chatpad | Utilities | [GallagherSam/decky-chatpad](https://github.com/GallagherSam/decky-chatpad) |
+| SaveSync | Launch Options | [savesync-app/savesync-decky](https://github.com/savesync-app/savesync-decky) |
+| Legion Controls | Performance | [JPZ13/decky-legion](https://github.com/JPZ13/decky-legion) |
+| DeckBild | Frame Generation | [linuskemmann-bot/DeckBild](https://github.com/linuskemmann-bot/DeckBild) |
+| Animated Header Avatar | Customization | [WondrousAtelier/decky-animated-header-avatar](https://github.com/WondrousAtelier/decky-animated-header-avatar) |
+| Ludonimbus | Game Libraries | [Shupian0510/Ludonimbus](https://github.com/Shupian0510/Ludonimbus) |
+| Ally RGB | Customization | [gloverthe/AllyRGB](https://github.com/gloverthe/AllyRGB) |
+| 插件管理器 | Utilities | [wann1216/decky-plugin-manager](https://github.com/wann1216/decky-plugin-manager) |
+| Decomp Buddy | Performance | [TanookiStudios/decky-decomp-buddy](https://github.com/TanookiStudios/decky-decomp-buddy) |
+| Decky Ally RGB | Customization | [Dragonk/decky-ally-rgb](https://github.com/Dragonk/decky-ally-rgb) |
+| decky-fingerprint-unlock | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
+| Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
 | Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
 
 ## Where the plugins come from
@@ -1340,4 +1353,4 @@ Not affiliated with Valve or the Decky Loader project. This list is collected fr
 
 Copyright © 2026 Andrii Shevchuk-Yuhanets ([mazillka](https://github.com/mazillka)).
 
-[GPL-3.0](LICENSE.md). Each listed plugin belongs to its authors and has its own license.
+[GPL-3.0-or-later](LICENSE.md). Each listed plugin belongs to its authors and has its own license.

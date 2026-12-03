@@ -138,9 +138,9 @@
    "method": "own",
    "evidence": [
     "get-egpu-buddy.sh:18: TAG=$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p' | head -1)",
-    "decky-plugin/egpu-buddy/main.py:1181: def _update_plugin_files(version):",
+    "decky-plugin/egpu-buddy/main.py:1192: def _update_plugin_files(version):",
     "calls: _update_plugin_files",
-    "decky-plugin/egpu-buddy/main.py:1189: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
+    "decky-plugin/egpu-buddy/main.py:1200: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
    ]
   },
   "dmitrii-galantsev/vaportype": {
@@ -475,7 +475,7 @@
   "mazillka/deckyhub-plugin": {
    "method": "decky",
    "evidence": [
-    "installer/install-deckyhub.sh:35: ZIP_URL=\"https://github.com/${REPO}/releases/download/${TAG}/DeckyHub-${TAG}.zip\"",
+    "installer/install-deckyhub.sh:38: ZIP_URL=\"https://github.com/${REPO}/releases/download/${TAG}/DeckyHub-${TAG}.zip\"",
     "src/components/DeckyHubUpdate.tsx:20: function selfUpdate(t: TFunc, release: Version[\"release\"]) {",
     "src/install.ts:35: // global `utilities/install_plugin` route to tell its native installer what"
    ]
@@ -495,7 +495,7 @@
     "lib/plugin_updater.py:25: _RELEASES_URL = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
     "lib/plugin_updater.py:1: \"\"\"Self-update logic for the Trailer TV plugin.",
     "calls: the plugin's updater module",
-    "lib/plugin_updater.py:342: zf.extractall(tmp_extract)"
+    "lib/plugin_updater.py:359: zf.extractall(tmp_extract)"
    ]
   },
   "mdeloughry/azeroth-addons": {
@@ -550,6 +550,14 @@
     "decky-dualsense-wired/py_modules/updater.py:96: z.extractall(stage)"
    ]
   },
+  "mubaraknumann/unifideck": {
+   "method": "decky",
+   "evidence": [
+    "py_modules/unifideck/auth/edge_browser/chrome_installer.py:48: f\"releases/download/{_RELEASE}/{_ARCHIVE_DIR}.tar.xz\"",
+    "src/lib/plugin-update.ts:4: * Split out of `components/settings/PluginUpdater.tsx` when the updater's",
+    "src/components/modals/PluginUpdateModal.tsx:389: \"utilities/install_plugin\","
+   ]
+  },
   "mwgih/deckymultiframegen": {
    "method": "decky",
    "evidence": [
@@ -570,9 +578,9 @@
   "necrosiak/bonecast": {
    "method": "decky",
    "evidence": [
-    "defaults/updater.py:45: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1101: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1110: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
+    "src/index.tsx:1152: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1161: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
@@ -588,7 +596,7 @@
    "method": "own",
    "evidence": [
     "defaults/updater.py:52: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "main.py:1270: async def apply_update(cls, url):",
+    "main.py:1273: async def apply_update(cls, url):",
     "calls: apply_update -> apply -> _apply_blocking",
     "defaults/updater.py:298: def _apply_blocking(url: str) -> None:"
    ]
@@ -617,6 +625,15 @@
     "src/components/UpdateBanner.tsx:16: * `utilities/install_plugin` route its store and \"Install Plugin from URL\" use."
    ]
   },
+  "pascaltll/qam-rail": {
+   "method": "own",
+   "evidence": [
+    "py_modules/qam_updates.py:33: return f\"https://{API_HOST}/repos/{repo}/releases?per_page=15\"",
+    "main.py:964: async def self_update(self) -> dict:",
+    "calls: self_update",
+    "main.py:969: return {\"ok\": False, \"error\": \"la versión dev no se actualiza desde GitHub (usa install.sh --dev)\"}"
+   ]
+  },
   "paulorband/decky-system-monitor": {
    "method": "own",
    "evidence": [
@@ -629,7 +646,7 @@
   "perotuncay/deckyhelixsrmanager": {
    "method": "decky",
    "evidence": [
-    "main.py:42: RELEASES_API = \"https://api.github.com/repos/lonewolf0622/HelixSR/releases?per_page=100\"",
+    "main.py:44: RELEASES_API = \"https://api.github.com/repos/lonewolf0622/HelixSR/releases?per_page=100\"",
     "src/index.tsx:2459: async function installPluginUpdate(u: PluginUpdate) {",
     "src/index.tsx:2460: tall = window.DeckyBackend?.callable?.(\"utilities/install_plugin\");"
    ]
@@ -653,9 +670,9 @@
   "polgonite/decky-wireguard": {
    "method": "decky",
    "evidence": [
-    "src/updater.tsx:7: st releasesURL = `https://api.github.com/repos/${repository}/releases?per_page=100`;",
-    "src/updater.tsx:1: import { fetchNoCors } from \"@decky/api\";",
-    "src/updater.tsx:86: await backend.call(\"utilities/install_plugin\", build.url, \"WireGuard\", build.version, build.hash, 2);"
+    "src/updater.tsx:8: st releasesURL = `https://api.github.com/repos/${repository}/releases`;",
+    "src/updater.tsx:1: import { fetchNoCors, toaster } from \"@decky/api\";",
+    "src/updater.tsx:169: await backend.call(\"utilities/install_plugin\", build.url, \"WireGuard\", build.version, build.hash, 2);"
    ]
   },
   "qualbyyy/decky-native-home": {
@@ -717,6 +734,15 @@
     "main.py:5199: def _apply_plugin_update(self, latest: dict) -> list[str]:"
    ]
   },
+  "sauliiin/jedi-reframeshade4all-armada": {
+   "method": "own",
+   "evidence": [
+    "main.py:196: N_RELEASES_API = \"https://api.github.com/repos/zgauthier2000/fsr4-shader-performance-overrides/releases?per_page=30\"",
+    "main.py:5708: def _apply_plugin_update(self, latest: dict) -> list[str]:",
+    "calls: _apply_plugin_update",
+    "main.py:5708: def _apply_plugin_update(self, latest: dict) -> list[str]:"
+   ]
+  },
   "savagecore/xone-decky-plugin": {
    "method": "own",
    "evidence": [
@@ -724,6 +750,14 @@
     "main.py:299: async def apply_update(self) -> dict:",
     "calls: apply_update",
     "main.py:325: zip_ref.extractall(temp_extract)"
+   ]
+  },
+  "savesync-app/savesync-decky": {
+   "method": "decky",
+   "evidence": [
+    "main.py:27: DECKY_RELEASES\", \"https://api.github.com/repos/savesync-app/savesync-decky/releases/latest\"",
+    "src/index.tsx:81: async function installUpdate(): Promise<string | null> {",
+    "src/index.tsx:89: await backend.call(\"utilities/install_plugin\", r.url, \"SaveSync\", r.version, r.sha256, 2);"
    ]
   },
   "scottbabcock/glass-shelf": {
@@ -738,14 +772,14 @@
    "method": "decky",
    "evidence": [
     "src/data/update.ts:14: t RELEASES_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=10`;",
-    "src/data/update.ts:277: export async function installUpdate(",
+    "src/components/SettingsPanel.tsx:5: import { installUpdate, UpdateState, useUpdate } from '../data/update';",
     "src/data/update.ts:10: s updates to Decky's native installer ('utilities/install_plugin')."
    ]
   },
   "starkka15/gamevault": {
    "method": "own",
    "evidence": [
-    "main.py:854: api_url = \"https://api.github.com/repos/Starkka15/junkstore/releases/latest\"",
+    "main.py:853: api_url = \"https://api.github.com/repos/Starkka15/GameVault/releases/latest\"",
     "main.py:364: async def perform_self_update(download_url, websocket, sudo_password=\"\"):",
     "calls: perform_self_update",
     "main.py:467: zf.extractall(tmp_extract)"
@@ -762,9 +796,9 @@
   "turiusx/quest-compendium-decky": {
    "method": "decky",
    "evidence": [
-    "main.py:49: RELEASES_API = \"https://api.github.com/repos/TuriusX/Quest-Compendium-Decky/releases/latest\"",
+    "main.py:50: RELEASES_API = \"https://api.github.com/repos/TuriusX/Quest-Compendium-Decky/releases/latest\"",
     "src/update.ts:1: // \"Update available\": the plugin is installed by hand from GitHub and doesn't update by itself, so it checks the latest",
-    "src/update.ts:76: await backend.call(\"utilities/install_plugin\", url, \"Quest Compendium\", version, \"\", INSTALL_TYPE_UPDATE);"
+    "src/update.ts:114: await backend.call(\"utilities/install_plugin\", url, \"Quest Compendium\", version, \"\", INSTALL_TYPE_UPDATE);"
    ]
   },
   "tuthan/steamos-companion-decky": {
@@ -786,10 +820,10 @@
   "ubermoc/ubermoc-speech": {
    "method": "own",
    "evidence": [
-    "main.py:48: RELEASE_API = f\"https://api.github.com/repos/{REPO}/releases/latest\"",
-    "main.py:1422: async def install_update(self) -> dict:",
+    "main.py:51: RELEASE_API = f\"https://api.github.com/repos/{REPO}/releases/latest\"",
+    "main.py:1604: async def install_update(self) -> dict:",
     "calls: install_update -> _stage_update",
-    "main.py:1367: def _stage_update(self) -> tuple[str, str]:"
+    "main.py:1549: def _stage_update(self) -> tuple[str, str]:"
    ]
   },
   "ubermoc/ubermoc-warcraft-mod-updater": {
@@ -799,6 +833,14 @@
     "main.py:124: async def install_plugin_update(self) -> dict:",
     "calls: install_plugin_update -> install_plugin_update",
     "py_modules/ubermoc_wow/service.py:420: def install_plugin_update(self) -> dict:"
+   ]
+  },
+  "vaporgreen/greenscaler": {
+   "method": "decky",
+   "evidence": [
+    "py_modules/greenscaler/core.py:517: rel = http_json(\"https://api.github.com/repos/%s/releases?per_page=1\" % OPTI_REPO)[0]",
+    "src/i18n.ts:136: btnSelfUpdate: \"Atualizar o plugin\",",
+    "src/index.tsx:706: \"utilities/install_plugin\","
    ]
   },
   "viber85/game-library": {
@@ -832,6 +874,14 @@
     "py_modules/update.py:1: import json",
     "calls: the plugin's updater module",
     "py_modules/update.py:41: shutil.unpack_archive("
+   ]
+  },
+  "zany130/discdeck": {
+   "method": "decky",
+   "evidence": [
+    "py_modules/discdeck/redumper_bundle.py:26: LATEST_URL = \"https://api.github.com/repos/superg/redumper/releases/latest\"",
+    "src/index.tsx:6: requestDevelopmentInstall } from \"./api/installUpdate\";",
+    "src/api/installUpdate.ts:18: await call(\"utilities/install_plugin\", offer.artifactUrl, \"DiscDeck\", offer.version, offer.zipSha256, 2);"
    ]
   }
  }

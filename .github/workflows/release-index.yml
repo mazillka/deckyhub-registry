@@ -23,6 +23,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -82,7 +83,7 @@ jobs:
             gh issue edit "$number" --body-file "$RUNNER_TEMP/alerts.md"
             gh issue close "$number" --reason completed --comment "No listed plugin has an audit warning any more."
           elif [[ -z "$number" ]]; then
-            gh issue create --title "$title" --body-file "$RUNNER_TEMP/alerts.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/alerts.md" --label audit
           # Closed by hand with nothing new: leave it closed until the warnings change.
           elif [[ "$action" == changed ]]; then
             gh issue edit "$number" --body-file "$RUNNER_TEMP/alerts.md"
