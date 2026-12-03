@@ -33,6 +33,7 @@ English · [Українська](README.uk.md)
 | Install DeckyHub | The [installation guide](https://github.com/mazillka/deckyhub-plugin#installing-deckyhub): a Desktop Mode installer that explains each step, plus options for when Decky Loader is already installed |
 | Browse the plugins | The [catalog](https://deckyhub.com/plugins/), or the [Repositories](#repositories) table |
 | Suggest or add a plugin | [Adding a plugin](#adding-a-plugin) |
+| Make my release work with DeckyHub, or check it | [PLUGIN_AUTHORS.md](PLUGIN_AUTHORS.md): what DeckyHub reads from a release, and a check you can run |
 | Remove my plugin, or send people to the Decky store | [Taking a plugin off DeckyHub](#taking-a-plugin-off-deckyhub-or-sending-it-to-the-decky-store) |
 | Read the published data | [DATA.md](DATA.md): every file, who reads it and its schema |
 | Work on the scripts | [Development](#development) |
