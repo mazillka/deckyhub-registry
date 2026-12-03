@@ -1232,6 +1232,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Ally RGB | Customization | [Dragonk/decky-ally-rgb](https://github.com/Dragonk/decky-ally-rgb) |
 | decky-fingerprint-unlock | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
 | Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
+| Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
 
 ## Where the plugins come from
 
