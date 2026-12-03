@@ -1224,6 +1224,13 @@ python scripts/build_decky_store.py releases.json out/store
 | Legion Controls | Performance | [JPZ13/decky-legion](https://github.com/JPZ13/decky-legion) |
 | DeckBild | Frame Generation | [linuskemmann-bot/DeckBild](https://github.com/linuskemmann-bot/DeckBild) |
 | Animated Header Avatar | Customization | [WondrousAtelier/decky-animated-header-avatar](https://github.com/WondrousAtelier/decky-animated-header-avatar) |
+| Ludonimbus | Game Libraries | [Shupian0510/Ludonimbus](https://github.com/Shupian0510/Ludonimbus) |
+| Ally RGB | Customization | [gloverthe/AllyRGB](https://github.com/gloverthe/AllyRGB) |
+| 插件管理器 | Utilities | [wann1216/decky-plugin-manager](https://github.com/wann1216/decky-plugin-manager) |
+| Decomp Buddy | Performance | [TanookiStudios/decky-decomp-buddy](https://github.com/TanookiStudios/decky-decomp-buddy) |
+| Decky Ally RGB | Customization | [Dragonk/decky-ally-rgb](https://github.com/Dragonk/decky-ally-rgb) |
+| decky-fingerprint-unlock | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
+| Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
 
 ## Where the plugins come from
 

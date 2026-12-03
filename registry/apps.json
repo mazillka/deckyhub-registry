@@ -10001,6 +10001,69 @@
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Animated Header Avatar"] },
       "asset": { "include": ["animated-header-avatar-v", ".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ludonimbus",
+      "name": "Ludonimbus",
+      "description": "Cloud saves for non-Steam games: status, sync now, conflicts and version history from the quick access menu.",
+      "repo": "Shupian0510/Ludonimbus",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Ludonimbus"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "allyrgb",
+      "name": "Ally RGB",
+      "description": "Direct HID LampArray and ASUS Aura thumbstick RGB control for ROG Xbox Ally X and ROG Ally X on Bazzite/SteamOS.",
+      "repo": "gloverthe/AllyRGB",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Ally RGB"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-plugin-manager",
+      "name": "插件管理器",
+      "description": "Decky 插件管理器：一行一插件 + 胶囊开关一键彻底停用/启用，重要插件黄色标注，支持排序（同步侧边栏顺序）",
+      "repo": "wann1216/decky-plugin-manager",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["插件管理器"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-decomp-buddy",
+      "name": "Decomp Buddy",
+      "description": "Browse, install and play fan-made PC ports from Decomp Buddy without leaving Gaming Mode.",
+      "repo": "TanookiStudios/decky-decomp-buddy",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Decomp Buddy"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-ally-rgb",
+      "name": "Decky Ally RGB",
+      "description": "Full hardware RGB control for ASUS ROG Xbox Ally X (RC73XA) and ROG Ally on Bazzite & SteamOS.",
+      "repo": "Dragonk/decky-ally-rgb",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Decky Ally RGB"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-fingerprint-unlock",
+      "name": "decky-fingerprint-unlock",
+      "description": "Unlock Steam's Gaming Mode lock screen with a fingerprint sensor (FocalTech FT9769 2808:a78a, Egis, Synaptics, etc.) on SteamOS, CachyOS...",
+      "repo": "Dragonk/decky-fingerprint-unlock",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["decky-fingerprint-unlock"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "kls",
+      "name": "Keyboard Layout Switcher",
+      "description": "Change la disposition (AZERTY, QWERTY…) des claviers externes en mode Gaming, à chaud, avec une disposition mémorisée par clavier.",
+      "repo": "dehemka/kls",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Keyboard Layout Switcher"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
