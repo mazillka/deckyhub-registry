@@ -6708,9 +6708,9 @@
     {
       "id": "decky-hoard",
       "name": "Hoard",
-      "description": "Shows size on disk, including mods, on the game page for Steam and non-Steam games.",
+      "description": "See how big every game really is, mods included, and clear out what you no longer need.",
       "repo": "godvig/decky-hoard",
-      "category": "Mod Managers",
+      "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Hoard"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },

@@ -861,7 +861,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Ubermoc Speech | Performance | [ubermoc/Ubermoc-Speech](https://github.com/ubermoc/Ubermoc-Speech) |
 | Wicked Dupe | Utilities | [koua29/decky-wicked-dupe](https://github.com/koua29/decky-wicked-dupe) |
 | Lurkbox | Utilities | [lurkbox/decky-lurkbox](https://github.com/lurkbox/decky-lurkbox) |
-| Hoard | Mod Managers | [godvig/decky-hoard](https://github.com/godvig/decky-hoard) |
+| Hoard | Utilities | [godvig/decky-hoard](https://github.com/godvig/decky-hoard) |
 | Clip Converter | Utilities | [Lexodeus/ClipConverter](https://github.com/Lexodeus/ClipConverter) |
 | Bedtime | Utilities | [paulmiro/decky-bedtime](https://github.com/paulmiro/decky-bedtime) |
 | PS5 Quiet | Performance | [honkhonk-mi/ps5-quiet](https://github.com/honkhonk-mi/ps5-quiet) |
