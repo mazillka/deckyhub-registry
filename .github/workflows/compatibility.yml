@@ -8,9 +8,14 @@ on:
     - cron: '42 5 * * 1'
 permissions:
   contents: read
+# A newer push to the same PR cancels the run it replaces; pushes to main and develop always finish.
+concurrency:
+  group: compat-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   plugin:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
