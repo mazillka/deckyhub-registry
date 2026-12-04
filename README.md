@@ -1233,6 +1233,13 @@ python scripts/build_decky_store.py releases.json out/store
 | decky-fingerprint-unlock | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
 | Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
 | Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
+| Linux Auto SR | Frame Generation | [nobrainmonkey/Decky-NNSR](https://github.com/nobrainmonkey/Decky-NNSR) |
+| Domus | Utilities | [cchrkk/decky-domus](https://github.com/cchrkk/decky-domus) |
+| Decky Animations | Performance | [K1tsune12/decky-animations](https://github.com/K1tsune12/decky-animations) |
+| Deck Hotspot | Utilities | [kjames2001/decky-hotspot](https://github.com/kjames2001/decky-hotspot) |
+| Decky BetterTranslator | Utilities | [Map1e666/decky-bettertranslator](https://github.com/Map1e666/decky-bettertranslator) |
+| NeriPlayer Decky | Utilities | [MiaoluoYuanlina/NeriPlayer_Decky](https://github.com/MiaoluoYuanlina/NeriPlayer_Decky) |
+| Boot To | Utilities | [kjames2001/decky-boot-to](https://github.com/kjames2001/decky-boot-to) |
 
 ## Where the plugins come from
 
