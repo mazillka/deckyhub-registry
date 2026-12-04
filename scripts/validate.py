@@ -209,25 +209,29 @@ def _read_json(archive: zipfile.ZipFile, name: str):
 
 def _read_zip_plugin_files(asset: dict) -> tuple[dict | None, dict]:
     with zipfile.ZipFile(RangedFile(asset["browser_download_url"], asset["size"])) as archive:
-        manifests = []
-        # The raw entry names (orig_filename), not Python's: on Windows zipfile turns a backslash into "/", but Linux, where Decky
-        # runs, unpacks "A\plugin.json" as a file with that name, so such a ZIP has no plugin.json there.
-        for entry in archive.infolist():
-            parts = entry.orig_filename.split("/")
-            if not entry.is_dir() and parts[-1] == "plugin.json" and "node_modules" not in parts[:-1]:
-                manifests.append(entry)
-        if not manifests:
-            return None, {}
-        depth = min(entry.orig_filename.count("/") for entry in manifests)
-        candidates = [entry for entry in manifests if entry.orig_filename.count("/") == depth]
-        if len(candidates) > 1:
-            names = ", ".join(repr(entry.filename) for entry in candidates)
-            raise ValueError(f"ambiguous plugin.json manifests in ZIP: {names}")
-        try:
-            package = _read_json(archive, candidates[0].filename.removesuffix("plugin.json") + "package.json")
-        except (KeyError, ValueError):
-            package = {}
-        return _read_json(archive, candidates[0].filename), package if isinstance(package, dict) else {}
+        return plugin_files_in(archive)
+
+
+def plugin_files_in(archive: zipfile.ZipFile) -> tuple[dict | None, dict]:
+    manifests = []
+    # The raw entry names (orig_filename), not Python's: on Windows zipfile turns a backslash into "/", but Linux, where Decky
+    # runs, unpacks "A\plugin.json" as a file with that name, so such a ZIP has no plugin.json there.
+    for entry in archive.infolist():
+        parts = entry.orig_filename.split("/")
+        if not entry.is_dir() and parts[-1] == "plugin.json" and "node_modules" not in parts[:-1]:
+            manifests.append(entry)
+    if not manifests:
+        return None, {}
+    depth = min(entry.orig_filename.count("/") for entry in manifests)
+    candidates = [entry for entry in manifests if entry.orig_filename.count("/") == depth]
+    if len(candidates) > 1:
+        names = ", ".join(repr(entry.filename) for entry in candidates)
+        raise ValueError(f"ambiguous plugin.json manifests in ZIP: {names}")
+    try:
+        package = _read_json(archive, candidates[0].filename.removesuffix("plugin.json") + "package.json")
+    except (KeyError, ValueError):
+        package = {}
+    return _read_json(archive, candidates[0].filename), package if isinstance(package, dict) else {}
 
 
 def zip_plugin_manifest(asset: dict) -> dict | None:
