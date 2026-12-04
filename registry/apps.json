@@ -10209,6 +10209,25 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Master Browser"] },
       "asset": { "include": ["master-browser-decky-", ".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckscapes",
+      "name": "DeckScapes",
+      "description": "Dynamic environments for your Deck: immersive snowfall and interactive weather effects.",
+      "repo": "mrkingjaydee/DeckScapes",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["DeckScapes"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decklevel",
+      "name": "DeckLevel",
+      "description": "A motion-sickness horizon drawn over every game, driven by the device's motion sensors.",
+      "repo": "theory0452/MangoHud",
+      "releaseTagInclude": "decklevel-v",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckLevel"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
