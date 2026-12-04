@@ -10228,6 +10228,51 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckLevel"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-nnsr",
+      "name": "Linux Auto SR",
+      "description": "720p - 1080p AMD XDNA 2 NPU Neural Super-Resolution for Bazzite Linux (Zero Distrobox; supports Steam & Faugus Launcher repack games).",
+      "repo": "nobrainmonkey/Decky-NNSR",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["Linux Auto SR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-domus",
+      "name": "Domus",
+      "description": "Control Home Assistant lights, switches, scenes, scripts, automations and buttons from the Decky panel. Pair from your phone with a QR code.",
+      "repo": "cchrkk/decky-domus",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Domus"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-hotspot",
+      "name": "Deck Hotspot",
+      "description": "Wi-Fi hotspot that shares the Deck's own Wi-Fi connection from the same radio, with status and clients.",
+      "repo": "kjames2001/decky-hotspot",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Deck Hotspot"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-bettertranslator",
+      "name": "Decky BetterTranslator",
+      "description": "SteamOS / Steam Deck 实时游戏翻译插件（基于 cat-in-a-box/Decky-Translator 增强：全中文界面、OpenAI 兼容、腾讯云、百度翻译与本地离线）",
+      "repo": "Map1e666/decky-bettertranslator",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky BetterTranslator"] },
+      "asset": { "include": [".zip"], "exclude": ["source", "Offline"] }
+    },
+    {
+      "id": "decky-boot-to",
+      "name": "Boot To",
+      "description": "One-time reboot into another OS: firmware boot entries plus auto-detected bootable SD cards, USB drives and SSDs.",
+      "repo": "kjames2001/decky-boot-to",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Boot To"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

@@ -1235,6 +1235,11 @@ python scripts/build_decky_store.py releases.json out/store
 | Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
 | DeckScapes | Customization | [mrkingjaydee/DeckScapes](https://github.com/mrkingjaydee/DeckScapes) |
 | DeckLevel | Utilities | [theory0452/MangoHud](https://github.com/theory0452/MangoHud) |
+| Linux Auto SR | Frame Generation | [nobrainmonkey/Decky-NNSR](https://github.com/nobrainmonkey/Decky-NNSR) |
+| Domus | Utilities | [cchrkk/decky-domus](https://github.com/cchrkk/decky-domus) |
+| Deck Hotspot | Utilities | [kjames2001/decky-hotspot](https://github.com/kjames2001/decky-hotspot) |
+| Decky BetterTranslator | Utilities | [Map1e666/decky-bettertranslator](https://github.com/Map1e666/decky-bettertranslator) |
+| Boot To | Utilities | [kjames2001/decky-boot-to](https://github.com/kjames2001/decky-boot-to) |
 
 ## Where the plugins come from
 
