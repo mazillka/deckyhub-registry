@@ -47,6 +47,22 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 ```
 
+## Check your plugin before you apply
+
+Before you ask to be listed, run the same checks the registry runs on a new entry. You need [Python 3](https://www.python.org/downloads/) and a GitHub token (with the [GitHub CLI](https://cli.github.com/), `gh auth token` prints one):
+
+```bash
+GITHUB_TOKEN=$(gh auth token) python scripts/check_entry.py owner/name
+```
+
+It reads your public repository and its releases and prints:
+
+- `ok`: what DeckyHub found (the repository, the release it would show, the plugin's name).
+- `note`: facts DeckyHub's catalog would show or that you may want to know, such as a repository that is archived, a name another listed plugin already uses, a version like `0.0.1` that looks like a placeholder, or signs that AI tools were used. A note is not a problem and does not stop you being listed; it only says what DeckyHub sees and what that means.
+- `PROBLEM`: something that stops DeckyHub from listing, installing or updating the plugin, and what to change. The command then ends with an error, so you can also use it in a workflow.
+
+It uses the registry's own code, so what it reports is what the registry would report. It can't say whether an application is accepted: a person reads each one. It checks the newest release only, so run `check_release.py` (above) on a ZIP for the details inside it.
+
 ## Getting listed, and fixing your listing
 
 - **New plugin:** [open an issue](https://github.com/mazillka/deckyhub-registry/issues/new) with the repository, or see [Adding a plugin](README.md#adding-a-plugin) in the README. Plugins that pass the checks above are also found and proposed automatically.
