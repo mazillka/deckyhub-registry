@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "plugins": {
+    "example/fixture-clean": {
+      "stable": {
+        "tag": "v1.2.0",
+        "file": "fixture-clean.zip",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clamav": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        },
+        "yara": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        }
+      },
+      "releases": [
+        {
+          "tag": "v1.2.0",
+          "file": "fixture-clean.zip",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "clamav": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "yara": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "prerelease": false
+        },
+        {
+          "tag": "v1.1.0",
+          "file": "fixture-clean.zip",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "clamav": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "yara": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "prerelease": false
+        }
+      ]
+    },
+    "example/fixture-audit": {
+      "stable": {
+        "tag": "v0.4.0",
+        "file": "fixture-audit.zip",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clamav": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        },
+        "yara": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        },
+        "audit": {
+          "result": "complete",
+          "source": {
+            "result": "complete",
+            "findings": [
+              {
+                "rule": "source_file_differs",
+                "path": "main.py"
+              }
+            ]
+          }
+        }
+      },
+      "releases": [
+        {
+          "tag": "v0.4.0",
+          "file": "fixture-audit.zip",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "clamav": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "yara": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "audit": {
+            "result": "complete",
+            "source": {
+              "result": "complete",
+              "findings": [
+                {
+                  "rule": "source_file_differs",
+                  "path": "main.py"
+                }
+              ]
+            }
+          },
+          "prerelease": false
+        }
+      ]
+    },
+    "example/fixture-shared-fork": {
+      "stable": {
+        "tag": "v2.0.0",
+        "file": "fixture-shared-fork.zip",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clamav": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        },
+        "yara": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        }
+      },
+      "releases": [
+        {
+          "tag": "v2.0.0",
+          "file": "fixture-shared-fork.zip",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "clamav": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "yara": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "prerelease": false
+        }
+      ]
+    },
+    "example/fixture-shared-original": {
+      "stable": {
+        "tag": "v1.0.0",
+        "file": "fixture-shared-original.zip",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "clamav": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        },
+        "yara": {
+          "result": "clean",
+          "scannedAt": "2026-12-01T00:00:00Z"
+        }
+      },
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "file": "fixture-shared-original.zip",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "clamav": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "yara": {
+            "result": "clean",
+            "scannedAt": "2026-12-01T00:00:00Z"
+          },
+          "prerelease": false
+        }
+      ]
+    },
+    "example/fixture-unscanned": {
+      "stable": {
+        "tag": "v1.0.0",
+        "file": "fixture-unscanned.zip",
+        "sha256": "8c750d118c750d118c750d118c750d118c750d118c750d118c750d118c750d11"
+      },
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "file": "fixture-unscanned.zip",
+          "sha256": "8c750d118c750d118c750d118c750d118c750d118c750d118c750d118c750d11",
+          "prerelease": false
+        }
+      ]
+    }
+  }
+}

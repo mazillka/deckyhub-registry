@@ -26,3 +26,13 @@ Scheduled workflows run from `main`, and the scan branch is replaced on every ru
 - `registry/warnings.json` is the English label, explanation and tone of each audit warning. The plugin and the extension keep their own copy, and the site keeps one for when it can't read this file. Their tests compare the copies with this file. The plugin's translations stay in the plugin.
 - `registry/contract-cases.json` is input data and what every reader must make of it. `scans`: each scanner's result (`virusTotal` and `metaDefender` are the number of engines that flagged the ZIP, `null` without a report), the badge, and how many scanners found nothing. `warnings`: stats fields, and the warnings to show in order.
 - To change a text or a rule, change it here first, then in each reader. A reader's tests fail until its copy matches.
+
+## Fixture registry
+
+`fixtures/registry/` is a small fake registry for local development and screenshots, laid out like the addresses above (`refs/heads/main/registry/apps.json`, `release-index/{releases,stats}.json`, `virus-scans/{scans,plugins}.json`), so a reader needs only another base address. Its plugins are made up (`example/...`, with no real repository behind them) and cover a clean scan, an audit warning, two plugins sharing a name (a fork and the Decky store original), a plugin with no release and a release the scanner hasn't read. Serve it and point a reader at it:
+
+```bash
+python -m http.server 8765 --directory fixtures/registry   # then use http://localhost:8765/ in place of the raw.githubusercontent.com base
+```
+
+The site's `REGISTRY_RAW` (`devtools/plugin_data.py`) and the mock's registry URL in the plugin's `devtools/decky-mock/dev-server.py` take such a base. `tests/test_fixtures.py` checks every file against its schema, so a schema change that leaves the fixtures behind fails there. Nothing in the fixtures is published: it is not on `main`, `develop` or a release, and no DeckyHub reads it unless pointed at it.

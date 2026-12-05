@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "releases": {
+    "example/fixture-clean": [
+      {
+        "tag_name": "v1.2.0",
+        "name": "v1.2.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-11-20T12:00:00Z",
+        "html_url": "https://github.com/example/fixture-clean/releases/tag/v1.2.0",
+        "body": "Notes for v1.2.0.",
+        "pluginVersion": "1.2.0",
+        "assets": [
+          {
+            "name": "fixture-clean.zip",
+            "browser_download_url": "https://github.com/example/fixture-clean/releases/download/v1.2.0/fixture-clean.zip",
+            "size": 40960,
+            "digest": "sha256:5ec3c6a15ec3c6a15ec3c6a15ec3c6a15ec3c6a15ec3c6a15ec3c6a15ec3c6a1"
+          }
+        ]
+      },
+      {
+        "tag_name": "v1.1.0",
+        "name": "v1.1.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-11-05T12:00:00Z",
+        "html_url": "https://github.com/example/fixture-clean/releases/tag/v1.1.0",
+        "body": "Notes for v1.1.0.",
+        "pluginVersion": "1.1.0",
+        "assets": [
+          {
+            "name": "fixture-clean.zip",
+            "browser_download_url": "https://github.com/example/fixture-clean/releases/download/v1.1.0/fixture-clean.zip",
+            "size": 40960,
+            "digest": "sha256:a8dc98a6a8dc98a6a8dc98a6a8dc98a6a8dc98a6a8dc98a6a8dc98a6a8dc98a6"
+          }
+        ]
+      }
+    ],
+    "example/fixture-audit": [
+      {
+        "tag_name": "v0.4.0",
+        "name": "v0.4.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-11-18T12:00:00Z",
+        "html_url": "https://github.com/example/fixture-audit/releases/tag/v0.4.0",
+        "body": "Notes for v0.4.0.",
+        "pluginVersion": "0.4.0",
+        "assets": [
+          {
+            "name": "fixture-audit.zip",
+            "browser_download_url": "https://github.com/example/fixture-audit/releases/download/v0.4.0/fixture-audit.zip",
+            "size": 40960,
+            "digest": "sha256:3f48b48f3f48b48f3f48b48f3f48b48f3f48b48f3f48b48f3f48b48f3f48b48f"
+          }
+        ]
+      }
+    ],
+    "example/fixture-shared-fork": [
+      {
+        "tag_name": "v2.0.0",
+        "name": "v2.0.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-11-15T12:00:00Z",
+        "html_url": "https://github.com/example/fixture-shared-fork/releases/tag/v2.0.0",
+        "body": "Notes for v2.0.0.",
+        "pluginVersion": "2.0.0",
+        "assets": [
+          {
+            "name": "fixture-shared-fork.zip",
+            "browser_download_url": "https://github.com/example/fixture-shared-fork/releases/download/v2.0.0/fixture-shared-fork.zip",
+            "size": 40960,
+            "digest": "sha256:e2539a73e2539a73e2539a73e2539a73e2539a73e2539a73e2539a73e2539a73"
+          }
+        ]
+      }
+    ],
+    "example/fixture-shared-original": [
+      {
+        "tag_name": "v1.0.0",
+        "name": "v1.0.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-11-02T12:00:00Z",
+        "html_url": "https://github.com/example/fixture-shared-original/releases/tag/v1.0.0",
+        "body": "Notes for v1.0.0.",
+        "pluginVersion": "1.0.0",
+        "assets": [
+          {
+            "name": "fixture-shared-original.zip",
+            "browser_download_url": "https://github.com/example/fixture-shared-original/releases/download/v1.0.0/fixture-shared-original.zip",
+            "size": 40960,
+            "digest": "sha256:5846c7dc5846c7dc5846c7dc5846c7dc5846c7dc5846c7dc5846c7dc5846c7dc"
+          }
+        ]
+      }
+    ],
+    "example/fixture-unscanned": [
+      {
+        "tag_name": "v1.0.0",
+        "name": "v1.0.0",
+        "draft": false,
+        "prerelease": false,
+        "published_at": "2026-11-25T12:00:00Z",
+        "html_url": "https://github.com/example/fixture-unscanned/releases/tag/v1.0.0",
+        "body": "Notes for v1.0.0.",
+        "pluginVersion": "1.0.0",
+        "assets": [
+          {
+            "name": "fixture-unscanned.zip",
+            "browser_download_url": "https://github.com/example/fixture-unscanned/releases/download/v1.0.0/fixture-unscanned.zip",
+            "size": 40960,
+            "digest": "sha256:8c750d118c750d118c750d118c750d118c750d118c750d118c750d118c750d11"
+          }
+        ]
+      }
+    ]
+  }
+}

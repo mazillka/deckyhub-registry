@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "fixture-clean",
+      "name": "Fixture Clean",
+      "description": "A plugin with a clean scan and nothing to warn about.",
+      "repo": "example/fixture-clean",
+      "category": "Utilities",
+      "detect": {
+        "type": "decky-plugin",
+        "names": [
+          "Fixture Clean"
+        ]
+      },
+      "asset": {
+        "include": [
+          ".zip"
+        ],
+        "exclude": [
+          "source"
+        ]
+      }
+    },
+    {
+      "id": "fixture-audit",
+      "name": "Fixture Audit",
+      "description": "A plugin whose audit found signs worth showing.",
+      "repo": "example/fixture-audit",
+      "category": "Utilities",
+      "detect": {
+        "type": "decky-plugin",
+        "names": [
+          "Fixture Audit"
+        ]
+      },
+      "asset": {
+        "include": [
+          ".zip"
+        ],
+        "exclude": [
+          "source"
+        ]
+      }
+    },
+    {
+      "id": "fixture-shared",
+      "name": "Shared Name",
+      "description": "A fork that shares its name with a Decky store plugin.",
+      "repo": "example/fixture-shared-fork",
+      "category": "Utilities",
+      "detect": {
+        "type": "decky-plugin",
+        "names": [
+          "Shared Name"
+        ]
+      },
+      "asset": {
+        "include": [
+          ".zip"
+        ],
+        "exclude": [
+          "source"
+        ]
+      }
+    },
+    {
+      "id": "fixture-shared-store",
+      "name": "Shared Name",
+      "description": "The Decky store original of the same name.",
+      "repo": "example/fixture-shared-original",
+      "category": "Utilities",
+      "detect": {
+        "type": "decky-plugin",
+        "names": [
+          "Shared Name (Decky store)"
+        ]
+      },
+      "asset": {
+        "include": [
+          ".zip"
+        ],
+        "exclude": [
+          "source"
+        ]
+      },
+      "store": true
+    },
+    {
+      "id": "fixture-no-releases",
+      "name": "Fixture No Releases",
+      "description": "A listed plugin that has published no release yet.",
+      "repo": "example/fixture-no-releases",
+      "category": "Utilities",
+      "detect": {
+        "type": "decky-plugin",
+        "names": [
+          "Fixture No Releases"
+        ]
+      },
+      "asset": {
+        "include": [
+          ".zip"
+        ],
+        "exclude": [
+          "source"
+        ]
+      }
+    },
+    {
+      "id": "fixture-unscanned",
+      "name": "Fixture Unscanned",
+      "description": "A plugin with a release the scanner has not read yet.",
+      "repo": "example/fixture-unscanned",
+      "category": "Utilities",
+      "detect": {
+        "type": "decky-plugin",
+        "names": [
+          "Fixture Unscanned"
+        ]
+      },
+      "asset": {
+        "include": [
+          ".zip"
+        ],
+        "exclude": [
+          "source"
+        ]
+      }
+    }
+  ]
+}
