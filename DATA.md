@@ -35,4 +35,4 @@ Scheduled workflows run from `main`, and the scan branch is replaced on every ru
 python -m http.server 8765 --directory fixtures/registry   # then use http://localhost:8765/ in place of the raw.githubusercontent.com base
 ```
 
-The site's `REGISTRY_RAW` (`devtools/plugin_data.py`) and the mock's registry URL in the plugin's `devtools/decky-mock/dev-server.py` take such a base. `tests/test_fixtures.py` checks every file against its schema, so a schema change that leaves the fixtures behind fails there. Nothing in the fixtures is published: it is not on `main`, `develop` or a release, and no DeckyHub reads it unless pointed at it.
+The site's `REGISTRY_RAW` (`devtools/plugin_data.py`) is such a base. The plugin's `devtools/decky-mock/dev-server.py` serves its own registry on a made-up `registry.test` host (`FIXTURE_REGISTRIES`); it can load this `apps.json` there instead. `tests/test_fixtures.py` checks every file against its schema, so a schema change that leaves the fixtures behind fails there. Nothing in the fixtures is published: it is not on `main`, `develop` or a release, and no DeckyHub reads it unless pointed at it.
