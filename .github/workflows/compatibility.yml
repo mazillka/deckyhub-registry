@@ -19,13 +19,28 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin-ref: [main, develop]
+        # The two newest stable releases are what users run, which can be older than main.
+        plugin-ref: [main, develop, latest-release, previous-release]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: plugin
+        run: |
+          case "$PLUGIN_REF" in
+            latest-release) index=0 ;;
+            previous-release) index=1 ;;
+            *) echo "ref=$PLUGIN_REF" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          tag=$(gh api "repos/mazillka/deckyhub-plugin/releases?per_page=30" --jq "[.[] | select(.draft == false and .prerelease == false)][$index].tag_name")
+          test -n "$tag"
+          echo "ref=$tag" >> "$GITHUB_OUTPUT"
+          echo "Reading deckyhub-plugin $tag" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGIN_REF: ${{ matrix.plugin-ref }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: mazillka/deckyhub-plugin
-          ref: ${{ matrix.plugin-ref }}
+          ref: ${{ steps.plugin.outputs.ref }}
           path: reader-plugin
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

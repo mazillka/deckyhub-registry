@@ -1240,6 +1240,10 @@ python scripts/build_decky_store.py releases.json out/store
 | Deck Hotspot | Utilities | [kjames2001/decky-hotspot](https://github.com/kjames2001/decky-hotspot) |
 | Decky BetterTranslator | Utilities | [Map1e666/decky-bettertranslator](https://github.com/Map1e666/decky-bettertranslator) |
 | Boot To | Utilities | [kjames2001/decky-boot-to](https://github.com/kjames2001/decky-boot-to) |
+| Decky Mango Limiter | Performance | [lumen-tools/Decky-Mango-Limiter](https://github.com/lumen-tools/Decky-Mango-Limiter) |
+| Agent 余额 | Utilities | [wann1216/decky-agent-balance](https://github.com/wann1216/decky-agent-balance) |
+| 开源更新查询 | Utilities | [wann1216/decky-repo-watch](https://github.com/wann1216/decky-repo-watch) |
+| Size Viewer | Game Libraries | [Raxcoms/decky-size-viewer](https://github.com/Raxcoms/decky-size-viewer) |
 
 ## Where the plugins come from
 

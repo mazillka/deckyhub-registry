@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "files": {
+    "https://github.com/example/fixture-clean/releases/download/v1.2.0/fixture-clean.zip": {
+      "result": "clean",
+      "scannedAt": "2026-12-01T00:00:00Z",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine": "ClamAV 1.4",
+      "signatures": "2026-12-01",
+      "yara": {
+        "result": "clean",
+        "scannedAt": "2026-12-01T00:00:00Z"
+      }
+    },
+    "https://github.com/example/fixture-clean/releases/download/v1.1.0/fixture-clean.zip": {
+      "result": "clean",
+      "scannedAt": "2026-12-01T00:00:00Z",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine": "ClamAV 1.4",
+      "signatures": "2026-12-01",
+      "yara": {
+        "result": "clean",
+        "scannedAt": "2026-12-01T00:00:00Z"
+      }
+    },
+    "https://github.com/example/fixture-audit/releases/download/v0.4.0/fixture-audit.zip": {
+      "result": "clean",
+      "scannedAt": "2026-12-01T00:00:00Z",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine": "ClamAV 1.4",
+      "signatures": "2026-12-01",
+      "yara": {
+        "result": "clean",
+        "scannedAt": "2026-12-01T00:00:00Z"
+      },
+      "audit": {
+        "result": "complete",
+        "source": {
+          "result": "complete",
+          "findings": [
+            {
+              "rule": "source_file_differs",
+              "path": "main.py"
+            }
+          ]
+        }
+      }
+    },
+    "https://github.com/example/fixture-shared-fork/releases/download/v2.0.0/fixture-shared-fork.zip": {
+      "result": "clean",
+      "scannedAt": "2026-12-01T00:00:00Z",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine": "ClamAV 1.4",
+      "signatures": "2026-12-01",
+      "yara": {
+        "result": "clean",
+        "scannedAt": "2026-12-01T00:00:00Z"
+      }
+    },
+    "https://github.com/example/fixture-shared-original/releases/download/v1.0.0/fixture-shared-original.zip": {
+      "result": "clean",
+      "scannedAt": "2026-12-01T00:00:00Z",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine": "ClamAV 1.4",
+      "signatures": "2026-12-01",
+      "yara": {
+        "result": "clean",
+        "scannedAt": "2026-12-01T00:00:00Z"
+      }
+    }
+  }
+}
