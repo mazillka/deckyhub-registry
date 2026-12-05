@@ -10277,7 +10277,7 @@
     {
       "id": "decky-mango-limiter",
       "name": "Decky Mango Limiter",
-      "description": "Frame rate limiter for the Steam Deck using MangoHud's own limiter: Early (smoothest frame times) or Late (lowest latency), global and...",
+      "description": "Frame rate limiter built on MangoHud's own limiter, with Early or Late mode and global and per-game settings.",
       "repo": "lumen-tools/Decky-Mango-Limiter",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Decky Mango Limiter"] },
