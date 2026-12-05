@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "plugins": {
+    "example/fixture-clean": {
+      "downloads": 420,
+      "stars": 3,
+      "updated": "2026-11-20T12:00:00Z",
+      "root": false,
+      "created": "2026-10-01T00:00:00Z"
+    },
+    "example/fixture-audit": {
+      "downloads": 40,
+      "stars": 3,
+      "updated": "2026-11-18T12:00:00Z",
+      "root": false,
+      "created": "2026-10-01T00:00:00Z",
+      "warnings": [
+        "not-in-source"
+      ]
+    },
+    "example/fixture-shared-fork": {
+      "downloads": 10,
+      "stars": 3,
+      "updated": "2026-11-15T12:00:00Z",
+      "root": false,
+      "fork": "example/fixture-shared-original",
+      "created": "2026-10-01T00:00:00Z"
+    },
+    "example/fixture-shared-original": {
+      "downloads": 10,
+      "stars": 3,
+      "updated": "2026-11-02T12:00:00Z",
+      "root": false,
+      "created": "2026-10-01T00:00:00Z",
+      "store": {
+        "downloads": 900
+      }
+    },
+    "example/fixture-no-releases": {
+      "downloads": 0,
+      "stars": 3,
+      "updated": null,
+      "root": null,
+      "created": "2026-10-01T00:00:00Z"
+    },
+    "example/fixture-unscanned": {
+      "downloads": 10,
+      "stars": 3,
+      "updated": "2026-11-25T12:00:00Z",
+      "root": false,
+      "created": "2026-10-01T00:00:00Z"
+    }
+  }
+}
