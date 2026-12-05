@@ -10273,6 +10273,42 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Boot To"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-mango-limiter",
+      "name": "Decky Mango Limiter",
+      "description": "Frame rate limiter for the Steam Deck using MangoHud's own limiter: Early (smoothest frame times) or Late (lowest latency), global and...",
+      "repo": "lumen-tools/Decky-Mango-Limiter",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Decky Mango Limiter"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-agent-balance",
+      "name": "Agent 余额",
+      "description": "Decky 插件：逐行显示各家 AI 服务的余额与已消费金额，支持自动识别余额字段",
+      "repo": "wann1216/decky-agent-balance",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Agent 余额"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-repo-watch",
+      "name": "开源更新查询",
+      "description": "Watch open-source repositories and show which ones have new commits.",
+      "repo": "wann1216/decky-repo-watch",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["开源更新查询"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-size-viewer",
+      "name": "Size Viewer",
+      "description": "Show game storage information on Steam library covers.",
+      "repo": "Raxcoms/decky-size-viewer",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Size Viewer"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
