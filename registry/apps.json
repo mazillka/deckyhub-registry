@@ -10318,6 +10318,51 @@
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Screensaver Art"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steam-deck-cartridge",
+      "name": "Cartridge",
+      "description": "Hot-swap SD cards and USB drives like cartridges: games show when the drive is in, hide when it is out.",
+      "repo": "German-Wejt-Update/Steam-Deck-Cartridge",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Cartridge"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "prism-decky-launcher",
+      "name": "Minecraft Java",
+      "description": "Controller-friendly Minecraft Java instance launcher, powered by Prism Launcher.",
+      "repo": "ChokunPlayZ/prism-decky-launcher",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Minecraft Java"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steam-xbox360-blades",
+      "name": "Xbox 360 Blades",
+      "description": "Recreation of the Xbox 360 Blades dashboard for the Steam Big Picture home.",
+      "repo": "StaGaara/steam-xbox360-blades",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Xbox 360 Blades"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-dockops",
+      "name": "DockOps",
+      "description": "Docker manager for a Steam Deck that doubles as a server: container and stack controls, logs, system load and a one-button disk eject.",
+      "repo": "kjames2001/decky-dockops",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DockOps"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamdeckclaudeplugin",
+      "name": "Deck Assistant for Claude",
+      "description": "Unofficial. Ask Claude about the game you're playing, right from the Quick Access Menu.",
+      "repo": "bolthp/SteamDeckClaudePlugin",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Deck Assistant for Claude"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
