@@ -3383,7 +3383,7 @@
       "description": "GFG Extreme 3.3: frame generation x2–x3.75 on its own engine (GSF Kedavra in Gamescope), Autopilot with Benchmark, TDP Governor and a...",
       "repo": "wavessevaw/GFG-Extreme",
       "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["GFG Extreme"] },
+      "detect": { "type": "decky-plugin", "names": ["GFG Extreme", "GFG Extreme Lite", "GFG Extreme Pro"] },
       "asset": { "include": ["extreme", ".zip"], "exclude": ["source"] }
     },
     {
@@ -10172,15 +10172,6 @@
       "repo": "TanookiStudios/decky-decomp-buddy",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Decomp Buddy"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "decky-ally-rgb",
-      "name": "Decky Ally RGB",
-      "description": "Full hardware RGB control for ASUS ROG Xbox Ally X (RC73XA) and ROG Ally on Bazzite & SteamOS.",
-      "repo": "Dragonk/decky-ally-rgb",
-      "category": "Customization",
-      "detect": { "type": "decky-plugin", "names": ["Decky Ally RGB"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
