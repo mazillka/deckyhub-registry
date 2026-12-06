@@ -1244,6 +1244,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Agent 余额 | Utilities | [wann1216/decky-agent-balance](https://github.com/wann1216/decky-agent-balance) |
 | 开源更新查询 | Utilities | [wann1216/decky-repo-watch](https://github.com/wann1216/decky-repo-watch) |
 | Size Viewer | Game Libraries | [Raxcoms/decky-size-viewer](https://github.com/Raxcoms/decky-size-viewer) |
+| Legion Go 2 Controller | Controllers | [Fing3rSalad/legion-go-2-controller](https://github.com/Fing3rSalad/legion-go-2-controller) |
 
 ## Where the plugins come from
 
