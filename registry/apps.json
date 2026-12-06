@@ -10363,6 +10363,42 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Deck Assistant for Claude"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "minha-estante",
+      "name": "Minha Estante",
+      "description": "Marcador dinâmico de jogos: jogando, zerado, platinado, quero zerar e desisti.",
+      "repo": "Havok027/Minha-Estante",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Minha Estante"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-forza-car-tracker",
+      "name": "Forza Car Tracker",
+      "description": "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series, synced with the Forza Car Tracker desktop...",
+      "repo": "K1tsune12/decky-forza-car-tracker",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Forza Car Tracker"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "armcade-decky",
+      "name": "Armcade",
+      "description": "Retro games in your Steam library on ARM handhelds.",
+      "repo": "armcade-dev/armcade-decky",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Armcade"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-sidetracks",
+      "name": "SideTracks",
+      "description": "Music and podcasts while you play. Works with Apple Music and Apple Podcasts.",
+      "repo": "krozgrov/decky-sidetracks",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["SideTracks"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
