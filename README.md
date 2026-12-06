@@ -1250,6 +1250,10 @@ python scripts/build_decky_store.py releases.json out/store
 | Xbox 360 Blades | Customization | [StaGaara/steam-xbox360-blades](https://github.com/StaGaara/steam-xbox360-blades) |
 | DockOps | Utilities | [kjames2001/decky-dockops](https://github.com/kjames2001/decky-dockops) |
 | Deck Assistant for Claude | Utilities | [bolthp/SteamDeckClaudePlugin](https://github.com/bolthp/SteamDeckClaudePlugin) |
+| Minha Estante | Game Libraries | [Havok027/Minha-Estante](https://github.com/Havok027/Minha-Estante) |
+| Forza Car Tracker | Game Libraries | [K1tsune12/decky-forza-car-tracker](https://github.com/K1tsune12/decky-forza-car-tracker) |
+| Armcade | Game Libraries | [armcade-dev/armcade-decky](https://github.com/armcade-dev/armcade-decky) |
+| SideTracks | Utilities | [krozgrov/decky-sidetracks](https://github.com/krozgrov/decky-sidetracks) |
 
 ## Where the plugins come from
 
