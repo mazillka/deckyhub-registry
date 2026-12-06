@@ -1229,7 +1229,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Ally RGB | Customization | [gloverthe/AllyRGB](https://github.com/gloverthe/AllyRGB) |
 | 插件管理器 | Utilities | [wann1216/decky-plugin-manager](https://github.com/wann1216/decky-plugin-manager) |
 | Decomp Buddy | Performance | [TanookiStudios/decky-decomp-buddy](https://github.com/TanookiStudios/decky-decomp-buddy) |
-| Decky Ally RGB | Customization | [Dragonk/decky-ally-rgb](https://github.com/Dragonk/decky-ally-rgb) |
 | decky-fingerprint-unlock | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
 | Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
 | Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
@@ -1244,6 +1243,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Agent 余额 | Utilities | [wann1216/decky-agent-balance](https://github.com/wann1216/decky-agent-balance) |
 | 开源更新查询 | Utilities | [wann1216/decky-repo-watch](https://github.com/wann1216/decky-repo-watch) |
 | Size Viewer | Game Libraries | [Raxcoms/decky-size-viewer](https://github.com/Raxcoms/decky-size-viewer) |
+| Legion Go 2 Controller | Controllers | [Fing3rSalad/legion-go-2-controller](https://github.com/Fing3rSalad/legion-go-2-controller) |
 
 ## Where the plugins come from
 
