@@ -3383,7 +3383,7 @@
       "description": "GFG Extreme 3.3: frame generation x2–x3.75 on its own engine (GSF Kedavra in Gamescope), Autopilot with Benchmark, TDP Governor and a...",
       "repo": "wavessevaw/GFG-Extreme",
       "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["GFG Extreme"] },
+      "detect": { "type": "decky-plugin", "names": ["GFG Extreme", "GFG Extreme Lite", "GFG Extreme Pro"] },
       "asset": { "include": ["extreme", ".zip"], "exclude": ["source"] }
     },
     {
