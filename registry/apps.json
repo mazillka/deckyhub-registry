@@ -10175,15 +10175,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-ally-rgb",
-      "name": "Decky Ally RGB",
-      "description": "Full hardware RGB control for ASUS ROG Xbox Ally X (RC73XA) and ROG Ally on Bazzite & SteamOS.",
-      "repo": "Dragonk/decky-ally-rgb",
-      "category": "Customization",
-      "detect": { "type": "decky-plugin", "names": ["Decky Ally RGB"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-fingerprint-unlock",
       "name": "decky-fingerprint-unlock",
       "description": "Unlock Steam's Gaming Mode lock screen with a fingerprint sensor (FocalTech FT9769 2808:a78a, Egis, Synaptics, etc.) on SteamOS, CachyOS...",
