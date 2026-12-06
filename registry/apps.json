@@ -10309,6 +10309,15 @@
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Size Viewer"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "legion-go-2-controller",
+      "name": "Legion Go 2 Controller",
+      "description": "Switch virtual controllers, pick the gyro source and remap the left-controller buttons on a Legion Go 2 running Bazzite.",
+      "repo": "Fing3rSalad/legion-go-2-controller",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Legion Go 2 Controller"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
