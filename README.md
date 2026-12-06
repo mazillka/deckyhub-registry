@@ -1229,7 +1229,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Ally RGB | Customization | [gloverthe/AllyRGB](https://github.com/gloverthe/AllyRGB) |
 | 插件管理器 | Utilities | [wann1216/decky-plugin-manager](https://github.com/wann1216/decky-plugin-manager) |
 | Decomp Buddy | Performance | [TanookiStudios/decky-decomp-buddy](https://github.com/TanookiStudios/decky-decomp-buddy) |
-| Decky Ally RGB | Customization | [Dragonk/decky-ally-rgb](https://github.com/Dragonk/decky-ally-rgb) |
 | decky-fingerprint-unlock | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
 | Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
 | Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
@@ -1244,9 +1243,11 @@ python scripts/build_decky_store.py releases.json out/store
 | Agent 余额 | Utilities | [wann1216/decky-agent-balance](https://github.com/wann1216/decky-agent-balance) |
 | 开源更新查询 | Utilities | [wann1216/decky-repo-watch](https://github.com/wann1216/decky-repo-watch) |
 | Size Viewer | Game Libraries | [Raxcoms/decky-size-viewer](https://github.com/Raxcoms/decky-size-viewer) |
+| Legion Go 2 Controller | Controllers | [Fing3rSalad/legion-go-2-controller](https://github.com/Fing3rSalad/legion-go-2-controller) |
+| Screensaver Art | Customization | [JerrickLewis7190/decky-screensaver-art](https://github.com/JerrickLewis7190/decky-screensaver-art) |
 | Cartridge | Game Libraries | [German-Wejt-Update/Steam-Deck-Cartridge](https://github.com/German-Wejt-Update/Steam-Deck-Cartridge) |
-| Minecraft Java | Controllers | [ChokunPlayZ/prism-decky-launcher](https://github.com/ChokunPlayZ/prism-decky-launcher) |
-| Xbox 360 Blades | Utilities | [StaGaara/steam-xbox360-blades](https://github.com/StaGaara/steam-xbox360-blades) |
+| Minecraft Java | Game Libraries | [ChokunPlayZ/prism-decky-launcher](https://github.com/ChokunPlayZ/prism-decky-launcher) |
+| Xbox 360 Blades | Customization | [StaGaara/steam-xbox360-blades](https://github.com/StaGaara/steam-xbox360-blades) |
 | DockOps | Utilities | [kjames2001/decky-dockops](https://github.com/kjames2001/decky-dockops) |
 | Deck Assistant for Claude | Utilities | [bolthp/SteamDeckClaudePlugin](https://github.com/bolthp/SteamDeckClaudePlugin) |
 

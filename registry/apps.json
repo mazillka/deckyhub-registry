@@ -3383,7 +3383,7 @@
       "description": "GFG Extreme 3.3: frame generation x2–x3.75 on its own engine (GSF Kedavra in Gamescope), Autopilot with Benchmark, TDP Governor and a...",
       "repo": "wavessevaw/GFG-Extreme",
       "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["GFG Extreme"] },
+      "detect": { "type": "decky-plugin", "names": ["GFG Extreme", "GFG Extreme Lite", "GFG Extreme Pro"] },
       "asset": { "include": ["extreme", ".zip"], "exclude": ["source"] }
     },
     {
@@ -10175,15 +10175,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-ally-rgb",
-      "name": "Decky Ally RGB",
-      "description": "Full hardware RGB control for ASUS ROG Xbox Ally X (RC73XA) and ROG Ally on Bazzite & SteamOS.",
-      "repo": "Dragonk/decky-ally-rgb",
-      "category": "Customization",
-      "detect": { "type": "decky-plugin", "names": ["Decky Ally RGB"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-fingerprint-unlock",
       "name": "decky-fingerprint-unlock",
       "description": "Unlock Steam's Gaming Mode lock screen with a fingerprint sensor (FocalTech FT9769 2808:a78a, Egis, Synaptics, etc.) on SteamOS, CachyOS...",
@@ -10311,6 +10302,24 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
+      "id": "legion-go-2-controller",
+      "name": "Legion Go 2 Controller",
+      "description": "Switch virtual controllers, pick the gyro source and remap the left-controller buttons on a Legion Go 2 running Bazzite.",
+      "repo": "Fing3rSalad/legion-go-2-controller",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Legion Go 2 Controller"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-screensaver-art",
+      "name": "Screensaver Art",
+      "description": "Fills Steam's screensaver with official in-game screenshots of your recently played games, optionally upscaled to your screen.",
+      "repo": "JerrickLewis7190/decky-screensaver-art",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Screensaver Art"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "steam-deck-cartridge",
       "name": "Cartridge",
       "description": "Hot-swap SD cards and USB drives like cartridges: games show when the drive is in, hide when it is out.",
@@ -10324,7 +10333,7 @@
       "name": "Minecraft Java",
       "description": "Controller-friendly Minecraft Java instance launcher, powered by Prism Launcher.",
       "repo": "ChokunPlayZ/prism-decky-launcher",
-      "category": "Controllers",
+      "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Minecraft Java"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
@@ -10333,14 +10342,14 @@
       "name": "Xbox 360 Blades",
       "description": "Recreation of the Xbox 360 Blades dashboard for the Steam Big Picture home.",
       "repo": "StaGaara/steam-xbox360-blades",
-      "category": "Utilities",
+      "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Xbox 360 Blades"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "decky-dockops",
       "name": "DockOps",
-      "description": "Docker manager for a Steam Deck that doubles as a server: system load, per-container status and controls, stack controls, logs, and a...",
+      "description": "Docker manager for a Steam Deck that doubles as a server: container and stack controls, logs, system load and a one-button disk eject.",
       "repo": "kjames2001/decky-dockops",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DockOps"] },
