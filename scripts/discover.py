@@ -74,11 +74,13 @@ def category(text: str) -> str:
 
 
 def short_description(text: str) -> str:
-    """One line for a card: markdown stripped, cut at a sentence end near 140 characters."""
+    """One line for a card: markdown stripped, cut at a sentence end near 140 characters,
+    else at the last clause (comma, colon, semicolon) that fits, so it doesn't stop mid-sentence."""
     text = re.sub(r"\s+", " ", re.sub(r"[*_`#>\[\]]", "", text or "")).strip()
     if len(text) > 140:
         sentence = re.match(r"(.{30,140}?[.!?])(\s|$)", text)
-        text = sentence.group(1) if sentence else text[:137].rsplit(" ", 1)[0] + "..."
+        clause = re.match(r"(.{30,139})[,;:] ", text[:141])
+        text = sentence.group(1) if sentence else clause.group(1) + "." if clause else text[:137].rsplit(" ", 1)[0] + "..."
     return text[:1].upper() + text[1:]
 
 

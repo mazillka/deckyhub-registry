@@ -10394,7 +10394,7 @@
     {
       "id": "decky-forza-car-tracker",
       "name": "Forza Car Tracker",
-      "description": "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series, synced with the Forza Car Tracker desktop...",
+      "description": "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series.",
       "repo": "K1tsune12/decky-forza-car-tracker",
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Forza Car Tracker"] },

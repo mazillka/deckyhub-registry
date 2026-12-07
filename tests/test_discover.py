@@ -195,6 +195,9 @@ class DiscoverTests(unittest.TestCase):
         long = "First sentence that is long enough to keep. " + "Second " * 40
         self.assertEqual(short_description(long), "First sentence that is long enough to keep.")
         self.assertTrue(short_description("word " * 60).endswith("..."))
+        # No sentence end in reach: cut at the last clause, not mid-sentence (Forza Car Tracker's line in apps.json).
+        forza = "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series, synced with the Forza Car Tracker desktop app through a secret GitHub gist."
+        self.assertEqual(short_description(forza), "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series.")
 
     def test_entry_json_is_valid_json_in_the_registry_style(self):
         entry = {"id": "a", "name": "Ä", "description": "d", "repo": "o/a", "category": "Utilities", "detect": {"type": "decky-plugin", "names": ["Ä"]}, "asset": {"include": [".zip"], "exclude": ["source"]}}
