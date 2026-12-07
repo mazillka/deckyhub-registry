@@ -1256,6 +1256,13 @@ python scripts/build_decky_store.py releases.json out/store
 | Forza Car Tracker | Game Libraries | [K1tsune12/decky-forza-car-tracker](https://github.com/K1tsune12/decky-forza-car-tracker) |
 | Armcade | Game Libraries | [armcade-dev/armcade-decky](https://github.com/armcade-dev/armcade-decky) |
 | SideTracks | Utilities | [krozgrov/decky-sidetracks](https://github.com/krozgrov/decky-sidetracks) |
+| Decky Mobile Mic | Utilities | [Cobesz/decky-mobile-mic](https://github.com/Cobesz/decky-mobile-mic) |
+| Syncthing (Rust) | Utilities | [beallio/decky-syncthing-rust](https://github.com/beallio/decky-syncthing-rust) |
+| Ally LEDs | Controllers | [Arardeth/ally-leds](https://github.com/Arardeth/ally-leds) |
+| Cornerman | Utilities | [bp-behrooz/cornerman](https://github.com/bp-behrooz/cornerman) |
+| GameSub4Deck | Utilities | [FatBrother1/gamesub4deck](https://github.com/FatBrother1/gamesub4deck) |
+| GPD TDP Fan | Performance | [sana2dang/gpd-tdp-fan](https://github.com/sana2dang/gpd-tdp-fan) |
+| Xbox Battery | Controllers | [FensBK/xbox-battery](https://github.com/FensBK/xbox-battery) |
 
 ## Where the plugins come from
 
