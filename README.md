@@ -1043,7 +1043,8 @@ python scripts/build_decky_store.py releases.json out/store
 | ABL Dual Boot | Utilities | [kingsleydon/abl-dualboot](https://github.com/kingsleydon/abl-dualboot) |
 | Pocket XR | Utilities | [pocket-xr/pocket-xr-deck](https://github.com/pocket-xr/pocket-xr-deck) |
 | Force Desktop Mode | Utilities | [RDv88/steamos-force-desktop-mode](https://github.com/RDv88/steamos-force-desktop-mode) |
-| ROG Ally Audio | Customization | [Dragonk/rog-xbox-ally-x-steamos](https://github.com/Dragonk/rog-xbox-ally-x-steamos) |
+| ROG Ally Audio | Customization | [Dragonk/decky-rog-ally-audio](https://github.com/Dragonk/decky-rog-ally-audio) |
+| Ally Audio | Customization | [Dragonk/decky-ally-audio](https://github.com/Dragonk/decky-ally-audio) |
 | GSF Kedavra | Frame Generation | [wavessevaw/GSF_Kedavra](https://github.com/wavessevaw/GSF_Kedavra) |
 | Blockslot | Customization | [datbird/blockslot](https://github.com/datbird/blockslot) |
 | D2R Collection Tracker | Game Libraries | [DozenTwelve/diablo2-tracker](https://github.com/DozenTwelve/diablo2-tracker) |
@@ -1227,9 +1228,10 @@ python scripts/build_decky_store.py releases.json out/store
 | Animated Header Avatar | Customization | [WondrousAtelier/decky-animated-header-avatar](https://github.com/WondrousAtelier/decky-animated-header-avatar) |
 | Ludonimbus | Game Libraries | [Shupian0510/Ludonimbus](https://github.com/Shupian0510/Ludonimbus) |
 | Ally RGB | Customization | [gloverthe/AllyRGB](https://github.com/gloverthe/AllyRGB) |
+| Decky Ally RGB | Customization | [Dragonk/decky-ally-rgb](https://github.com/Dragonk/decky-ally-rgb) |
 | 插件管理器 | Utilities | [wann1216/decky-plugin-manager](https://github.com/wann1216/decky-plugin-manager) |
 | Decomp Buddy | Performance | [TanookiStudios/decky-decomp-buddy](https://github.com/TanookiStudios/decky-decomp-buddy) |
-| decky-fingerprint-unlock | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
+| Ally Fingerprint | Customization | [Dragonk/decky-fingerprint-unlock](https://github.com/Dragonk/decky-fingerprint-unlock) |
 | Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
 | Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
 | DeckScapes | Customization | [mrkingjaydee/DeckScapes](https://github.com/mrkingjaydee/DeckScapes) |

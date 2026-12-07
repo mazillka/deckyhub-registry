@@ -8500,13 +8500,22 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "rog-xbox-ally-x-steamos",
+      "id": "rog-ally-audio-legacy",
       "name": "ROG Ally Audio",
-      "description": "SteamOS tweaks for the ASUS ROG Xbox Ally X (RC73XA): Dolby-style audio enhancement on native PipeWire without EasyEffects, WebRTC...",
-      "repo": "Dragonk/rog-xbox-ally-x-steamos",
+      "description": "Legacy EasyEffects-based audio plugin for the ASUS ROG Xbox Ally X. Kept for existing users; new setups should use Ally Audio.",
+      "repo": "Dragonk/decky-rog-ally-audio",
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["ROG Ally Audio"] },
       "asset": { "include": ["rogallyaudio.zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ally-audio",
+      "name": "Ally Audio",
+      "description": "Official ASUS/Dolby tuning on native PipeWire for the ASUS ROG Xbox Ally X, with WebRTC microphone enhancement, a Decky panel and a Plasma applet.",
+      "repo": "Dragonk/decky-ally-audio",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Ally Audio"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "gsf-kedavra",
@@ -10157,6 +10166,15 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
+      "id": "decky-ally-rgb",
+      "name": "Decky Ally RGB",
+      "description": "Hardware RGB control for the ASUS ROG Xbox Ally X (RC73XA) and ROG Ally: HID FEATURE reports + sysfs, boot/sleep recovery, PL/EN Decky panel, KDE applet and CLI.",
+      "repo": "Dragonk/decky-ally-rgb",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Decky Ally RGB"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "decky-plugin-manager",
       "name": "插件管理器",
       "description": "Decky 插件管理器：一行一插件 + 胶囊开关一键彻底停用/启用，重要插件黄色标注，支持排序（同步侧边栏顺序）",
@@ -10176,11 +10194,11 @@
     },
     {
       "id": "decky-fingerprint-unlock",
-      "name": "decky-fingerprint-unlock",
-      "description": "Unlock Steam's Gaming Mode lock screen with a fingerprint sensor (FocalTech FT9769 2808:a78a, Egis, Synaptics, etc.) on SteamOS, CachyOS...",
+      "name": "Ally Fingerprint",
+      "description": "Unlock Steam's Gaming Mode lock screen with a fingerprint sensor (FocalTech FT9769 2808:a78a, Egis, Synaptics, etc.) on SteamOS, CachyOS and Bazzite. Full English & Polish UI, setup script and update-surviving guard.",
       "repo": "Dragonk/decky-fingerprint-unlock",
       "category": "Customization",
-      "detect": { "type": "decky-plugin", "names": ["decky-fingerprint-unlock"] },
+      "detect": { "type": "decky-plugin", "names": ["Ally Fingerprint", "Fingerprint Unlock", "decky-fingerprint-unlock"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
