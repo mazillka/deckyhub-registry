@@ -195,9 +195,14 @@ class DiscoverTests(unittest.TestCase):
         long = "First sentence that is long enough to keep. " + "Second " * 40
         self.assertEqual(short_description(long), "First sentence that is long enough to keep.")
         self.assertTrue(short_description("word " * 60).endswith("..."))
-        # No sentence end in reach: cut at the last clause, not mid-sentence (Forza Car Tracker's line in apps.json).
+        # No sentence end in reach: cut at the last break, not mid-phrase. A clause break ends the line;
+        # a comma keeps "..." (what follows may be more of a list); a break inside brackets doesn't count.
         forza = "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series, synced with the Forza Car Tracker desktop app through a secret GitHub gist."
-        self.assertEqual(short_description(forza), "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series.")
+        self.assertEqual(short_description(forza), "Track which Forza Horizon 6 and 5 cars you own, with search, filters and the newest series...")
+        mango = "Frame rate limiter using MangoHud's own limiter; Early (smoothest frame times) or Late (lowest latency) mode with global and per-game settings that apply while the game runs."
+        self.assertEqual(short_description(mango), "Frame rate limiter using MangoHud's own limiter.")
+        icons = "Shows a platform logo (Xbox, PlayStation, Switch, and many more) in the corner of every game card based on the Steam Collection the game is in."
+        self.assertEqual(short_description(icons), "Shows a platform logo (Xbox, PlayStation, Switch, and many more) in the corner of every game card based on the Steam Collection the game...")
 
     def test_entry_json_is_valid_json_in_the_registry_style(self):
         entry = {"id": "a", "name": "Ä", "description": "d", "repo": "o/a", "category": "Utilities", "detect": {"type": "decky-plugin", "names": ["Ä"]}, "asset": {"include": [".zip"], "exclude": ["source"]}}
