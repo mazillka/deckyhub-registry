@@ -10480,6 +10480,51 @@
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Xbox Battery"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "xreal-deck",
+      "name": "XREAL Deck",
+      "description": "Brightness, dimmer, spatial mode and profiles for XREAL One Pro glasses.",
+      "repo": "btolfa/xreal-deck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["XREAL Deck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckharbor",
+      "name": "DeckHarbor",
+      "description": "SteamOS / Decky 游戏库与模拟器管理插件，基于 NewFreedeck 升级开发。",
+      "repo": "lsaac1208/DeckHarbor",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckHarbor"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "alvadeck",
+      "name": "AlvaDeck",
+      "description": "Official Alvanista integration for Steam Deck: share screenshots to Gamelog or Timeline, sync play history and Steam achievements...",
+      "repo": "TellurianCorp/alvadeck",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["AlvaDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "nonsteam-home-fix",
+      "name": "NonSteam Home Fix",
+      "description": "Turns the phantom 'Purchase' entry Steam puts on Home after you play a non-Steam game into a link to your shortcut's Play page.",
+      "repo": "Toast1zz/nonsteam-home-fix",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["NonSteam Home Fix"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-library-preview",
+      "name": "Library Preview",
+      "description": "Hover or focus on any game card across Home, Library, or Wishlist to expand a rich preview with Steam reviews, Metacritic...",
+      "repo": "MatthewJohnstonDev/decky-library-preview",
+      "category": "Launch Options",
+      "detect": { "type": "decky-plugin", "names": ["Library Preview"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
