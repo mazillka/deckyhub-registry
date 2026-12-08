@@ -724,6 +724,15 @@
     "src/updater.ts:12: await backend.call('utilities/install_plugin', update.url, 'DeckClip', update.version, update.sha256, 2);"
    ]
   },
+  "sana2dang/gpd-tdp-fan": {
+   "method": "own",
+   "evidence": [
+    "py_modules/gpd_tdp_fan/updater.py:26: API_LATEST = f\"https://api.github.com/repos/{REPO}/releases/latest\"",
+    "main.py:301: async def install_update(self):",
+    "calls: install_update -> install -> swap_in",
+    "py_modules/gpd_tdp_fan/updater.py:233: z.extractall(stage)"
+   ]
+  },
   "sauliiin/jedi-lsfg-vk": {
    "method": "own",
    "evidence": [
