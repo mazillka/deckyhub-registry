@@ -47,6 +47,26 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 ```
 
+## Sign your release with a build attestation
+
+DeckyHub's scan report, deckyhub.com and the browser extension say whether GitHub holds a signed **build attestation** for your release ZIP. It's a record, signed through GitHub, that a workflow in your repository built that exact file from a given tag. Without one, they say "None published". That isn't held against you: most plugins don't have one yet.
+
+If a GitHub Actions workflow builds your release, one step adds it. Put it after the ZIP is built and before it's uploaded, in the job that builds it, and give that job these permissions:
+
+```yaml
+    permissions:
+      contents: write      # to upload the release, as before
+      id-token: write      # to get the signing certificate
+      attestations: write  # to store the attestation
+    steps:
+      # ... build your ZIP ...
+      - uses: actions/attest@v4
+        with:
+          subject-path: path/to/your-plugin.zip
+```
+
+Anyone can then check it with `gh attestation verify your-plugin.zip --repo owner/name`, and the registry's next scan of that ZIP shows the workflow and tag. A ZIP built on your computer and uploaded by hand can't have one. An attestation says how the file was built, not what its code does.
+
 ## Check your plugin before you apply
 
 Before you ask to be listed, run the same checks the registry runs on a new entry. You need [Python 3](https://www.python.org/downloads/) and a GitHub token (with the [GitHub CLI](https://cli.github.com/), `gh auth token` prints one):
