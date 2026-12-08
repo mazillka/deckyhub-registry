@@ -98,8 +98,10 @@ AUDIT_MAX_FINDINGS = 200
 AUDIT_MAX_REACH = 100  # hosts and outside paths each, first ones found
 # Files whose hosts and paths are listed: code and the unit/launcher files a plugin may install. Docs and data are not.
 REACH_SUFFIXES = (".py", ".sh", ".bash", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".lua", ".service", ".desktop", ".rules")
-# A source archive can be much larger than its release ZIP. Spread backfill over runs.
-AUDIT_NETWORK_LIMIT = 60
+# ZIPs per run that get the network checks (source comparison, attestation, OSV); the rest are deferred to later runs.
+# A source archive can be much larger than its release ZIP, so backfill is spread over runs: at about 10 seconds a ZIP,
+# 300 takes under an hour, inside MAX_RUN_SECONDS (past it, a ZIP's network checks are deferred, not lost).
+AUDIT_NETWORK_LIMIT = 300
 YARA_MAX_FILES = 200000
 YARA_MAX_BYTES = 4 * 1024**3
 YARA_FILE_SECONDS = 60
