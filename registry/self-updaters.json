@@ -25,6 +25,14 @@
     "src/qam/updates.ts:58: await backend.call(\"utilities/install_plugin\", release.zipUrl, name, release.version, release.sha256, INSTALL_TYPE_UPDATE);"
    ]
   },
+  "armcade-dev/armcade-decky": {
+   "method": "decky",
+   "evidence": [
+    "src/pluginUpdate.ts:4: const RELEASES = \"https://api.github.com/repos/armcade-dev/armcade-decky/releases/latest\";",
+    "src/Settings.tsx:19: import { canInstallPlugin, installPluginUpdate, pluginUpdate } from \"./updates\";",
+    "src/updates.ts:70: await decky().call!(\"utilities/install_plugin\", update.url, \"Armcade\", update.version, update.sha256, 2);"
+   ]
+  },
   "avivkilloz/deckyfin": {
    "method": "decky",
    "evidence": [
@@ -129,9 +137,9 @@
    "method": "own",
    "evidence": [
     "install.sh:10: github_api_url=\"https://api.github.com/repos/DeckFilter/DeckyZone/releases/latest\"",
-    "main.py:673: async def prepare_plugin_update(self, channel, target):",
+    "main.py:692: async def prepare_plugin_update(self, channel, target):",
     "calls: prepare_plugin_update -> prepare_update -> _stage_build",
-    "py_modules/plugin_update.py:221: archive.extractall(staging_dir, members=members)"
+    "py_modules/plugin_update.py:300: archive.extractall(staging_dir, members=members)"
    ]
   },
   "denver8989/egpu-buddy": {
@@ -170,8 +178,8 @@
   "farfaboulette7/nier-ui": {
    "method": "decky",
    "evidence": [
-    "catalogue.py:509: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
-    "src/launcher/LauncherPage.tsx:32: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
+    "catalogue.py:527: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
+    "src/launcher/LauncherPage.tsx:33: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
     "src/launcher/Updates.tsx:64: await backend.call(\"utilities/install_plugin\", status.url, PLUGIN_NAME, status.latest, \"\", INSTALL_UPDATE);"
    ]
   },
@@ -579,8 +587,8 @@
    "method": "decky",
    "evidence": [
     "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1152: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1161: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "src/index.tsx:1155: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1164: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
@@ -629,9 +637,9 @@
    "method": "own",
    "evidence": [
     "py_modules/qam_updates.py:33: return f\"https://{API_HOST}/repos/{repo}/releases?per_page=15\"",
-    "main.py:964: async def self_update(self) -> dict:",
+    "main.py:1053: async def self_update(self) -> dict:",
     "calls: self_update",
-    "main.py:969: return {\"ok\": False, \"error\": \"la versión dev no se actualiza desde GitHub (usa install.sh --dev)\"}"
+    "main.py:1058: return {\"ok\": False, \"error\": \"la versión dev no se actualiza desde GitHub (usa install.sh --dev)\"}"
    ]
   },
   "paulorband/decky-system-monitor": {
@@ -737,10 +745,10 @@
   "sauliiin/jedi-reframeshade4all-armada": {
    "method": "own",
    "evidence": [
-    "main.py:196: N_RELEASES_API = \"https://api.github.com/repos/zgauthier2000/fsr4-shader-performance-overrides/releases?per_page=30\"",
-    "main.py:5708: def _apply_plugin_update(self, latest: dict) -> list[str]:",
+    "main.py:72: N_RELEASES_API = \"https://api.github.com/repos/sauliiin/Jedi-ReFrameShade4All-Armada/releases?per_page=20\"",
+    "main.py:509: def _apply_plugin_update(self, latest: dict) -> list[str]:",
     "calls: _apply_plugin_update",
-    "main.py:5708: def _apply_plugin_update(self, latest: dict) -> list[str]:"
+    "main.py:509: def _apply_plugin_update(self, latest: dict) -> list[str]:"
    ]
   },
   "savagecore/xone-decky-plugin": {
@@ -821,9 +829,9 @@
    "method": "own",
    "evidence": [
     "main.py:51: RELEASE_API = f\"https://api.github.com/repos/{REPO}/releases/latest\"",
-    "main.py:1604: async def install_update(self) -> dict:",
+    "main.py:1680: async def install_update(self) -> dict:",
     "calls: install_update -> _stage_update",
-    "main.py:1549: def _stage_update(self) -> tuple[str, str]:"
+    "main.py:1625: def _stage_update(self) -> tuple[str, str]:"
    ]
   },
   "ubermoc/ubermoc-warcraft-mod-updater": {
