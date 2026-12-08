@@ -73,7 +73,7 @@ class PluginContractTests(unittest.TestCase):
         read = set(re.findall(r"(\w+)\?:", fields))
         written = set(plugin_stats({"repo": "o/a", "asset": {"include": [".zip"], "exclude": []}}, [], stars=lambda repo: 0, manifest=lambda asset: {}))
         # Written only when there's something to say.
-        written |= {"warnings", "prereleaseWarnings", "fork", "ai", "store", "rust", "funding", "created", "selfUpdate", "selfUpdateSigns", "deprecated", "deprecatedUrl", "replacedBy"}
+        written |= {"warnings", "prereleaseWarnings", "fork", "ai", "store", "rust", "funding", "created", "selfUpdate", "selfUpdateSigns", "deprecated", "deprecatedUrl", "replacedBy", "screenshots"}
         self.assertLessEqual(read, written)
 
     def test_registry_still_sends_every_warning_deckyhub_knows(self):
