@@ -1898,7 +1898,7 @@
       "repo": "BrenticusMaximus/CriticDeck",
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["CriticDeck"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "asset": { "include": [".zip"], "exclude": ["source", "CriticDeck.zip"] }
     },
     {
       "id": "sonnenschein",
@@ -10416,6 +10416,69 @@
       "repo": "krozgrov/decky-sidetracks",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SideTracks"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-mobile-mic",
+      "name": "Decky Mobile Mic",
+      "description": "Turn your phone into a wireless microphone for Steam Deck with Decky Loader.",
+      "repo": "Cobesz/decky-mobile-mic",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Mobile Mic"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-syncthing-rust",
+      "name": "Syncthing (Rust)",
+      "description": "Native Rust port of the Syncthing plugin to manage Syncthing and synchronize files with other devices.",
+      "repo": "beallio/decky-syncthing-rust",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Syncthing (Rust)"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ally-leds",
+      "name": "Ally LEDs",
+      "description": "Simple joystick ring colour and brightness control for the ROG Xbox Ally X.",
+      "repo": "Arardeth/ally-leds",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Ally LEDs"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "cornerman",
+      "name": "Cornerman",
+      "description": "Shows an agent's terminal over the game, speaks blocked/error states, and takes push-to-talk replies.",
+      "repo": "bp-behrooz/cornerman",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Cornerman"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "gamesub4deck",
+      "name": "GameSub4Deck",
+      "description": "Chinese live subtitles for GTA6's radio, passers-by and police on a PeaSyo PS5 stream, matched from the audio offline.",
+      "repo": "FatBrother1/gamesub4deck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["GameSub4Deck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "gpd-tdp-fan",
+      "name": "GPD TDP Fan",
+      "description": "TDP, fan curve and a performance overlay for the GPD Win Mini.",
+      "repo": "sana2dang/gpd-tdp-fan",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["GPD TDP Fan"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "xbox-battery",
+      "name": "Xbox Battery",
+      "description": "Native Steam battery icon, power off and cable pairing for Xbox controllers on the xone dongle.",
+      "repo": "FensBK/xbox-battery",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Xbox Battery"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
