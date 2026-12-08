@@ -16,6 +16,7 @@ Addresses start with `https://raw.githubusercontent.com/mazillka/deckyhub-regist
 | `badges/<owner>/<repo>/{clamav,yara}.json` | `virus-scans` | `virus-scan.yml` | README badges, through shields.io | [shields.io endpoint](https://shields.io/badges/endpoint-badge) |
 | `reports.json` | `virustotal-reports` | `virustotal-scan.yml` | plugin, site, extension | [virustotal](registry/virustotal.schema.json) |
 | `reports.json` | `metadefender-reports` | `metadefender-scan.yml` | plugin, site, extension | [metadefender](registry/metadefender.schema.json) |
+| `<locale>/descriptions.json`, `<locale>/notes.json` | `translations` | `translate.yml` | plugin | [translations](registry/translations.schema.json) |
 | `registry/warnings.json` | `main`, `develop` | pull requests | site at build time; tests in the plugin, site and extension | [warnings](registry/warnings.schema.json) |
 | `registry/contract-cases.json` | `main`, `develop` | pull requests | tests in the plugin, site and extension | none |
 

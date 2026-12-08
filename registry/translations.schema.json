@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mazillka/deckyhub-registry/main/registry/translations.schema.json",
+  "title": "DeckyHub <locale>/descriptions.json and <locale>/notes.json (published on the translations branch)",
+  "description": "Machine translations into one DeckyHub language, keyed by the first 16 hex digits of the SHA-256 of the English text's UTF-8 bytes, exactly as apps.json (an app's description) or releases.json (a release's body) has it. Notes are translated as the plain text DeckyHub shows (plainNotes()). A text without a key has no translation yet: show the English. Readers label them as machine translations.",
+  "type": "object",
+  "required": ["generatedAt", "texts"],
+  "properties": {
+    "generatedAt": { "type": "string" },
+    "model": {
+      "type": ["string", "null"],
+      "description": "The model that made this run's new translations, e.g. \"Firefox Translations en-uk 2.2\"; null when none could be loaded this run."
+    },
+    "texts": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9a-f]{16}$" },
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}
