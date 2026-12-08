@@ -48,11 +48,15 @@ jobs:
             git fetch -q --depth 1 origin release-index
             mkdir -p "$RUNNER_TEMP/index"
             for file in releases.json stats.json; do git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/index/$file"; done
+            # Missing until main's index has run once with it.
+            git show FETCH_HEAD:downloads-history.json > "$RUNNER_TEMP/index/downloads-history.json" || rm -f "$RUNNER_TEMP/index/downloads-history.json"
             echo "copied=true" >> "$GITHUB_OUTPUT"
           fi
       # The stats.json published last: its warnings stand in when the audit can't be read
       # (build_release_index.py), and the audit issue below compares against it.
       - run: git fetch -q --depth 1 origin "$TARGET" && git show FETCH_HEAD:stats.json > "$RUNNER_TEMP/old-stats.json" || echo '{}' > "$RUNNER_TEMP/old-stats.json"
+      # The daily download counts published last (build_release_index.py adds today's and drops old days).
+      - run: git fetch -q --depth 1 origin "$TARGET" && git show FETCH_HEAD:downloads-history.json > "$RUNNER_TEMP/old-history.json" || echo '{}' > "$RUNNER_TEMP/old-history.json"
       # What was read from each release ZIP before is kept between runs (a release's ZIP never changes), so
       # an hourly run downloads only new releases (scripts/validate.py's zip cache).
       - if: steps.same.outputs.copied != 'true'
@@ -62,7 +66,7 @@ jobs:
           key: zip-reads-index-${{ matrix.branch }}-${{ github.run_id }}
           restore-keys: zip-reads-index-${{ matrix.branch }}-
       - if: steps.same.outputs.copied != 'true'
-        run: python3 scripts/build_release_index.py "$RUNNER_TEMP/index" "$RUNNER_TEMP/old-stats.json"
+        run: python3 scripts/build_release_index.py "$RUNNER_TEMP/index" "$RUNNER_TEMP/old-stats.json" "$RUNNER_TEMP/old-history.json"
         env:
           GITHUB_TOKEN: ${{ github.token }}
           VALIDATE_CACHE: ${{ runner.temp }}/zip-reads.json
@@ -107,6 +111,7 @@ jobs:
           git rm -rfq .
           cp "$RUNNER_TEMP"/index/*.json .
           git add releases.json stats.json
+          [[ ! -f downloads-history.json ]] || git add downloads-history.json
           git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qm "Release index ($MATRIX_BRANCH)"
           git push -fq origin "$TARGET"
         env:

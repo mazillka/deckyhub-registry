@@ -1,6 +1,6 @@
 """Write every listed repo's recent releases to one JSON file for DeckyHub.
 
-    GITHUB_TOKEN=$(gh auth token) python scripts/build_release_index.py OUT_DIR [OLD_STATS_JSON]
+    GITHUB_TOKEN=$(gh auth token) python scripts/build_release_index.py OUT_DIR [OLD_STATS_JSON [OLD_HISTORY_JSON]]
 
 Without a token DeckyHub may make 60 GitHub API calls an hour, and it needs one per
 listed repo, so a big list runs out on a single page load. The release-index workflow
@@ -11,6 +11,9 @@ calling the API itself only for repos the file doesn't have.
 It also writes stats.json for the catalog page, per plugin:
 - downloads: all-time, summed over the plugin ZIPs (the entry's asset filter) of every
   release. GitHub counts every download of a file, from DeckyHub, Decky, a browser...
+- downloadsWeek: how many of those downloads came in the last 7 days: downloads now minus the first count
+  recorded 7 or 8 days ago (UTC days) in downloads-history.json. Repeat downloads count too. Missing until
+  the history holds such a day for the plugin (a new plugin, or the first week after this field arrived).
 - stars: the repo's GitHub stars.
 - created: when the GitHub repository was created (DeckyHub marks a new one). For a fork it's the fork's own date.
   It says how old the repository is, not the code in it.
@@ -55,6 +58,10 @@ the entry's plugin ZIP), plus the 3 newest stable and 3 newest pre-releases when
 Stable channel always finds it. DeckyHub skips the others anyway; leaving them out keeps
 the file it downloads small.
 
+downloads-history.json keeps the first downloads count of each UTC day, per plugin, for the last
+HISTORY_DAYS days: {"days": {"YYYY-MM-DD": {"owner/name": downloads}}}. OLD_HISTORY_JSON is the one
+published last; the release-index branch has no commit history, so the file carries it.
+
 Releases and stars come from GitHub's GraphQL API (fetch_github in validate.py).
 """
 import functools
@@ -64,6 +71,7 @@ import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import Path
 
 from scan_self_updaters import OVERRIDES, RESULTS, load, marked, signs
@@ -358,6 +366,27 @@ def kept_releases(entry: dict, releases: list[dict]) -> list[dict]:
         kept += [release for release in [item for item in installable if bool(item.get("prerelease")) == pre][:KEEP_PER_CHANNEL] if release not in kept]
     return sorted(kept, key=lambda release: installable.index(release))
 
+# Days of daily download counts kept in downloads-history.json: a week, plus one day in case a day's runs all failed.
+HISTORY_DAYS = 8
+
+
+def download_history(history: dict, stats: dict, day: str) -> dict:
+    """history with day's counts added (the first of the day stays) and days older than HISTORY_DAYS dropped."""
+    days = dict((history or {}).get("days") or {})
+    days.setdefault(day, {repo: stat["downloads"] for repo, stat in stats.items()})
+    oldest = (date.fromisoformat(day) - timedelta(days=HISTORY_DAYS)).isoformat()
+    return {"days": {key: days[key] for key in sorted(days) if oldest <= key <= day}}
+
+
+def add_downloads_week(stats: dict, history: dict, day: str) -> None:
+    """Sets downloadsWeek on each plugin with a count from 7 or 8 days before day (the newest such)."""
+    week_ago = (date.fromisoformat(day) - timedelta(days=7)).isoformat()
+    for repo, stat in stats.items():
+        base = next((counts[repo] for key, counts in sorted(history["days"].items(), reverse=True) if key <= week_ago and isinstance(counts.get(repo), int)), None)
+        if base is not None:
+            # A deleted release lowers the all-time count; the week then says 0, not a negative.
+            stat["downloadsWeek"] = max(0, stat["downloads"] - base)
+
 
 def build(entries: list[dict], fetch, stats, version=lambda asset: None) -> dict:
     """Keyed by lowercase owner/name: each repo's kept releases, and its stats (see the
@@ -455,8 +484,17 @@ def main() -> int:
             keep_old_warnings(index["stats"], json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")).get("plugins") or {})
         except (OSError, ValueError, AttributeError) as error:
             print(f"warning: no earlier stats to keep warnings from: {error}", file=sys.stderr)
+    try:
+        old_history = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")) if len(sys.argv) > 3 else {}
+    except (OSError, ValueError) as error:
+        print(f"warning: no earlier download history: {error}", file=sys.stderr)
+        old_history = {}
+    today = index["generatedAt"][:10]
+    history = download_history(old_history if isinstance(old_history, dict) else {}, index["stats"], today)
+    add_downloads_week(index["stats"], history, today)
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
+    (out / "downloads-history.json").write_text(json.dumps(history, separators=(",", ":")), encoding="utf-8")
     # DeckyHub reads releases; the catalog page reads the much smaller stats file.
     (out / "releases.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "releases": index["releases"]}, separators=(",", ":")), encoding="utf-8")
     (out / "stats.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "plugins": index["stats"]}, separators=(",", ":")), encoding="utf-8")
