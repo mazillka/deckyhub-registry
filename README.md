@@ -45,7 +45,7 @@ This repository is for DeckyHub's users, for plugin authors who want their plugi
 
 - [The plugin list](#the-plugin-list) · [Release index](#release-index) · [Catalog stats and badges](#catalog-stats-and-badges)
 - [Virus scans](#virus-scans) · [DeckyHub's own audit](#deckyhubs-own-audit) · [MetaDefender and VirusTotal](#metadefender-and-virustotal)
-- [Finding new plugins](#finding-new-plugins)
+- [Finding new plugins](#finding-new-plugins) · [Machine translations](#machine-translations)
 
 ### The plugin list
 
@@ -66,6 +66,7 @@ Each channel's newest release in `releases.json` also says which version its ZIP
 The same job writes `stats.json` for the [catalog](https://deckyhub.com/plugins/), which shows these on each card and can sort by them:
 
 - **Downloads:** all-time, summed over the plugin's ZIPs (the entry's `asset` filter) across every release. GitHub counts every download of a file, whether from DeckyHub, Decky, a browser or a script, so these are downloads, not installs.
+- **Downloads this week:** the same count's growth over the last 7 days (`downloadsWeek`), from the first count of each UTC day kept in `downloads-history.json` on the index branch. Repeat downloads and updates count too. Missing until a count from a week ago exists, so a plugin listed less than a week ago has none yet. DeckyHub and the catalog list the plugins with the most as **Rising this week**.
 - **Stars:** the repository's GitHub stars.
 - **In the Decky store:** the [Decky store](https://plugins.deckbrew.xyz/plugins) (and its testing store) lists a plugin of that name, with its store download count. The `store.downloads` field remains the larger count from either listing. When the plugin appears in either listing with valid download and update counters, `store.activity` adds those counters across the main and testing stores; a store that does not list it contributes zero. Duplicate names in one listing or invalid counters omit the activity total. This is an approximate activity total, not unique installs: reinstalling or updating can count again. The store names no repository, so the match is by plugin name and can be wrong for two plugins that share one. These counts differ from GitHub's **Downloads**, which is why the catalog labels the other one **GitHub downloads**. If the store cannot be read, the badge is left out. `store.versions` lists the stable store's versions, only when one entry claims the name (for a fork, only when its owner is the store's author): DeckyHub then takes updates for an installed copy with one of those versions from the store, and only mentions a newer GitHub release.
 - **Last updated:** when the release DeckyHub shows came out; over a year ago reads **No release in a year**.
@@ -112,6 +113,14 @@ The [VirusTotal backfill](.github/workflows/virustotal-scan.yml) runs daily: it 
 New plugins are found automatically too. Every three hours the [discover workflow](.github/workflows/discover.yml) runs [`scripts/discover.py`](scripts/discover.py) over two community catalogs, [Decky Plugins Explorer](https://safetzahirovic.github.io/decky-plugins-explorer/)'s nightly list of every public repository with a Decky `plugin.json` and [Decky Extended Plugins](https://decky-extended-plugins.beallio.com/) (the Decky store plus community plugins), our own GitHub search, and optionally Reddit's [r/deckyloader](https://www.reddit.com/r/deckyloader/). Reddit discovery uses only the approved OAuth Data API, reads recent post links/text and a bounded set of comments, and runs only when maintainers configure the `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` GitHub Actions secrets. Without them, the other sources continue normally.
 
 Plugins that aren't listed yet, pass the same checks as `validate.py` (on their newest stable release, else their newest pre-release, so plugins with pre-releases only are found too), whose `plugin.json` is a Decky Loader one (a `flags` list, or `api_version` with a `publish` block; other apps' plugins have a `plugin.json` too) and don't look unfinished ([`scripts/quality.py`](scripts/quality.py): a `0.0.x` version or no description; those are tried again later) are opened as a pull request against `develop`, at most 50 at a time. Nothing is merged without review.
+
+### Machine translations
+
+Plugin descriptions and release notes are written in English. The [translate workflow](.github/workflows/translate.yml) runs [`scripts/translate.py`](scripts/translate.py) every 3 hours to translate every listed plugin's description, and the notes of its newest release and newest stable release, into DeckyHub's languages. It publishes `<locale>/descriptions.json` and `<locale>/notes.json` on the [`translations`](https://github.com/mazillka/deckyhub-registry/tree/translations) branch.
+
+The translating runs offline on GitHub's runner, with [Firefox Translations](https://github.com/mozilla/translations)' models, the ones Firefox uses to translate pages on your own computer. The text goes to no translation service, and no account or key is needed. The models come from Firefox's own model list and are checked against its SHA-256 before use. Firefox has one Portuguese model, so Portuguese (Brazil) and Portuguese (Portugal) get the same text.
+
+Machine translations get product names and technical terms wrong at times. DeckyHub labels them as machine translations and keeps the English one tap away. A line whose translation would lose a link or a piece of `code` stays in English, as does anything inside a code block. A translation is looked up by its English text, so a description or release that changed shows English until the next run translates it. Each run translates for up to 45 minutes and keeps what it translated before, so the first runs work through the backlog.
 
 ## Use this registry in the official Decky store
 
