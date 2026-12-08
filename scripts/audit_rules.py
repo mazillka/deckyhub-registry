@@ -76,3 +76,35 @@ def scan_text(path: str, text: str) -> list[dict]:
             if rule:
                 findings.append({'rule': rule, 'path': path, 'line': line_number})
     return findings
+
+
+# Where a plugin's code says it reaches: internet hosts in URLs, and places outside Decky's own folders
+# (~/homebrew/...) where files are put. Both are things written in the code, not proof the code uses them.
+_URL_HOST = re.compile(r'\b(?:https?|wss?)://((?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,62})?\.)+[A-Za-z]{2,63})(?![\w.-])')
+# Hosts nearly every bundle names in licences, XML namespaces and error-message links, not places it connects to.
+NOISE_HOSTS = ('w3.org', 'reactjs.org', 'react.dev', 'fb.me', 'schema.org', 'json-schema.org', 'example.com',
+               'example.org', 'example.net', 'opensource.org', 'apache.org', 'gnu.org', 'mozilla.org', 'npms.io')
+_OUTSIDE = re.compile(r'''(?<![\w.~$}/-])((?:/etc|/usr/local|/opt|/var/lib)/[\w.@+-][\w./@+-]*|(?:~|\$HOME|\$\{HOME\}|/home/deck)/\.(?:config/(?:systemd|autostart)|local/(?:bin|share/applications))(?:/[\w./@+-]*)?)''')
+# Files under /etc that code commonly only reads (the OS name, certificates, the clock), not ones it leaves behind.
+READ_ONLY_ETC = ('/etc/os-release', '/etc/lsb-release', '/etc/hostname', '/etc/machine-id', '/etc/localtime',
+                 '/etc/resolv.conf', '/etc/ssl', '/etc/ca-certificates', '/etc/pki', '/etc/passwd', '/etc/group',
+                 '/etc/mime.types', '/etc/timezone', '/etc/shadow', '/etc/gshadow')
+_COMMENT = ('#', '//', '*', '/*', '<!--')
+
+
+def reach(path: str, text: str) -> tuple[list[dict], list[dict]]:
+    """Hosts in URLs ({host, path, line}) and paths outside Decky's folders ({target, path, line}) in one file's
+    text, first place each is found. Comment lines are skipped; strings and code are not told apart."""
+    hosts, outside = {}, {}
+    for line_number, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith(_COMMENT):
+            continue
+        for match in _URL_HOST.finditer(line):
+            host = match.group(1).lower().rstrip('.')
+            if not any(host == noise or host.endswith('.' + noise) for noise in NOISE_HOSTS):
+                hosts.setdefault(host, {'host': host, 'path': path, 'line': line_number})
+        for match in _OUTSIDE.finditer(line):
+            target = match.group(1).rstrip('./')
+            if not any(target == read or target.startswith(read + '/') for read in READ_ONLY_ETC):
+                outside.setdefault(target, {'target': target, 'path': path, 'line': line_number})
+    return list(hosts.values()), list(outside.values())
