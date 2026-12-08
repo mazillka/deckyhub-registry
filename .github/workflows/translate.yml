@@ -1,0 +1,88 @@
+name: Translate
+
+# Machine translations of every listed plugin's description and of its newest release
+# notes into DeckyHub's languages (scripts/translate.py), published as
+# <locale>/descriptions.json and <locale>/notes.json on the translations branch, where
+# DeckyHub, the site and the browser extension show them, labelled as machine translations,
+# beside the English. Translated on the runner with Firefox's offline models: the text goes
+# to no translation service. Both channels' apps.json and release indexes are read, and a
+# translation is looked up by its English text, so one branch serves both. Each run keeps
+# what's still listed and translates what's new for up to 45 minutes; the first runs work
+# through the backlog.
+on:
+  push:
+    branches: [main, develop]
+    paths: [scripts/translate.py, .github/workflows/translate.yml]
+  workflow_dispatch:
+  schedule:
+    - cron: "29 */3 * * *"
+
+# The translate job installs a package from PyPI and reads other people's text, so it gets
+# a read-only token and leaves none on disk; only the publish job can write.
+permissions:
+  contents: read
+
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # bergamot, Firefox Translations' engine, has wheels up to Python 3.10.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: python -m pip install --only-binary :all: bergamot==0.4.5
+      - name: Get the lists, the release indexes and the last translations
+        run: |
+          mkdir -p "$RUNNER_TEMP/in" "$RUNNER_TEMP/old"
+          for branch in main develop; do
+            git fetch -q --depth 1 origin "$branch" && git show FETCH_HEAD:registry/apps.json > "$RUNNER_TEMP/in/apps-$branch.json" || true
+          done
+          for branch in release-index release-index-develop; do
+            git fetch -q --depth 1 origin "$branch" && git show FETCH_HEAD:releases.json > "$RUNNER_TEMP/in/$branch.json" || true
+          done
+          git fetch -q --depth 1 origin translations && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/old" || true
+      # The models (about 35 MB a language) are checked against Firefox's SHA-256 on every use.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/models
+          key: firefox-translations-${{ github.run_id }}
+          restore-keys: firefox-translations-
+      - run: >-
+          python scripts/translate.py "$RUNNER_TEMP/out" --old "$RUNNER_TEMP/old" --models "$RUNNER_TEMP/models" --minutes 45
+          --apps "$RUNNER_TEMP/in/apps-main.json" "$RUNNER_TEMP/in/apps-develop.json"
+          --index "$RUNNER_TEMP/in/release-index.json" "$RUNNER_TEMP/in/release-index-develop.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: translations
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: translate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: translations
+          path: ${{ runner.temp }}/out
+      # One orphan commit, force-pushed, so the branch never grows a history.
+      - run: |
+          git checkout --orphan translations
+          git rm -rfq .
+          cp -r "$RUNNER_TEMP"/out/* .
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qm "Machine translations"
+          git push -fq origin translations
