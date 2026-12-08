@@ -10457,7 +10457,7 @@
     {
       "id": "gamesub4deck",
       "name": "GameSub4Deck",
-      "description": "GTA6 实时字幕 HUD（PeaSyo 串流 / Steam Deck）：本地音频指纹识别 + CDP 注入，无游戏改动",
+      "description": "Chinese live subtitles for GTA6's radio, passers-by and police on a PeaSyo PS5 stream, matched from the audio offline.",
       "repo": "FatBrother1/gamesub4deck",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["GameSub4Deck"] },
@@ -10466,7 +10466,7 @@
     {
       "id": "gpd-tdp-fan",
       "name": "GPD TDP Fan",
-      "description": "GPD Win Mini Decky Plugin - TDP,팬제어,성능오버레이",
+      "description": "TDP, fan curve and a performance overlay for the GPD Win Mini.",
       "repo": "sana2dang/gpd-tdp-fan",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["GPD TDP Fan"] },
@@ -10475,7 +10475,7 @@
     {
       "id": "xbox-battery",
       "name": "Xbox Battery",
-      "description": "Native Steam battery icon, power off and cable pairing for Xbox controllers on the xone dongle",
+      "description": "Native Steam battery icon, power off and cable pairing for Xbox controllers on the xone dongle.",
       "repo": "FensBK/xbox-battery",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Xbox Battery"] },
