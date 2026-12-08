@@ -1898,7 +1898,7 @@
       "repo": "BrenticusMaximus/CriticDeck",
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["CriticDeck"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "asset": { "include": [".zip"], "exclude": ["source", "CriticDeck.zip"] }
     },
     {
       "id": "sonnenschein",
