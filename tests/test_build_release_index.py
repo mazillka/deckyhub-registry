@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
+from build_release_index import add_downloads_week, download_history
 from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
 from validate import REGISTRY, load_registry_apps
 from validate import rest_shape  # noqa: E402
@@ -24,6 +25,19 @@ def no_stats(entry, releases):
 
 
 class BuildReleaseIndexTests(unittest.TestCase):
+    def test_download_history_keeps_the_first_count_of_each_day_for_eight_days(self):
+        old = {"days": {"2026-11-28": {"a/b": 1}, "2026-11-29": {"a/b": 5}, "2026-12-07": {"a/b": 40}}}
+        history = download_history(old, {"a/b": {"downloads": 50}}, "2026-12-07")
+        self.assertEqual(list(history["days"]), ["2026-11-29", "2026-12-07"])
+        self.assertEqual(history["days"]["2026-12-07"], {"a/b": 40})
+        self.assertEqual(download_history({}, {"a/b": {"downloads": 9}}, "2026-12-07"), {"days": {"2026-12-07": {"a/b": 9}}})
+
+    def test_downloads_week_needs_a_count_from_a_week_ago_and_never_goes_negative(self):
+        history = {"days": {"2026-11-29": {"a/b": 5, "c/d": 50}, "2026-11-30": {"a/b": 10}, "2026-12-01": {"e/f": 1}, "2026-12-07": {}}}
+        stats = {"a/b": {"downloads": 30}, "c/d": {"downloads": 20}, "e/f": {"downloads": 3}, "g/h": {"downloads": 3}}
+        add_downloads_week(stats, history, "2026-12-07")
+        self.assertEqual({repo: stat.get("downloadsWeek") for repo, stat in stats.items()}, {"a/b": 20, "c/d": 0, "e/f": None, "g/h": None})
+
     def test_old_release_notes_are_cut_at_a_word_with_an_ellipsis_but_the_newest_of_each_channel_keeps_them(self):
         long = "word " * 1000
         self.assertEqual(trim_notes("short"), "short")
