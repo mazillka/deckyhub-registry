@@ -1279,6 +1279,11 @@ python scripts/build_decky_store.py releases.json out/store
 | GameSub4Deck | Utilities | [FatBrother1/gamesub4deck](https://github.com/FatBrother1/gamesub4deck) |
 | GPD TDP Fan | Performance | [sana2dang/gpd-tdp-fan](https://github.com/sana2dang/gpd-tdp-fan) |
 | Xbox Battery | Controllers | [FensBK/xbox-battery](https://github.com/FensBK/xbox-battery) |
+| XREAL Deck | Utilities | [btolfa/xreal-deck](https://github.com/btolfa/xreal-deck) |
+| DeckHarbor | Utilities | [lsaac1208/DeckHarbor](https://github.com/lsaac1208/DeckHarbor) |
+| AlvaDeck | Game Libraries | [TellurianCorp/alvadeck](https://github.com/TellurianCorp/alvadeck) |
+| NonSteam Home Fix | Game Libraries | [Toast1zz/nonsteam-home-fix](https://github.com/Toast1zz/nonsteam-home-fix) |
+| Library Preview | Launch Options | [MatthewJohnstonDev/decky-library-preview](https://github.com/MatthewJohnstonDev/decky-library-preview) |
 
 ## Where the plugins come from
 
