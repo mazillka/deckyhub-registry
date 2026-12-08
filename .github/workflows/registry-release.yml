@@ -62,10 +62,12 @@ jobs:
           fi
       # A stable release is announced on Telegram when the TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets exist
       # (a bot from @BotFather, added as an administrator of the channel). Without them the step only prints the message.
+      # The DECKYHUB_WEBHOOK_URL secret, when it exists, gets the same message (a Discord channel's webhook, say).
       # A release with no plugin changes is not announced. Never holds up the release.
       - if: github.ref_name == 'main'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DECKYHUB_WEBHOOK_URL: ${{ secrets.DECKYHUB_WEBHOOK_URL }}
         run: python3 scripts/telegram_post.py "$RUNNER_TEMP/notes.md" "https://github.com/$GITHUB_REPOSITORY/releases/tag/$ANNOUNCE_TAG" "$ANNOUNCE_DAY"

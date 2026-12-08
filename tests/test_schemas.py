@@ -42,7 +42,8 @@ def stats_file(entry):
 
 def field_names(source: str, type_name: str) -> set[str]:
     body = re.search(rf"(?:type|interface) {type_name}\s*=?\s*\{{([^}}]*)\}}", source).group(1)
-    return set(re.findall(r"(\w+)\??:", body))
+    # Comments are left out: "README: ..." in one is prose, not a field.
+    return set(re.findall(r"(\w+)\??:", re.sub(r"//[^\n]*", "", body)))
 
 
 class SchemaTests(unittest.TestCase):

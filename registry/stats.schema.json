@@ -47,6 +47,12 @@
           "description": "The repo's .github/FUNDING.yml links; written only when it has some.",
           "items": { "type": "object", "required": ["platform", "url"], "properties": { "platform": { "type": "string" }, "url": { "type": "string" } } }
         },
+        "screenshots": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "Up to 4 https addresses of pictures in the repo's README, in the order they appear; written only when it has some. The author's pictures, not checked by anyone.",
+          "items": { "type": "string", "pattern": "^https://" }
+        },
         "ai": { "type": "array", "items": { "type": "string" } },
         "selfUpdate": { "enum": ["own", "decky"], "description": "The plugin's code updates itself: around Decky Loader's installer (own) or through it (decky). Missing when none was found, which proves nothing." },
         "selfUpdateSigns": { "type": "array", "items": { "type": "string" }, "description": "Where the self-update check matched, as path:line on the repository's default branch." },

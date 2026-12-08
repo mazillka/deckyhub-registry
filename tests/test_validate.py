@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import validate  # noqa: E402
-from validate import TABLE_HEADER, channel_releases, matching_assets, readme_errors, static_errors  # noqa: E402
+from validate import TABLE_HEADER, channel_releases, matching_assets, readme_errors, readme_images, static_errors  # noqa: E402
 
 
 def app(id="a", repo="o/a", names=("A",), include=(".zip",), exclude=("source",), tag=None):
@@ -79,6 +79,22 @@ class ValidateTests(unittest.TestCase):
         releases = [release("v1", "2026-01-01"), release("windows-v2", "2026-02-01", assets=("Setup.exe", "windows.zip.sha256"))]
         self.assertEqual(channel_releases(app(), releases)["stable"]["tag_name"], "v1")
         self.assertIsNone(channel_releases(app(), releases[1:])["prerelease"])
+
+
+class ReadmeImagesTests(unittest.TestCase):
+    def test_pictures_in_order_resolved_on_the_default_branch_without_badges(self):
+        readme = (
+            '![ci](https://github.com/o/r/actions/workflows/ci.yml/badge.svg) ![v](https://img.shields.io/x.png)\n'
+            '![one](./img/one%20a.png "Main screen") <img width="300" src="https://github.com/user-attachments/assets/abc-1">\n'
+            '![logo](logo.svg) ![two](https://github.com/o/r/blob/main/img/two.jpg) ![up](../out.png) ![dot](.github/three.webp)\n'
+            '![four](https://example.com/four.gif) ![five](five.png) ![http](http://x.org/a.png)\n')
+        self.assertEqual(readme_images(readme, "o/r"), [
+            "https://raw.githubusercontent.com/o/r/HEAD/img/one%20a.png",
+            "https://github.com/user-attachments/assets/abc-1",
+            "https://raw.githubusercontent.com/o/r/main/img/two.jpg",
+            "https://raw.githubusercontent.com/o/r/HEAD/.github/three.webp",
+        ])
+        self.assertEqual(readme_images(None, "o/r"), [])
 
 
 class PluginVersionTests(unittest.TestCase):
