@@ -1284,6 +1284,8 @@ python scripts/build_decky_store.py releases.json out/store
 | AlvaDeck | Game Libraries | [TellurianCorp/alvadeck](https://github.com/TellurianCorp/alvadeck) |
 | NonSteam Home Fix | Game Libraries | [Toast1zz/nonsteam-home-fix](https://github.com/Toast1zz/nonsteam-home-fix) |
 | Library Preview | Launch Options | [MatthewJohnstonDev/decky-library-preview](https://github.com/MatthewJohnstonDev/decky-library-preview) |
+| FG-Scaler Assistant | Frame Generation | [mosesmoon/fg-scaler-assistant](https://github.com/mosesmoon/fg-scaler-assistant) |
+| UltraDeck G9 | Controllers | [enij90/decky-ultradeck-g9](https://github.com/enij90/decky-ultradeck-g9) |
 
 ## Where the plugins come from
 
