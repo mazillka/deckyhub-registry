@@ -70,7 +70,10 @@ jobs:
             git fetch -q --depth 1 origin "$branch" && git show FETCH_HEAD:releases.json > "$RUNNER_TEMP/in/$branch.json" || true
           done
           git fetch -q --depth 1 origin virus-scans && git show FETCH_HEAD:scans.json > "$RUNNER_TEMP/in/scans.json" || true
-      - run: python3 scripts/virus_scan.py "$RUNNER_TEMP/out" --old "$RUNNER_TEMP/in/scans.json" --index "$RUNNER_TEMP/in/release-index.json" --index "$RUNNER_TEMP/in/release-index-develop.json" --yara-rules "$RUNNER_TEMP/yara-forge/packages/core/yara-rules-core.yar"
+      # GH_TOKEN: `gh attestation verify` (audit_provenance.py) reads each plugin's public attestations with it.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/virus_scan.py "$RUNNER_TEMP/out" --old "$RUNNER_TEMP/in/scans.json" --index "$RUNNER_TEMP/in/release-index.json" --index "$RUNNER_TEMP/in/release-index-develop.json" --yara-rules "$RUNNER_TEMP/yara-forge/packages/core/yara-rules-core.yar"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reports

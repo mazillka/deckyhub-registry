@@ -563,6 +563,45 @@ def funding_links(links: list | None) -> list[dict]:
     return kept[:MAX_FUNDING]
 
 
+MAX_SCREENSHOTS = 4
+_README_IMAGE = re.compile(r"""!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)|<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+# Badge and chart services: images in a README that aren't pictures of the plugin.
+_BADGE_HOSTS = ("shields.io", "badgen.net", "badge.fury.io", "travis-ci.", "codecov.io", "deepsource.io", "star-history.com",
+                "api.star-history.com", "contrib.rocks", "ko-fi.com", "storage.ko-fi.com", "buymeacoffee.com", "liberapay.com",
+                "github-readme-stats", "visitor-badge", "hits.seeyoufarm.com", "komarev.com", "repobeats.axiom.co", "deckyhub.com")
+
+
+def readme_images(text: str | None, repo: str) -> list[str]:
+    """Up to MAX_SCREENSHOTS pictures from a README, as https addresses, in the order they appear: PNG, JPEG, GIF or
+    WebP files, a relative path resolved on the default branch (raw.githubusercontent.com's HEAD), and GitHub's
+    user-attachments. Badges, workflow status images and SVGs (mostly logos and badges) are left out."""
+    found: list[str] = []
+    for match in _README_IMAGE.finditer(text or ""):
+        url = (match.group(1) or match.group(2) or "").strip()
+        parts = urllib.parse.urlsplit(url)
+        if not parts.scheme and not parts.netloc and url and not url.startswith(("#", "data:", "//")):
+            path = parts.path
+            while path.startswith(("./", "/")):
+                path = path[2:] if path.startswith("./") else path[1:]
+            path = urllib.parse.quote(urllib.parse.unquote(path), safe="/")
+            if not path or ".." in path.split("/"):
+                continue
+            url = f"https://raw.githubusercontent.com/{repo}/HEAD/{path}"
+        elif parts.netloc == "github.com" and "/blob/" in parts.path:
+            owner_repo, _, rest = parts.path.lstrip("/").partition("/blob/")
+            url = f"https://raw.githubusercontent.com/{owner_repo}/{rest}"
+        parts = urllib.parse.urlsplit(url)
+        host = (parts.hostname or "").lower()
+        attachment = host == "github.com" and parts.path.startswith("/user-attachments/assets/")
+        if (parts.scheme != "https" or not host or parts.username or parts.password or any(badge in host for badge in _BADGE_HOSTS)
+                or "/actions/workflows/" in parts.path or "/badge" in parts.path.lower()
+                or not (attachment or parts.path.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".webp")))):
+            continue
+        if url not in found:
+            found.append(url)
+    return found[:MAX_SCREENSHOTS]
+
+
 def fetch_github(repos: list[str], every_release: bool = False) -> dict[str, dict]:
     """Each repo's facts and newest RECENT releases (every_release: all of them, for an
     all-time download count), in the REST API's shape, keyed by the lowercase owner/name
@@ -601,6 +640,8 @@ def fetch_github(repos: list[str], every_release: bool = False) -> dict[str, dic
                 # its README (AI_README): [] when none.
                 "ai": ai_files(result),
                 "rust": rust_backend(result),
+                # Pictures from its README (readme_images): [] when none.
+                "screenshots": readme_images(((result.get("readme") or result.get("readmeLower") or result.get("readmeTitle")) or {}).get("text"), result["nameWithOwner"]),
                 # The repo's .github/FUNDING.yml, as GitHub parses it: [{platform, url}], [] when none.
                 "funding": funding_links(result.get("fundingLinks")),
                 # A fork of a template (Decky's plugin template) is a new plugin, not a copy of one.

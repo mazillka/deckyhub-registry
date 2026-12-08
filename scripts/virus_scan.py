@@ -20,6 +20,9 @@ scans.json, keyed by the ZIP's download URL:
 - audit: independent bounded static checks, source comparison for the release tag,
   installed package OSV lookups, and binary inventory. Each part reports its own
   coverage; no result proves safety. The enclosing sha256 identifies the scanned ZIP.
+  audit.provenance: whether GitHub holds a signed build attestation for the ZIP from the plugin's own repository
+  (audit_provenance.py): verified (with the workflow, source ref, commit and run), none, or error. audit.hosts and
+  audit.outside: internet hosts and paths outside Decky's folders written in the plugin's own code (audit_zip).
 - yara: the same fields (but sha256) for YARA's scan of the files inside the ZIP, with
   YARA Forge's core rules (--yara-rules, which the workflow downloads each run). found
   lists the rules that matched (infected); incomplete means YARA couldn't look at some
@@ -63,7 +66,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from audit_deps import audit_dependencies
-from audit_rules import scan_text
+from audit_provenance import attestation
+from audit_rules import reach, scan_text
 from audit_source import compare_source
 from build_release_index import EXTRA_ENTRIES
 from validate import load_registry_apps, REGISTRY, matching_assets
@@ -91,6 +95,9 @@ AUDIT_MAX_FILES = 10000
 AUDIT_MAX_FILE_BYTES = 2 * 1024**2
 AUDIT_MAX_BYTES = 64 * 1024**2
 AUDIT_MAX_FINDINGS = 200
+AUDIT_MAX_REACH = 100  # hosts and outside paths each, first ones found
+# Files whose hosts and paths are listed: code and the unit/launcher files a plugin may install. Docs and data are not.
+REACH_SUFFIXES = (".py", ".sh", ".bash", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".lua", ".service", ".desktop", ".rules")
 # A source archive can be much larger than its release ZIP. Spread backfill over runs.
 AUDIT_NETWORK_LIMIT = 60
 YARA_MAX_FILES = 200000
@@ -256,13 +263,22 @@ SOURCE_RULES = ("source_path_missing", "source_file_differs")
 
 def lite_summary(plugins: dict[str, dict]) -> dict[str, dict]:
     """plugin_summary for plugins-lite.json, the browser extension's copy: it has to fit in the extension's storage, and
-    reads nothing of a release's audit but the source findings."""
+    reads nothing of a release's audit but the source findings, the host and outside-path names and the attestation."""
 
     def lite(record: dict) -> dict:
         out = {key: value for key, value in record.items() if key != "audit"}
-        findings = ((record.get("audit") or {}).get("source") or {}).get("findings") or []
-        kept = [{"rule": item["rule"], "path": item.get("path")} for item in findings if item.get("rule") in SOURCE_RULES]
-        return {**out, "audit": {"source": {"findings": kept}}} if kept else out
+        audit = record.get("audit") or {}
+        findings = (audit.get("source") or {}).get("findings") or []
+        kept = {"source": {"findings": [{"rule": item["rule"], "path": item.get("path")} for item in findings if item.get("rule") in SOURCE_RULES]}}
+        if not kept["source"]["findings"]:
+            del kept["source"]
+        # Names only: where each was found is in plugins.json.
+        for key, name in (("hosts", "host"), ("outside", "target")):
+            if key in audit:
+                kept[key] = [item[name] for item in audit[key] if isinstance(item, dict) and item.get(name)]
+        if audit.get("provenance"):
+            kept["provenance"] = {key: value for key, value in audit["provenance"].items() if key in ("result", "workflow", "ref")}
+        return {**out, "audit": kept} if kept else out
 
     return {
         repo: {channel: [lite(item) for item in value] if channel == "releases" else lite(value) for channel, value in channels.items()}
@@ -322,7 +338,8 @@ def plan(wanted: dict[str, dict], old: dict[str, dict], today: datetime) -> tupl
             if last_audit < today - timedelta(days=1):
                 stale.append(url)
                 continue
-        if datetime.strptime(report.get("scannedAt") or "1970-01-01T00:00:00Z", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) < today - timedelta(days=RESCAN_DAYS):
+        # Reports from before the hosts, outside-paths and attestation checks get them after the new ZIPs, as stale ones.
+        if "hosts" not in audit or "provenance" not in audit or datetime.strptime(report.get("scannedAt") or "1970-01-01T00:00:00Z", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) < today - timedelta(days=RESCAN_DAYS):
             stale.append(url)
     stale.sort(key=lambda url: kept[url].get("scannedAt") or "")
     return kept, new + stale
@@ -547,9 +564,25 @@ def over_audit_budget(number: int, info: zipfile.ZipInfo, total: int) -> bool:
     return number >= AUDIT_MAX_FILES or info.file_size > AUDIT_MAX_FILE_BYTES or total + info.file_size > AUDIT_MAX_BYTES or bool(info.flag_bits & 1)
 
 
+def bundled_files(archive: zipfile.ZipFile, members: list[zipfile.ZipInfo]) -> set[str]:
+    """The files Python libraries bundled in the ZIP list as theirs (each *.dist-info/RECORD), as archive paths."""
+    files = set()
+    for info in members:
+        parts = info.filename.split("/")
+        if len(parts) >= 2 and parts[-1] == "RECORD" and parts[-2].endswith(".dist-info"):
+            base = "/".join(parts[:-2])
+            for line in (readable_text(archive, info) or "").splitlines():
+                name = line.split(",", 1)[0]
+                if name and ".." not in name.split("/"):
+                    files.add(f"{base}/{name}" if base else name)
+    return files
+
+
 def audit_zip(path: str) -> dict:
-    """Bounded static inspection of ZIP members, without extracting or executing them."""
-    result = {"result": "complete", "root": None, "findings": [], "scannedAt": now(), "version": 2}
+    """Bounded static inspection of ZIP members, without extracting or executing them. hosts and outside: the internet
+    hosts and the paths outside Decky's folders written in the plugin's own code files (audit_rules.reach), leaving out
+    the files of bundled Python libraries; signs of what the code may reach, not proof it does."""
+    result = {"result": "complete", "root": None, "findings": [], "hosts": [], "outside": [], "scannedAt": now(), "version": 2}
 
     def record(finding: dict) -> None:
         if len(result["findings"]) < AUDIT_MAX_FINDINGS:
@@ -561,6 +594,7 @@ def audit_zip(path: str) -> dict:
         with zipfile.ZipFile(path) as archive:
             members = [i for i in archive.infolist() if not i.is_dir()]
             manifest = manifest_member(members)
+            bundled = bundled_files(archive, members)
             total = 0
             for number, info in enumerate(members):
                 if over_audit_budget(number, info, total):
@@ -581,6 +615,18 @@ def audit_zip(path: str) -> dict:
                             result["root"] = root
                 for finding in (*scan_text(info.filename, content), *risky_lines(info.filename, content)):
                     record(finding)
+                if info.filename.lower().endswith(REACH_SUFFIXES) and info.filename not in bundled:
+                    for key, found in zip(("hosts", "outside"), reach(info.filename, content)):
+                        seen = {item.get("host") or item.get("target") for item in result[key]}
+                        for item in found:
+                            name = item.get("host") or item.get("target")
+                            if name in seen:
+                                continue
+                            if len(result[key]) >= AUDIT_MAX_REACH:
+                                result["result"] = "incomplete"
+                                break
+                            result[key].append(item)
+                            seen.add(name)
     except (zipfile.BadZipFile, OSError, ValueError):
         result["result"] = "error"
     return result
@@ -677,6 +723,10 @@ def scan(batches: list[list[str]], *, scanner=clamscan, fetch=download, version=
                             audit["source"] = compare_source(path, context.get("repo"), context.get("tag"))
                         except Exception:  # independent of the other checks
                             audit["source"] = {"result": "error", "findings": [], "reason": "Source comparison failed."}
+                        try:
+                            audit["provenance"] = attestation(path, context.get("repo"))
+                        except Exception:  # noqa: BLE001 - independent of the other checks
+                            audit["provenance"] = {"result": "error", "reason": "Attestation check failed."}
                         try:
                             audit["dependencies"] = audit_dependencies(path)
                         except Exception:  # independent of the other checks

@@ -25,6 +25,8 @@ It also writes stats.json for the catalog page, per plugin:
   when there are none; no files isn't proof no AI was used.
 - funding: [{platform, url}] from the repo's .github/FUNDING.yml (GitHub's fundingLinks), so users can support the author. Missing when the
   repo has none.
+- screenshots: up to 4 https addresses of pictures in the repo's README (readme_images in validate.py), in the order
+  they appear. Missing when there are none. The author's own pictures, shown as they are; nobody checks them.
 - rust: true when the repo ships Rust code (a Cargo.toml or rust-toolchain file at its root, or a Cargo.toml in backend/). Missing
   otherwise; it says what the plugin is written in, nothing about its quality or safety.
 - selfUpdate: how the plugin's own code updates it, missing when no updater was found (which proves nothing):
@@ -309,7 +311,7 @@ def deprecation(entry: dict, repo: dict, marks: dict) -> dict:
     return {}
 
 
-def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False, funding: list[dict] | None = None, created: str | None = None, self_update: str | None = None, self_update_signs: list[str] | None = None, deprecated: dict | None = None) -> dict:
+def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset: zip_plugin_files(asset)[0], *, audits: dict | None = None, fork: str | None = None, ai: list[str] | None = None, store: dict | None = None, rust: bool = False, funding: list[dict] | None = None, created: str | None = None, self_update: str | None = None, self_update_signs: list[str] | None = None, deprecated: dict | None = None, screenshots: list[str] | None = None) -> dict:
     channels = channel_releases(entry, releases)
     shown = channels["stable"] or channels["prerelease"]
     assets = matching_assets(entry, shown) if shown else []
@@ -332,6 +334,8 @@ def plugin_stats(entry: dict, releases: list[dict], stars, manifest=lambda asset
         stats["created"] = created
     if funding:
         stats["funding"] = funding
+    if screenshots:
+        stats["screenshots"] = screenshots
     if store:
         stats["store"] = store
     stats.update(deprecated or {})
@@ -442,7 +446,7 @@ def main() -> int:
         repo = github[entry["repo"].casefold()]
         fork = entry.get("upstream") or fork_of(repo)
         store = store_entry(entry, in_store, in_store_activity, contested, stable_versions, bool(fork))
-        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")), funding=repo.get("funding"), created=repo.get("created"), self_update=updaters.get(entry["repo"].casefold()), self_update_signs=matched.get(entry["repo"].casefold()), deprecated=deprecation(entry, repo, marks))
+        return plugin_stats(entry, releases, lambda name: github[name.casefold()]["stars"], manifest=lambda asset: read(asset)[0], audits=audits, fork=fork, ai=ai_evidence(entry, repo, known_ai), store=store, rust=bool(repo.get("rust")), funding=repo.get("funding"), created=repo.get("created"), self_update=updaters.get(entry["repo"].casefold()), self_update_signs=matched.get(entry["repo"].casefold()), deprecated=deprecation(entry, repo, marks), screenshots=repo.get("screenshots"))
 
     index = build(entries, lambda repo: github[repo.casefold()]["releases"], stats_of, version=lambda asset: plugin_version(*read(asset)))
     save_zip_cache(cache)

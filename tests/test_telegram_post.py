@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from telegram_post import LIMIT, message  # noqa: E402
+from telegram_post import LIMIT, WEBHOOK_LIMIT, message, webhook_text  # noqa: E402
 
 URL = "https://github.com/mazillka/deckyhub-registry/releases/tag/registry-2026.11.15-55"
 NOTES = "## Added\n\n2 new plugins on Discover.\n\n### Utilities\n\n- **DeckWarden**: Vaultwarden in Gaming Mode.\n- **Mixer**: Volume per app.\n"
@@ -30,6 +30,15 @@ class TelegramMessageTests(unittest.TestCase):
         self.assertIn("…and more in the full notes.", text)
         self.assertLessEqual(len(text.split("\n…and more")[0]), LIMIT + 200)
         self.assertFalse(text.split("\n…and more")[0].endswith("- Plugin 3"), "cut mid-line")
+
+    def test_the_webhook_gets_the_message_cut_to_its_limit_with_the_links_kept(self):
+        short = message(NOTES, URL, "d")
+        self.assertEqual(webhook_text(short), short)
+        cut = webhook_text(message("## Added\n\n" + "\n".join(f"- **Plugin {n}**: does a thing." for n in range(400)), URL, "d"))
+        self.assertLessEqual(len(cut), WEBHOOK_LIMIT)
+        self.assertTrue(cut.endswith("Browse: https://deckyhub.com/plugins/"))
+        self.assertIn(f"Full notes: {URL}", cut)
+        self.assertIn("…and more in the full notes.", cut)
 
 
 if __name__ == "__main__":

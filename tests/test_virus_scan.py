@@ -13,6 +13,8 @@ from virus_scan import AUDIT_LIST_CAP, Yara, brief_audit, badges, budget, channe
 
 TODAY = datetime(2026, 11, 2, tzinfo=timezone.utc)
 YARA_OK = {"result": "clean", "scannedAt": "2026-11-01T00:00:00Z"}
+# The checks a current audit has; a report without them is scanned again after the new ones.
+REACH = {"hosts": [], "outside": [], "provenance": {"result": "none"}}
 
 
 class FakeYara:
@@ -62,7 +64,7 @@ class ChannelOrderTests(unittest.TestCase):
 class PlanTests(unittest.TestCase):
     def test_transient_audit_errors_retry_after_a_day_without_starving_new_files(self):
         wanted = {url: {"sha256": "aa", "size": 1} for url in ("retry", "recent", "new")}
-        audit = {"result": "complete", "version": 2, "scannedAt": "2026-10-31T00:00:00Z", "source": {"result": "error", "reason": "source comparison unavailable: HTTPError"}}
+        audit = {"result": "complete", "version": 2, **REACH, "scannedAt": "2026-10-31T00:00:00Z", "source": {"result": "error", "reason": "source comparison unavailable: HTTPError"}}
         base = {"sha256": "aa", "result": "clean", "scannedAt": "2026-11-01T00:00:00Z", "yara": YARA_OK}
         old = {"retry": {**base, "audit": audit}, "recent": {**base, "audit": {**audit, "scannedAt": "2026-11-01T12:00:00Z"}}}
         _, todo = plan(wanted, old, TODAY)
@@ -81,14 +83,14 @@ class PlanTests(unittest.TestCase):
             "nodigest": {"sha256": "cc", "result": "clean", "scannedAt": "2026-11-01T00:00:00Z"},
             "gone": {"sha256": "aa", "result": "clean", "scannedAt": "2026-11-01T00:00:00Z"},
         }
-        old = {url: {**report, "yara": YARA_OK, "audit": {"result": "complete", "version": 2}} for url, report in old.items()}
+        old = {url: {**report, "yara": YARA_OK, "audit": {"result": "complete", "version": 2, **REACH}} for url, report in old.items()}
         kept, todo = plan(wanted, old, TODAY)
         self.assertEqual(set(kept), {"same", "partial", "old", "older", "nodigest"})
         self.assertEqual(todo, ["new", "changed", "failed", "older", "old", "partial"])
 
     def test_a_zip_clamav_gives_up_on_for_its_limits_is_tried_once_a_day_not_every_run(self):
         wanted = {url: {"sha256": "aa", "size": 1} for url in ("today", "yesterday", "other", "new")}
-        base = {"sha256": "aa", "result": "incomplete", "found": ["Heuristics.Limits.Exceeded.MaxScanTime"], "yara": YARA_OK, "audit": {"result": "complete", "version": 2}}
+        base = {"sha256": "aa", "result": "incomplete", "found": ["Heuristics.Limits.Exceeded.MaxScanTime"], "yara": YARA_OK, "audit": {"result": "complete", "version": 2, **REACH}}
         old = {
             "today": {**base, "scannedAt": "2026-11-14T00:00:00Z"},
             "yesterday": {**base, "scannedAt": "2026-11-12T00:00:00Z"},
@@ -100,7 +102,7 @@ class PlanTests(unittest.TestCase):
 
     def test_a_report_yara_hasnt_scanned_or_couldnt_is_scanned_again_and_kept_meanwhile(self):
         wanted = {url: {"sha256": "aa", "size": 1} for url in ("clam-only", "yara-failed", "yara-partial", "both")}
-        clean = {"sha256": "aa", "result": "clean", "scannedAt": "2026-11-01T00:00:00Z", "audit": {"result": "complete", "version": 2}}
+        clean = {"sha256": "aa", "result": "clean", "scannedAt": "2026-11-01T00:00:00Z", "audit": {"result": "complete", "version": 2, **REACH}}
         old = {
             "clam-only": clean,
             "yara-failed": {**clean, "yara": {"result": "error", "reason": "x"}},
@@ -290,6 +292,11 @@ class BriefAuditTests(unittest.TestCase):
 
 
 class IndependentAuditTests(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.object(virus_scan, "attestation", return_value={"result": "none"})
+        self.attestation = patcher.start()
+        self.addCleanup(patcher.stop)
+
     def make_zip(self, files):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -322,7 +329,7 @@ class IndependentAuditTests(unittest.TestCase):
     def test_backfill_incomplete_and_changed_digest(self):
         clean = {"sha256": "aa", "result": "clean", "scannedAt": "2026-11-01T00:00:00Z", "yara": YARA_OK}
         wanted = {k: {"sha256": "aa", "size": 1} for k in ("missing", "old-version", "partial")}
-        kept, todo = plan(wanted, {"missing": clean, "old-version": {**clean, "audit": {"result": "complete"}}, "partial": {**clean, "audit": {"result": "incomplete", "version": 2}}}, TODAY)
+        kept, todo = plan(wanted, {"missing": clean, "old-version": {**clean, "audit": {"result": "complete"}}, "partial": {**clean, "audit": {"result": "incomplete", "version": 2, **REACH}}}, TODAY)
         self.assertEqual(todo, ["missing", "old-version"])
         self.assertEqual(len(kept), 3)
         path = self.make_zip({"plugin.json": '{"flags":[]}'})
@@ -357,6 +364,22 @@ class IndependentAuditTests(unittest.TestCase):
         self.assertEqual(report["audit"]["source"], source)
         self.assertEqual(report["audit"]["dependencies"], deps)
         self.assertEqual(report["audit"]["findings"][0]["rule"], "sensitive_file_read")
+        self.assertEqual(report["audit"]["provenance"], {"result": "none"})
+        self.assertEqual(self.attestation.call_args.args[1], "o/p")
+
+    def test_hosts_and_outside_paths_come_from_the_plugins_own_code_not_bundled_libraries(self):
+        path = self.make_zip({
+            "p/plugin.json": '{"flags":[]}',
+            "p/main.py": 'API = "https://api.steamgriddb.com/v2"\n# https://commented.example.net\nopen("/etc/udev/rules.d/99-x.rules", "w")\nopen("/etc/os-release")\n',
+            "p/dist/index.js": 'fetch("https://discord.com/api");x="http://www.w3.org/2000/svg"',
+            "p/README.md": "https://docs-only.dev/",
+            "p/py_modules/lib/core.py": 'URL = "https://lib-docs.io/"',
+            "p/py_modules/lib-1.0.dist-info/RECORD": "lib/core.py,sha256=x,1\nlib-1.0.dist-info/RECORD,,\n",
+        })
+        result = virus_scan.audit_zip(path)
+        self.assertEqual([(item["host"], item["path"], item["line"]) for item in result["hosts"]],
+                         [("api.steamgriddb.com", "p/main.py", 1), ("discord.com", "p/dist/index.js", 1)])
+        self.assertEqual([item["target"] for item in result["outside"]], ["/etc/udev/rules.d/99-x.rules"])
 
     def test_time_budget_defers_network_checks_for_retry(self):
         path = self.make_zip({"plugin.json": '{"flags":[]}'})
@@ -367,6 +390,17 @@ class IndependentAuditTests(unittest.TestCase):
             audit = scan([["u"]], fetch=fetch, version=lambda: ("ClamAV", ""), deadline=50, clock=lambda: 20)["u"]["audit"]
         self.assertEqual(audit["version"], 1)
         self.assertEqual(audit["source"]["result"], "incomplete")
+
+    def test_attestation_failure_does_not_hide_other_audit_results(self):
+        path = self.make_zip({"plugin.json": '{"flags":[]}'})
+        def fetch(url, target):
+            shutil.copyfile(path, target)
+            return "digest"
+        self.attestation.side_effect = OSError("gh missing")
+        with mock.patch.object(virus_scan, "compare_source", return_value={"result": "complete", "findings": []}), mock.patch.object(virus_scan, "audit_dependencies", return_value={"result": "complete", "packages": [], "findings": [], "issues": []}):
+            audit = scan([["u"]], fetch=fetch, version=lambda: ("ClamAV", ""))["u"]["audit"]
+        self.assertEqual(audit["provenance"]["result"], "error")
+        self.assertEqual(audit["source"]["result"], "complete")
 
     def test_source_failure_does_not_hide_other_audit_results(self):
         path = self.make_zip({"plugin.json": '{"flags":["root"]}'})
@@ -489,6 +523,12 @@ class LiteSummaryTests(unittest.TestCase):
         self.assertEqual(lite["stable"], {"tag": "v1", "file": "p.zip", "clamav": {"result": "clean"}, "audit": {"source": {"findings": [{"rule": "source_file_differs", "path": "main.py"}]}}})
         self.assertEqual(lite["releases"], [{"tag": "v0", "file": "p.zip"}])
         self.assertIn("dependencies", record["audit"], "plugins.json keeps the whole audit")
+
+    def test_host_and_path_names_and_the_attestation_reach_the_extension(self):
+        record = {"tag": "v1", "file": "p.zip", "audit": {"result": "complete", "hosts": [{"host": "discord.com", "path": "main.py", "line": 3}], "outside": [{"target": "/etc/x", "path": "a.sh", "line": 1}],
+                                                         "provenance": {"result": "verified", "workflow": ".github/workflows/r.yml", "ref": "refs/tags/v1", "commit": "abc", "run": "https://x"}}}
+        lite = virus_scan.lite_summary({"o/a": {"stable": record}})["o/a"]["stable"]
+        self.assertEqual(lite["audit"], {"hosts": ["discord.com"], "outside": ["/etc/x"], "provenance": {"result": "verified", "workflow": ".github/workflows/r.yml", "ref": "refs/tags/v1"}})
 
 
 if __name__ == "__main__":
