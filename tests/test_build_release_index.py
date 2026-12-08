@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
-from build_release_index import add_downloads_week, download_history  # noqa: E402
+from build_release_index import add_downloads_week, download_history
 from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
 from validate import REGISTRY, load_registry_apps
 from validate import rest_shape  # noqa: E402
