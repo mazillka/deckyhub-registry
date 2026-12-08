@@ -38,7 +38,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.10"
-      - run: python -m pip install --only-binary :all: bergamot==0.4.5
+      - run: 'python -m pip install --only-binary :all: bergamot==0.4.5'
       - name: Get the lists, the release indexes and the last translations
         run: |
           mkdir -p "$RUNNER_TEMP/in" "$RUNNER_TEMP/old"
