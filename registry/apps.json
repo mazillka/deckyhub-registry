@@ -10543,6 +10543,24 @@
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["UltraDeck G9"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "bcos-temas",
+      "name": "BCOS Temas",
+      "description": "Temas completos e leves para o Modo Jogo, feitos pensando em fluidez.",
+      "repo": "ShadowBC250/bcos-temas",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["BCOS Temas"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "longshot-decky",
+      "name": "Longshot",
+      "description": "Longshot in Game Mode: its launcher from a stable or nightly channel, its launch options as settings, and a tile that starts it.",
+      "repo": "Pix13/Longshot-Decky",
+      "category": "Launch Options",
+      "detect": { "type": "decky-plugin", "names": ["Longshot"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
