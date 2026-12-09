@@ -10525,6 +10525,24 @@
       "category": "Launch Options",
       "detect": { "type": "decky-plugin", "names": ["Library Preview"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "fg-scaler-assistant",
+      "name": "FG-Scaler Assistant",
+      "description": "Frame generation (MAKO) and upscaling (FSR 4.1, FSR 3, HelixSR) for each Steam, Heroic and Lutris game, from the Quick Access menu.",
+      "repo": "mosesmoon/fg-scaler-assistant",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["FG-Scaler Assistant"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-ultradeck-g9",
+      "name": "UltraDeck G9",
+      "description": "Settings for the Lenovo Legion G9 controller: vibration, dead zones, quick trigger, D-pad and button layout.",
+      "repo": "enij90/decky-ultradeck-g9",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["UltraDeck G9"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
