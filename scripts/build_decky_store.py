@@ -57,7 +57,8 @@ def deckyhub_line(entry: dict, stats: dict | None) -> str:
     if warnings:
         found = f"warnings: {', '.join(warnings)}"
     else:
-        found = "no audit warnings" if stats is not None else "audit and scans"
+        # No warnings field also means the audit hasn't reached this release yet: never word it as checked and clean.
+        found = "no audit warnings known, which isn't proof of safety" if stats is not None else "audit and scans"
     return f"DeckyHub: {found}. Details: {PAGE.format(entry['id'])}"
 
 

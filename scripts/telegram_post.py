@@ -58,7 +58,8 @@ def webhook_text(text: str) -> str:
 def post_webhook(url: str, text: str) -> None:
     if not url.startswith("https://"):
         raise SystemExit("The webhook address must start with https://")
-    request = urllib.request.Request(url, json.dumps({"content": webhook_text(text)}).encode(),
+    # No mentions: plugin descriptions come from their authors, and "@everyone" in one would ping the whole server.
+    request = urllib.request.Request(url, json.dumps({"content": webhook_text(text), "allowed_mentions": {"parse": []}}).encode(),
                                      {"Content-Type": "application/json", "User-Agent": "deckyhub-registry"})
     with urllib.request.urlopen(request, timeout=30):
         pass

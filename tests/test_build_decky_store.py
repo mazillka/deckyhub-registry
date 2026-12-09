@@ -67,7 +67,7 @@ class BuildDeckyStoreTests(unittest.TestCase):
         self.assertEqual(plugin["tags"], ["root", "x", "ai-assisted", "deckyhub-warning"])
         self.assertTrue(plugin["description"].startswith("Does things.\n\nDeckyHub: warnings: obfuscated, persistence. Details: https://deckyhub.com/plugins/plug.html"))
         clean = build([entry()], releases, no_manifest, {"owner/plug": {"root": False}})[0][0]
-        self.assertEqual((clean["tags"], clean["description"].endswith("DeckyHub: no audit warnings. Details: https://deckyhub.com/plugins/plug.html")), (["utilities"], True))
+        self.assertEqual((clean["tags"], clean["description"].endswith("DeckyHub: no audit warnings known, which isn't proof of safety. Details: https://deckyhub.com/plugins/plug.html")), (["utilities"], True))
         without = build([entry()], releases, no_manifest)[0][0]
         self.assertTrue(without["description"].endswith("DeckyHub: audit and scans. Details: https://deckyhub.com/plugins/plug.html"))
 
