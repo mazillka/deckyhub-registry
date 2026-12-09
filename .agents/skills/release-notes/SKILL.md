@@ -30,6 +30,7 @@ description: Check and correct the notes of a registry release (main's and devel
 ## Only in this repository
 
 - **Previous release:** the channel's own: `-develop` tags are compared with the previous `-develop` tag, the others with the previous stable release.
+- **Credits are generated.** The closing **Thanks** line comes from `scripts/release_credits.py`: authors of the pull requests merged since the previous release and reporters of the bugs they closed (issues labelled `bug`), never the maintainer or bots. Don't add them again; add a "Reported by @handle" to a **Changed** line only when the generator couldn't link a report to its fix (a report with no closing pull request).
 - **Read the generated notes first**: `gh release view <tag>`. Fix only what the script can't know, with `gh release edit <tag> --notes-file <file>`.
 - **Removed:** add why, in a few words: archived, its releases stopped working, replaced by a fork (name it), removed at the author's request.
 - **Changed:** say what a fix does when "installs the right ZIP" undersells it.
