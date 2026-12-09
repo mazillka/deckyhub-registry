@@ -74,7 +74,7 @@ Merge this one with **Create a merge commit**, the one PR that isn't squashed.
 
 The rules and what only a person adds are in the `release-notes` skill.
 
-Every registry release, `develop` pre-releases too, gets notes a Steam Deck user can read. `registry-release.yml` writes them itself: `scripts/release_notes.py` compares `apps.json` with the channel's previous release (tags ending `-develop` are `develop`'s, the others `main`'s) and lists plugins **Added** (by category, with forks named), **Removed** and **Changed**, then the plugin count. This covers the release this ship made on `main`, and the `-develop` pre-release made when a PR that changes `apps.json` (a `discover/` PR too) merges into `develop`.
+Every registry release, `develop` pre-releases too, gets notes a Steam Deck user can read. `registry-release.yml` writes them itself: `scripts/release_notes.py` compares `apps.json` with the channel's previous release (tags ending `-develop` are `develop`'s, the others `main`'s) and lists plugins **Added** (by category, with forks named), **Removed** and **Changed**, then the plugin count, and a closing **Thanks** line (`scripts/release_credits.py`: authors of the pull requests merged since the previous release, and reporters of the bugs they closed; never the maintainer or bots). This covers the release this ship made on `main`, and the `-develop` pre-release made when a PR that changes `apps.json` (a `discover/` PR too) merges into `develop`.
 
 Once its run finishes, read the notes (`gh release view <tag>`) and fix what the script can't know, with `gh release edit <tag> --notes-file <file>`:
 

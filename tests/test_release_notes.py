@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from release_credits import credits  # noqa: E402
 from release_notes import release_notes  # noqa: E402
 
 
@@ -32,6 +33,32 @@ class ReleaseNotesTests(unittest.TestCase):
         old = {"a": app("a")}
         self.assertIn("registry maintenance only", release_notes(old, {"a": app("a", detect={"names": ["A"]})}))
         self.assertIn("first registry release", release_notes(None, old))
+
+    def test_thanks_line_names_authors_and_reporters_at_the_end(self):
+        old = {"a": app("a")}
+        text = release_notes(old, old, credits={"authors": ["ann", "bo"], "reporters": ["cy"]})
+        self.assertTrue(text.endswith("**Thanks** to @ann and @bo for their pull requests in this release, and to @cy for reporting a bug it fixes.\n"))
+        self.assertNotIn("Thanks", release_notes(old, old, credits={"authors": [], "reporters": []}))
+        self.assertNotIn("Thanks", release_notes(old, old))
+
+
+class CreditsTests(unittest.TestCase):
+    PRS = [
+        {"number": 1, "author": {"login": "ann"}, "baseRefName": "develop", "mergedAt": "2026-12-02T00:00:00Z", "closingIssuesReferences": [{"number": 10}, {"number": 11}]},
+        {"number": 2, "author": {"login": "Me"}, "baseRefName": "develop", "mergedAt": "2026-12-02T00:00:00Z", "closingIssuesReferences": []},
+        {"number": 3, "author": {"login": "app/dependabot", "is_bot": True}, "baseRefName": "develop", "mergedAt": "2026-12-02T00:00:00Z", "closingIssuesReferences": []},
+        {"number": 4, "author": {"login": "old"}, "baseRefName": "develop", "mergedAt": "2026-11-01T00:00:00Z", "closingIssuesReferences": []},
+        {"number": 5, "author": {"login": "cy"}, "baseRefName": "main", "mergedAt": "2026-12-03T00:00:00Z", "closingIssuesReferences": []},
+    ]
+    ISSUES = {10: {"author": {"login": "bo"}, "labels": ["bug"]}, 11: {"author": {"login": "di"}, "labels": ["enhancement"]}}
+
+    def test_people_only_since_the_previous_release_and_not_the_maintainer_or_bots(self):
+        found = credits(self.PRS, "2026-12-01T00:00:00Z", {"develop"}, "me", self.ISSUES)
+        self.assertEqual(found, {"authors": ["ann"], "reporters": ["bo"]})
+
+    def test_main_also_counts_what_reached_main_directly(self):
+        found = credits(self.PRS, "2026-12-01T00:00:00Z", {"develop", "main"}, "me", self.ISSUES)
+        self.assertEqual(found["authors"], ["ann", "cy"])
 
 
 if __name__ == "__main__":
