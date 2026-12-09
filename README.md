@@ -1286,6 +1286,8 @@ python scripts/build_decky_store.py releases.json out/store
 | Library Preview | Launch Options | [MatthewJohnstonDev/decky-library-preview](https://github.com/MatthewJohnstonDev/decky-library-preview) |
 | FG-Scaler Assistant | Frame Generation | [mosesmoon/fg-scaler-assistant](https://github.com/mosesmoon/fg-scaler-assistant) |
 | UltraDeck G9 | Controllers | [enij90/decky-ultradeck-g9](https://github.com/enij90/decky-ultradeck-g9) |
+| BCOS Temas | Customization | [ShadowBC250/bcos-temas](https://github.com/ShadowBC250/bcos-temas) |
+| Longshot | Launch Options | [Pix13/Longshot-Decky](https://github.com/Pix13/Longshot-Decky) |
 
 ## Where the plugins come from
 
