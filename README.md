@@ -1288,6 +1288,10 @@ python scripts/build_decky_store.py releases.json out/store
 | UltraDeck G9 | Controllers | [enij90/decky-ultradeck-g9](https://github.com/enij90/decky-ultradeck-g9) |
 | BCOS Temas | Customization | [ShadowBC250/bcos-temas](https://github.com/ShadowBC250/bcos-temas) |
 | Longshot | Launch Options | [Pix13/Longshot-Decky](https://github.com/Pix13/Longshot-Decky) |
+| No Slow Charger | Performance | [8eoyw/decky-no-slow-charger](https://github.com/8eoyw/decky-no-slow-charger) |
+| DeckyDrop | Utilities | [neuwinker/deckydrop](https://github.com/neuwinker/deckydrop) |
+| Limbus CN | Utilities | [jialan123/limbus-cn-decky](https://github.com/jialan123/limbus-cn-decky) |
+| NectarLink | Utilities | [MannixWu/Decky-NectarLink](https://github.com/MannixWu/Decky-NectarLink) |
 
 ## Where the plugins come from
 
