@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mazillka/deckyhub-registry/main/registry/videos.schema.json",
+  "title": "DeckyHub registry/videos.json",
+  "description": "Videos about a plugin, added by pull request and listed on its page on deckyhub.com. Keyed by the plugin's repo (owner/name, as in apps.json). A listing says only that the video is about the plugin; DeckyHub doesn't review or vouch for what is said in it.",
+  "type": "object",
+  "required": ["videos"],
+  "additionalProperties": false,
+  "properties": {
+    "videos": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "type": "object",
+          "required": ["title", "url", "channel"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "channel": { "type": "string", "minLength": 1, "maxLength": 100 },
+            "url": { "type": "string", "pattern": "^https://(www\\.)?(youtube\\.com|youtu\\.be)/" }
+          }
+        }
+      }
+    }
+  }
+}

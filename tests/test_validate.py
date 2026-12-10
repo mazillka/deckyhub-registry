@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import validate  # noqa: E402
-from validate import TABLE_HEADER, channel_releases, matching_assets, readme_errors, readme_images, static_errors  # noqa: E402
+from validate import TABLE_HEADER, channel_releases, matching_assets, readme_errors, readme_images, static_errors, video_errors  # noqa: E402
 
 
 def app(id="a", repo="o/a", names=("A",), include=(".zip",), exclude=("source",), tag=None):
@@ -44,6 +44,12 @@ class ValidateTests(unittest.TestCase):
         with mock.patch.object(validate, "zip_plugin_files", side_effect=zipfile.BadZipFile("File is not a zip file")):
             with self.assertRaises(zipfile.BadZipFile):
                 validate.github_problems(app(include=("plugin",)), repo)
+
+    def test_videos_belong_to_a_listed_plugin_and_are_listed_once(self):
+        link = {"title": "T", "channel": "C", "url": "https://youtu.be/x"}
+        self.assertEqual(video_errors({"videos": {"O/A": [link]}}, [app()]), [])
+        self.assertEqual(len(video_errors({"videos": {"o/zzz": [link]}}, [app()])), 1)
+        self.assertEqual(len(video_errors({"videos": {"o/a": [link, link]}}, [app()])), 1)
 
     def test_static_errors_catch_clashing_ids_repos_and_detect_names(self):
         self.assertEqual(static_errors([app(), app(id="b", repo="o/b", names=("B",))]), [])

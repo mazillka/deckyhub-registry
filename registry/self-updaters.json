@@ -472,6 +472,15 @@
     "py_modules/allyfix/updater.py:93: zf.extractall(staging)"
    ]
   },
+  "lsaac1208/deckharbor": {
+   "method": "own",
+   "evidence": [
+    "py_modules/self_updater.py:23: _LATEST_URL = f\"https://api.github.com/repos/{_REPOSITORY}/releases/latest\"",
+    "py_modules/self_updater.py:208: def apply_update(plugin_dir, payload):",
+    "calls: apply_update -> _extract_release",
+    "py_modules/self_updater.py:138: def _extract_release(zip_path, stage):"
+   ]
+  },
   "m4rz3r0/vistazo-decky": {
    "method": "decky",
    "evidence": [
@@ -700,6 +709,46 @@
     "main.py:3968: archive.extractall(str(extracted_directory))"
    ]
   },
+  "rayekkk/ayaneo3companion": {
+   "method": "decky",
+   "evidence": [
+    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
+    "src/index.tsx:44: const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
+    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
+   ]
+  },
+  "rayekkk/deckyls": {
+   "method": "decky",
+   "evidence": [
+    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
+    "src/index.tsx:57: const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
+    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
+   ]
+  },
+  "rayekkk/deckyreshade": {
+   "method": "decky",
+   "evidence": [
+    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
+    "src/api.ts:101: export const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
+    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
+   ]
+  },
+  "rayekkk/deckyvibrancehdr": {
+   "method": "decky",
+   "evidence": [
+    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
+    "src/index.tsx:75: const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
+    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
+   ]
+  },
+  "rayekkk/fsr4injector": {
+   "method": "decky",
+   "evidence": [
+    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
+    "src/api.ts:74: export const performUpdate = rpc<[string], UpdateDownload>(\"perform_update\");",
+    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
+   ]
+  },
   "redranger14/decky-nexus": {
    "method": "decky",
    "evidence": [
@@ -722,6 +771,15 @@
     "updates.py:28: ected_url = f'https://github.com/{REPO}/releases/download/{tag}/{expected_name}'",
     "src/updater.ts:1: export type Update = {current:string; version:string; available:boolean; installable:boolean; url?:string; sha256?:string; notes?:",
     "src/updater.ts:12: await backend.call('utilities/install_plugin', update.url, 'DeckClip', update.version, update.sha256, 2);"
+   ]
+  },
+  "sana2dang/gpd-tdp-fan": {
+   "method": "own",
+   "evidence": [
+    "py_modules/gpd_tdp_fan/updater.py:26: API_LATEST = f\"https://api.github.com/repos/{REPO}/releases/latest\"",
+    "main.py:301: async def install_update(self):",
+    "calls: install_update -> install -> swap_in",
+    "py_modules/gpd_tdp_fan/updater.py:233: z.extractall(stage)"
    ]
   },
   "sauliiin/jedi-lsfg-vk": {

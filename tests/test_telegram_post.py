@@ -1,9 +1,11 @@
+import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from telegram_post import LIMIT, WEBHOOK_LIMIT, message, webhook_text  # noqa: E402
+from telegram_post import LIMIT, WEBHOOK_LIMIT, message, post_webhook, webhook_text  # noqa: E402
 
 URL = "https://github.com/mazillka/deckyhub-registry/releases/tag/registry-2026.11.15-55"
 NOTES = "## Added\n\n2 new plugins on Discover.\n\n### Utilities\n\n- **DeckWarden**: Vaultwarden in Gaming Mode.\n- **Mixer**: Volume per app.\n"
@@ -39,6 +41,13 @@ class TelegramMessageTests(unittest.TestCase):
         self.assertTrue(cut.endswith("Browse: https://deckyhub.com/plugins/"))
         self.assertIn(f"Full notes: {URL}", cut)
         self.assertIn("…and more in the full notes.", cut)
+
+    def test_the_webhook_post_turns_mentions_off(self):
+        with patch("telegram_post.urllib.request.urlopen", MagicMock()) as urlopen:
+            post_webhook("https://discord.example/hook", "- Plugin: pings @everyone")
+        payload = json.loads(urlopen.call_args[0][0].data)
+        self.assertEqual(payload["allowed_mentions"], {"parse": []})
+        self.assertIn("@everyone", payload["content"])
 
 
 if __name__ == "__main__":
