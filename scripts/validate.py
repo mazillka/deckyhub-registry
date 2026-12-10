@@ -26,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "registry" / "apps.json"
+VIDEOS = ROOT / "registry" / "videos.json"
 README = ROOT / "README.md"
 API = "https://api.github.com"
 
@@ -57,6 +58,19 @@ def static_errors(apps: list[dict]) -> list[str]:
             errors.append(f"{app['id']}: githubUpdates must be true when present, on an entry with store: true")
     return errors
 
+
+
+def video_errors(videos: dict, apps: list[dict]) -> list[str]:
+    """registry/videos.json: each key is a listed plugin's repo, each video a YouTube link (the schema checks the shape)."""
+    repos = {app["repo"].casefold() for app in apps}
+    errors = []
+    for repo, items in videos.get("videos", {}).items():
+        if repo.casefold() not in repos:
+            errors.append(f"videos.json: {repo!r} is not a repo in apps.json")
+        urls = [item["url"] for item in items]
+        if len(urls) != len(set(urls)):
+            errors.append(f"videos.json: {repo!r} lists a video twice")
+    return errors
 
 
 TABLE_HEADER = "| Tool | Category | Repository |\n| --- | --- | --- |\n"
@@ -663,6 +677,7 @@ def main() -> int:
     args = parser.parse_args()
     apps = load_registry_apps(REGISTRY)
     errors, warnings = static_errors(apps) + readme_errors(apps, README.read_text(encoding="utf-8")), []
+    errors += video_errors(json.loads(VIDEOS.read_text(encoding="utf-8")), apps)
     cache = os.environ.get("VALIDATE_CACHE")
     load_zip_cache(cache)
     if not args.offline:

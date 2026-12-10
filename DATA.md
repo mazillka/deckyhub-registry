@@ -18,6 +18,7 @@ Addresses start with `https://raw.githubusercontent.com/mazillka/deckyhub-regist
 | `reports.json` | `metadefender-reports` | `metadefender-scan.yml` | plugin, site, extension | [metadefender](registry/metadefender.schema.json) |
 | `<locale>/descriptions.json`, `<locale>/notes.json` | `translations` | `translate.yml` | plugin | [translations](registry/translations.schema.json) |
 | `registry/warnings.json` | `main`, `develop` | pull requests | site at build time; tests in the plugin, site and extension | [warnings](registry/warnings.schema.json) |
+| `registry/videos.json` | `main`, `develop` | pull requests | site at build time | [videos](registry/videos.schema.json) |
 | `registry/contract-cases.json` | `main`, `develop` | pull requests | tests in the plugin, site and extension | none |
 
 Scheduled workflows run from `main`, and the scan branch is replaced on every run. A file that only `develop`'s code writes disappears at the next scheduled run until the change reaches `main`.

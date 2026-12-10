@@ -105,3 +105,13 @@ class SchemaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VideosTests(unittest.TestCase):
+    def test_videos_json_follows_its_schema_and_takes_only_youtube_links(self):
+        videos = schema("videos.schema.json")
+        self.assertEqual([], list(videos.iter_errors(json.loads((ROOT / "registry" / "videos.json").read_text(encoding="utf-8")))))
+        good = {"title": "T", "channel": "C", "url": "https://www.youtube.com/watch?v=x"}
+        self.assertTrue(videos.is_valid({"videos": {"o/a": [good]}}))
+        self.assertFalse(videos.is_valid({"videos": {"o/a": [{**good, "url": "https://example.com/v"}]}}))
+        self.assertFalse(videos.is_valid({"videos": {"o/a": [good] * 6}}))
