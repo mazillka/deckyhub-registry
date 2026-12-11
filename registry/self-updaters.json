@@ -175,6 +175,14 @@
     "src/index.tsx:977: await bridge.call(\"utilities/install_plugin\", url, \"HelixSR Muse Plugin\", tag, \"\", 2);"
    ]
   },
+  "evoluketion/decky-compat-loader": {
+   "method": "decky",
+   "evidence": [
+    "main.py:37: API = \"https://api.github.com/repos/{repo}/releases?per_page={per_page}\"",
+    "src/backend.ts:165: export const checkSelfUpdate = () => call<[], SelfState>(\"check_self_update\");",
+    "src/backend.ts:182: \"utilities/install_plugin\","
+   ]
+  },
   "farfaboulette7/nier-ui": {
    "method": "decky",
    "evidence": [
@@ -494,7 +502,7 @@
    "evidence": [
     "installer/install-deckyhub.sh:38: ZIP_URL=\"https://github.com/${REPO}/releases/download/${TAG}/DeckyHub-${TAG}.zip\"",
     "src/components/DeckyHubUpdate.tsx:20: function selfUpdate(t: TFunc, release: Version[\"release\"]) {",
-    "src/install.ts:35: // global `utilities/install_plugin` route to tell its native installer what"
+    "src/install.ts:121: \"utilities/install_plugin\","
    ]
   },
   "mdeguzis/decky-proton-pulse": {
@@ -596,8 +604,8 @@
    "method": "decky",
    "evidence": [
     "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1155: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1164: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "src/index.tsx:1397: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1406: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
@@ -613,7 +621,7 @@
    "method": "own",
    "evidence": [
     "defaults/updater.py:52: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "main.py:1273: async def apply_update(cls, url):",
+    "main.py:1284: async def apply_update(cls, url):",
     "calls: apply_update -> apply -> _apply_blocking",
     "defaults/updater.py:298: def _apply_blocking(url: str) -> None:"
    ]
@@ -803,10 +811,10 @@
   "sauliiin/jedi-reframeshade4all-armada": {
    "method": "own",
    "evidence": [
-    "main.py:72: N_RELEASES_API = \"https://api.github.com/repos/sauliiin/Jedi-ReFrameShade4All-Armada/releases?per_page=20\"",
-    "main.py:509: def _apply_plugin_update(self, latest: dict) -> list[str]:",
+    "defaults/py_modules/fsr_preview.py:27: xXJSONDeruloXx/OptiScaler-Bleeding-Edge/releases/download/opti-9-2-a/{DX12_SR}\",",
+    "main.py:935: def _apply_plugin_update(self, latest: dict) -> list[str]:",
     "calls: _apply_plugin_update",
-    "main.py:509: def _apply_plugin_update(self, latest: dict) -> list[str]:"
+    "main.py:935: def _apply_plugin_update(self, latest: dict) -> list[str]:"
    ]
   },
   "savagecore/xone-decky-plugin": {
