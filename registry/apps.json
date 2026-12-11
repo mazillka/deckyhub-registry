@@ -10072,8 +10072,8 @@
       "description": "Jedi ReFrameShade4All for ARM64 handhelds running Armada: OptiScaler upscaling and Lossless Scaling frame generation. ReShade there is experimental.",
       "repo": "sauliiin/Jedi-ReFrameShade4All-Armada",
       "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["Jedi-ReFrameShade4All-Armada", "Mako-Armada"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "detect": { "type": "decky-plugin", "names": ["Jedi-ReFrameShade4All-Armada", "Mako-Armada", "Jedi-Armada"] },
+      "asset": { "include": [".zip", "armada"], "exclude": ["source"] }
     },
     {
       "id": "decky-instant-gaming",
@@ -10586,7 +10586,7 @@
       "description": "Steam Deck (SteamOS) 边狱公司零协会汉化 + 玻璃窗(智能P键) 一键 Decky 插件",
       "repo": "jialan123/limbus-cn-decky",
       "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["Limbus CN"] },
+      "detect": { "type": "decky-plugin", "names": ["Limbus CN", "边狱公司汉化"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
