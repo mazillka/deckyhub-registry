@@ -10376,7 +10376,7 @@
     {
       "id": "steamdeckclaudeplugin",
       "name": "Deck Assistant for Claude",
-      "description": "Unofficial. Ask Claude about the game you're playing, right from the Quick Access Menu.",
+      "description": "Early alpha, expect bugs. Unofficial: ask Claude about the game you're playing, right from the Quick Access Menu. Want to help test it? See the GitHub repo.",
       "repo": "bolthp/SteamDeckClaudePlugin",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Deck Assistant for Claude"] },
