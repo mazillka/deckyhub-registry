@@ -10072,8 +10072,8 @@
       "description": "Jedi ReFrameShade4All for ARM64 handhelds running Armada: OptiScaler upscaling and Lossless Scaling frame generation. ReShade there is experimental.",
       "repo": "sauliiin/Jedi-ReFrameShade4All-Armada",
       "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["Jedi-ReFrameShade4All-Armada", "Mako-Armada"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "detect": { "type": "decky-plugin", "names": ["Jedi-ReFrameShade4All-Armada", "Mako-Armada", "Jedi-Armada"] },
+      "asset": { "include": [".zip", "armada"], "exclude": ["source"] }
     },
     {
       "id": "decky-instant-gaming",
@@ -10376,7 +10376,7 @@
     {
       "id": "steamdeckclaudeplugin",
       "name": "Deck Assistant for Claude",
-      "description": "Unofficial. Ask Claude about the game you're playing, right from the Quick Access Menu.",
+      "description": "Early alpha, expect bugs. Unofficial: ask Claude about the game you're playing, right from the Quick Access Menu. Want to help test it? See the GitHub repo.",
       "repo": "bolthp/SteamDeckClaudePlugin",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Deck Assistant for Claude"] },
@@ -10560,6 +10560,42 @@
       "repo": "Pix13/Longshot-Decky",
       "category": "Launch Options",
       "detect": { "type": "decky-plugin", "names": ["Longshot"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-no-slow-charger",
+      "name": "No Slow Charger",
+      "description": "Suppresses the repetitive SteamOS 'Slow Charger' popup dialog, optionally hides the battery exclamation mark icon...",
+      "repo": "8eoyw/decky-no-slow-charger",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["No Slow Charger"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckydrop",
+      "name": "DeckyDrop",
+      "description": "High-speed LAN browser file manager, drag-and-drop uploader, WebDAV mount...",
+      "repo": "neuwinker/deckydrop",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckyDrop"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "limbus-cn-decky",
+      "name": "Limbus CN",
+      "description": "Steam Deck (SteamOS) 边狱公司零协会汉化 + 玻璃窗(智能P键) 一键 Decky 插件",
+      "repo": "jialan123/limbus-cn-decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Limbus CN", "边狱公司汉化"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-nectarlink",
+      "name": "NectarLink",
+      "description": "NectarLink companion: phone pairing status, file/text send and recent transfers in the Quick Access Menu.",
+      "repo": "MannixWu/Decky-NectarLink",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["NectarLink"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
