@@ -6549,7 +6549,7 @@
       "name": "Cuivar Pulse",
       "description": "Ad-free music for handhelds. Your controller lights up and rumbles to the beat.",
       "repo": "shikamaru2694/CuivarPulse",
-      "category": "Controllers",
+      "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Cuivar Pulse"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },

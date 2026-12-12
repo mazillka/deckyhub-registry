@@ -845,7 +845,7 @@ python scripts/build_decky_store.py releases.json out/store
 | GC Deck | Utilities | [hikoxy/game-cheats-deck](https://github.com/hikoxy/game-cheats-deck) |
 | DS5Bridge | Controllers | [ccc007ccc/ds5bridge-steamos](https://github.com/ccc007ccc/ds5bridge-steamos) |
 | bonsAI | Utilities | [qd313/bonsAI](https://github.com/qd313/bonsAI) |
-| Cuivar Pulse | Controllers | [shikamaru2694/CuivarPulse](https://github.com/shikamaru2694/CuivarPulse) |
+| Cuivar Pulse | Utilities | [shikamaru2694/CuivarPulse](https://github.com/shikamaru2694/CuivarPulse) |
 | DeckTunes | Customization | [Sablinova/DeckTunes](https://github.com/Sablinova/DeckTunes) |
 | RomM Sync | Game Libraries | [melikootje/Romm-emudecky](https://github.com/melikootje/Romm-emudecky) |
 | WiFiDiagnostic | Utilities | [WanderingxLotus/WiFiDiagnostic](https://github.com/WanderingxLotus/WiFiDiagnostic) |
