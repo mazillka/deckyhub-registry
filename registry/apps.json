@@ -10597,6 +10597,42 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["NectarLink"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "betterinstantreplay",
+      "name": "Better Instant Replay",
+      "description": "Hold a button combo to save the last few minutes of gameplay. Each second you hold adds more replay.",
+      "repo": "TheAntVenom/BetterInstantReplay",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Better Instant Replay"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "a8power",
+      "name": "A8Power",
+      "description": "Power mode, TDP and battery charge limit for the AMD MSI Claw A8.",
+      "repo": "krakerz/A8Power",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["A8Power"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "xclip-deck",
+      "name": "XClip Deck",
+      "description": "Decky plugin for wetype clip sync to deck",
+      "repo": "nirvanaxuan001/xclip-deck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["XClip Deck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-update-now",
+      "name": "Update Now",
+      "description": "Move all scheduled (deferred) Steam updates into the download queue at once.",
+      "repo": "hartmanfrost/decky-update-now",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Update Now"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
