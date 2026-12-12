@@ -1292,6 +1292,10 @@ python scripts/build_decky_store.py releases.json out/store
 | DeckyDrop | Utilities | [neuwinker/deckydrop](https://github.com/neuwinker/deckydrop) |
 | Limbus CN | Utilities | [jialan123/limbus-cn-decky](https://github.com/jialan123/limbus-cn-decky) |
 | NectarLink | Utilities | [MannixWu/Decky-NectarLink](https://github.com/MannixWu/Decky-NectarLink) |
+| Better Instant Replay | Utilities | [TheAntVenom/BetterInstantReplay](https://github.com/TheAntVenom/BetterInstantReplay) |
+| A8Power | Performance | [krakerz/A8Power](https://github.com/krakerz/A8Power) |
+| XClip Deck | Utilities | [nirvanaxuan001/xclip-deck](https://github.com/nirvanaxuan001/xclip-deck) |
+| Update Now | Utilities | [hartmanfrost/decky-update-now](https://github.com/hartmanfrost/decky-update-now) |
 
 ## Where the plugins come from
 
