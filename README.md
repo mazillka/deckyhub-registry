@@ -1296,6 +1296,11 @@ python scripts/build_decky_store.py releases.json out/store
 | A8Power | Performance | [krakerz/A8Power](https://github.com/krakerz/A8Power) |
 | XClip Deck | Utilities | [nirvanaxuan001/xclip-deck](https://github.com/nirvanaxuan001/xclip-deck) |
 | Update Now | Utilities | [hartmanfrost/decky-update-now](https://github.com/hartmanfrost/decky-update-now) |
+| Switch 2 Pro BT | Controllers | [kevinportella/decky-switch2-pro-bt](https://github.com/kevinportella/decky-switch2-pro-bt) |
+| CPU Scheduler | Performance | [wyaredaze/decky-cpu-scheduler](https://github.com/wyaredaze/decky-cpu-scheduler) |
+| Decky-Gemi | Utilities | [Havok027/Decky-Gemi](https://github.com/Havok027/Decky-Gemi) |
+| Sinoglot | Utilities | [jingzhanshi-lgtm/Sinoglot](https://github.com/jingzhanshi-lgtm/Sinoglot) |
+| ScreenDeck | Utilities | [elkarbeenus/ScreenDeck](https://github.com/elkarbeenus/ScreenDeck) |
 
 ## Where the plugins come from
 

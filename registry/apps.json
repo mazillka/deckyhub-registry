@@ -10633,6 +10633,51 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Update Now"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-switch2-pro-bt",
+      "name": "Switch 2 Pro BT",
+      "description": "Pareia o Pro Controller do Switch 2 por Bluetooth LE usando a ponte trevlars/switch2-controllers-linux.",
+      "repo": "kevinportella/decky-switch2-pro-bt",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Switch 2 Pro BT"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-cpu-scheduler",
+      "name": "CPU Scheduler",
+      "description": "Switch the SteamOS CPU scheduler (EEVDF / LAVD) globally and per game.",
+      "repo": "wyaredaze/decky-cpu-scheduler",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["CPU Scheduler"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-gemi",
+      "name": "Decky-Gemi",
+      "description": "Pesquisa com Gemini no SteamOS",
+      "repo": "Havok027/Decky-Gemi",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky-Gemi"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "sinoglot",
+      "name": "Sinoglot",
+      "description": "Decky Loader plugin for Chinese localization of Decky plugins",
+      "repo": "jingzhanshi-lgtm/Sinoglot",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Sinoglot"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "screendeck",
+      "name": "ScreenDeck",
+      "description": "Steam-Screenshots direkt im Gaming Mode bearbeiten: Licht, Farbe, Filter, Auto-Optimierung, Stapelverarbeitung.",
+      "repo": "elkarbeenus/ScreenDeck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["ScreenDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
