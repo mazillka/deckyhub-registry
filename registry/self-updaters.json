@@ -186,9 +186,9 @@
   "farfaboulette7/nier-ui": {
    "method": "decky",
    "evidence": [
-    "catalogue.py:527: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
-    "src/launcher/LauncherPage.tsx:33: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
-    "src/launcher/Updates.tsx:64: await backend.call(\"utilities/install_plugin\", status.url, PLUGIN_NAME, status.latest, \"\", INSTALL_UPDATE);"
+    "catalogue.py:537: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
+    "src/launcher/LauncherPage.tsx:31: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
+    "src/launcher/Updates.tsx:59: await backend.call(\"utilities/install_plugin\", status.url, PLUGIN_NAME, status.latest, \"\", INSTALL_UPDATE);"
    ]
   },
   "featherwolf/enhancedgv": {
@@ -463,6 +463,15 @@
     "src/index.tsx:68: \"utilities/install_plugin\","
    ]
   },
+  "krakerz/a8power": {
+   "method": "own",
+   "evidence": [
+    "py_modules/a8power/ryzenadj.py:14: = f\"https://github.com/FlyGoat/RyzenAdj/releases/download/{VERSION}/ryzenadj-linux-musl-static-x86_64.tar.gz\"",
+    "main.py:147: async def apply_update(self):",
+    "calls: apply_update -> apply_update -> install",
+    "py_modules/a8power/updater.py:133: zf.extractall(stage)"
+   ]
+  },
   "lexdrev/origami": {
    "method": "decky",
    "evidence": [
@@ -604,8 +613,8 @@
    "method": "decky",
    "evidence": [
     "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1397: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1406: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "src/index.tsx:1398: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1407: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
