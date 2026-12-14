@@ -5334,15 +5334,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-wol",
-      "name": "Wake on LAN",
-      "description": "Find PCs on your network and wake them with one tap.",
-      "repo": "Picardas/Decky-WoL",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["Wake on LAN"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "control-cult-decky",
       "name": "Control Cult",
       "description": "Builds and tunes controller layouts by conversation, live in game. Requires the Control Cult app.",
@@ -6549,7 +6540,7 @@
       "name": "Cuivar Pulse",
       "description": "Ad-free music for handhelds. Your controller lights up and rumbles to the beat.",
       "repo": "shikamaru2694/CuivarPulse",
-      "category": "Controllers",
+      "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Cuivar Pulse"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
@@ -8019,15 +8010,6 @@
       "repo": "chino/decky-discord-status-relay",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Discord Status Relay"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "x20-power",
-      "name": "X20 Power",
-      "description": "Charge limit (80% or full), Travel Mode and per-game TDP for the ROG Xbox Ally X20",
-      "repo": "kdryja/x20-power",
-      "category": "Performance",
-      "detect": { "type": "decky-plugin", "names": ["X20 Power"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
@@ -10596,6 +10578,159 @@
       "repo": "MannixWu/Decky-NectarLink",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["NectarLink"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "betterinstantreplay",
+      "name": "Better Instant Replay",
+      "description": "Hold a button combo to save the last few minutes of gameplay. Each second you hold adds more replay.",
+      "repo": "TheAntVenom/BetterInstantReplay",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Better Instant Replay"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "a8power",
+      "name": "A8Power",
+      "description": "Power mode, TDP and battery charge limit for the AMD MSI Claw A8.",
+      "repo": "krakerz/A8Power",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["A8Power"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "xclip-deck",
+      "name": "XClip Deck",
+      "description": "Decky plugin for wetype clip sync to deck",
+      "repo": "nirvanaxuan001/xclip-deck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["XClip Deck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-update-now",
+      "name": "Update Now",
+      "description": "Move all scheduled (deferred) Steam updates into the download queue at once.",
+      "repo": "hartmanfrost/decky-update-now",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Update Now"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-switch2-pro-bt",
+      "name": "Switch 2 Pro BT",
+      "description": "Pareia o Pro Controller do Switch 2 por Bluetooth LE usando a ponte trevlars/switch2-controllers-linux.",
+      "repo": "kevinportella/decky-switch2-pro-bt",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Switch 2 Pro BT"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-cpu-scheduler",
+      "name": "CPU Scheduler",
+      "description": "Switch the SteamOS CPU scheduler (EEVDF / LAVD) globally and per game.",
+      "repo": "wyaredaze/decky-cpu-scheduler",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["CPU Scheduler"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "sinoglot",
+      "name": "Sinoglot",
+      "description": "Decky Loader plugin for Chinese localization of Decky plugins",
+      "repo": "jingzhanshi-lgtm/Sinoglot",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Sinoglot"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "screendeck",
+      "name": "ScreenDeck",
+      "description": "Steam-Screenshots direkt im Gaming Mode bearbeiten: Licht, Farbe, Filter, Auto-Optimierung, Stapelverarbeitung.",
+      "repo": "elkarbeenus/ScreenDeck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["ScreenDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "x20-control-center",
+      "name": "X20 Control Center",
+      "description": "Charge limit (80% or full), Travel Mode, per-game TDP and the stick-ring and Xbox button lights for the ROG Xbox Ally X20",
+      "repo": "kdryja/x20-control-center",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["X20 Control Center"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamdeckanyvibration",
+      "name": "AnyVibration",
+      "description": "Stronger, tunable Steam Deck vibration: plays game rumble at the frequency and gain you choose.",
+      "repo": "TLin-Y/SteamDeckAnyVibration",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["AnyVibration"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-sage",
+      "name": "Decky-Sage",
+      "description": "Assistente de IA para jogos no SteamOS",
+      "repo": "Havok027/Decky-Sage",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky-Sage"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "vkfgr",
+      "name": "VKFGR",
+      "description": "VKFGR v.0.941 — Hardware-agnostic native Linux Vulkan Frame Generation (2x-6x, Dynamic MFG, Gamescope Suspend/Resume, HDR16F/HDR10 &...",
+      "repo": "IoannesC/VKFGR",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["VKFGR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-legion-power",
+      "name": "Legion Power",
+      "description": "Charger and battery alerts, an 80% charge limit, profile banners and display-off downloads on Legion Go S. No root required.",
+      "repo": "RDeckard/decky-legion-power",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Legion Power"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-webdav",
+      "name": "decky-webdav",
+      "description": "Sync Steam Deck game saves to any standard WebDAV server (NAS, self-hosted, Nutstore, TeraCloud, ...) — a fork of decky-nutstore.",
+      "repo": "comeintome/decky-webdav",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["decky-webdav"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-difm",
+      "name": "DI.FM Player",
+      "description": "Stream DI.FM premium channels in the background from the Quick Access Menu, with a CLI for Desktop Mode.",
+      "repo": "numbawon/decky-difm",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DI.FM Player"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "openrac-steam-links",
+      "name": "OpenRAC Install Links",
+      "description": "Makes the Install buttons on openrac.dev work in Steam's browser: the mod opens in the OpenRAC launcher.",
+      "repo": "qwrwed/openrac-steam-links",
+      "category": "Mod Managers",
+      "detect": { "type": "decky-plugin", "names": ["OpenRAC Install Links"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckrec-pro",
+      "name": "DeckRec Pro",
+      "description": "Zero-copy VAAPI hardware screen & audio recorder with 1080p GPU upscaling, Steam Performance Overlay capture, and offline compression.",
+      "repo": "Rio77/DeckRec-Pro",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["DeckRec Pro"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
