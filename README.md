@@ -711,7 +711,6 @@ python scripts/build_decky_store.py releases.json out/store
 | JarnGrip | Controllers | [Zensenshi/JarnGrip](https://github.com/Zensenshi/JarnGrip) |
 | SteamGridDB | Game Libraries | [K1tsune12/decky-steamgriddb-kitsune](https://github.com/K1tsune12/decky-steamgriddb-kitsune) |
 | V-Deck | Utilities | [GoldDGaro/V-Deck](https://github.com/GoldDGaro/V-Deck) |
-| Wake on LAN | Utilities | [Picardas/Decky-WoL](https://github.com/Picardas/Decky-WoL) |
 | Control Cult | Controllers | [killdano/control-cult-decky](https://github.com/killdano/control-cult-decky) |
 | Wine Cellar | Launch Options | [FlashyReese/decky-wine-cellar](https://github.com/FlashyReese/decky-wine-cellar) |
 | Animated Screensaver | Game Libraries | [Alyenax/Decky-Animated-Screensaver](https://github.com/Alyenax/Decky-Animated-Screensaver) |
@@ -1009,7 +1008,6 @@ python scripts/build_decky_store.py releases.json out/store
 | NonSteamLaunchers | Launch Options | [davnozdu/NonSteamLaunchersDecky](https://github.com/davnozdu/NonSteamLaunchersDecky) |
 | Decky XeSS XMX | Frame Generation | [yoyossef/decky-xess-xmx-linux](https://github.com/yoyossef/decky-xess-xmx-linux) |
 | Discord Status Relay | Utilities | [chino/decky-discord-status-relay](https://github.com/chino/decky-discord-status-relay) |
-| X20 Power | Performance | [kdryja/x20-power](https://github.com/kdryja/x20-power) |
 | glidekm | Utilities | [diasna/glidekm](https://github.com/diasna/glidekm) |
 | DeckHub | Game Libraries | [lnavarrocarter/deckhub](https://github.com/lnavarrocarter/deckhub) |
 | Steam Shaders | Utilities | [RonyNjr/SteamCompShaderUI](https://github.com/RonyNjr/SteamCompShaderUI) |
@@ -1298,7 +1296,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Update Now | Utilities | [hartmanfrost/decky-update-now](https://github.com/hartmanfrost/decky-update-now) |
 | Switch 2 Pro BT | Controllers | [kevinportella/decky-switch2-pro-bt](https://github.com/kevinportella/decky-switch2-pro-bt) |
 | CPU Scheduler | Performance | [wyaredaze/decky-cpu-scheduler](https://github.com/wyaredaze/decky-cpu-scheduler) |
-| Decky-Gemi | Utilities | [Havok027/Decky-Gemi](https://github.com/Havok027/Decky-Gemi) |
 | Sinoglot | Utilities | [jingzhanshi-lgtm/Sinoglot](https://github.com/jingzhanshi-lgtm/Sinoglot) |
 | ScreenDeck | Utilities | [elkarbeenus/ScreenDeck](https://github.com/elkarbeenus/ScreenDeck) |
 | X20 Control Center | Performance | [kdryja/x20-control-center](https://github.com/kdryja/x20-control-center) |

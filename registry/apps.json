@@ -5334,15 +5334,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-wol",
-      "name": "Wake on LAN",
-      "description": "Find PCs on your network and wake them with one tap.",
-      "repo": "Picardas/Decky-WoL",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["Wake on LAN"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "control-cult-decky",
       "name": "Control Cult",
       "description": "Builds and tunes controller layouts by conversation, live in game. Requires the Control Cult app.",
@@ -8022,15 +8013,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "x20-power",
-      "name": "X20 Power",
-      "description": "Charge limit (80% or full), Travel Mode and per-game TDP for the ROG Xbox Ally X20",
-      "repo": "kdryja/x20-power",
-      "category": "Performance",
-      "detect": { "type": "decky-plugin", "names": ["X20 Power"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "glidekm",
       "name": "glidekm",
       "description": "Mouse & keyboard utility",
@@ -10650,15 +10632,6 @@
       "repo": "wyaredaze/decky-cpu-scheduler",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["CPU Scheduler"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "decky-gemi",
-      "name": "Decky-Gemi",
-      "description": "Pesquisa com Gemini no SteamOS",
-      "repo": "Havok027/Decky-Gemi",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["Decky-Gemi"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
