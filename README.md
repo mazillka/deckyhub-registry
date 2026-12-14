@@ -1301,6 +1301,15 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky-Gemi | Utilities | [Havok027/Decky-Gemi](https://github.com/Havok027/Decky-Gemi) |
 | Sinoglot | Utilities | [jingzhanshi-lgtm/Sinoglot](https://github.com/jingzhanshi-lgtm/Sinoglot) |
 | ScreenDeck | Utilities | [elkarbeenus/ScreenDeck](https://github.com/elkarbeenus/ScreenDeck) |
+| X20 Control Center | Performance | [kdryja/x20-control-center](https://github.com/kdryja/x20-control-center) |
+| AnyVibration | Controllers | [TLin-Y/SteamDeckAnyVibration](https://github.com/TLin-Y/SteamDeckAnyVibration) |
+| Decky-Sage | Utilities | [Havok027/Decky-Sage](https://github.com/Havok027/Decky-Sage) |
+| VKFGR | Frame Generation | [IoannesC/VKFGR](https://github.com/IoannesC/VKFGR) |
+| Legion Power | Performance | [RDeckard/decky-legion-power](https://github.com/RDeckard/decky-legion-power) |
+| decky-webdav | Utilities | [comeintome/decky-webdav](https://github.com/comeintome/decky-webdav) |
+| DI.FM Player | Utilities | [numbawon/decky-difm](https://github.com/numbawon/decky-difm) |
+| OpenRAC Install Links | Mod Managers | [qwrwed/openrac-steam-links](https://github.com/qwrwed/openrac-steam-links) |
+| DeckRec Pro | Frame Generation | [Rio77/DeckRec-Pro](https://github.com/Rio77/DeckRec-Pro) |
 
 ## Where the plugins come from
 

@@ -10678,6 +10678,87 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["ScreenDeck"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "x20-control-center",
+      "name": "X20 Control Center",
+      "description": "Charge limit (80% or full), Travel Mode, per-game TDP and the stick-ring and Xbox button lights for the ROG Xbox Ally X20",
+      "repo": "kdryja/x20-control-center",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["X20 Control Center"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamdeckanyvibration",
+      "name": "AnyVibration",
+      "description": "Stronger, tunable Steam Deck vibration: plays game rumble at the frequency and gain you choose.",
+      "repo": "TLin-Y/SteamDeckAnyVibration",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["AnyVibration"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-sage",
+      "name": "Decky-Sage",
+      "description": "Assistente de IA para jogos no SteamOS",
+      "repo": "Havok027/Decky-Sage",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky-Sage"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "vkfgr",
+      "name": "VKFGR",
+      "description": "VKFGR v.0.941 — Hardware-agnostic native Linux Vulkan Frame Generation (2x-6x, Dynamic MFG, Gamescope Suspend/Resume, HDR16F/HDR10 &...",
+      "repo": "IoannesC/VKFGR",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["VKFGR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-legion-power",
+      "name": "Legion Power",
+      "description": "Charger and battery alerts, an 80% charge limit, profile banners and display-off downloads on Legion Go S. No root required.",
+      "repo": "RDeckard/decky-legion-power",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Legion Power"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-webdav",
+      "name": "decky-webdav",
+      "description": "Sync Steam Deck game saves to any standard WebDAV server (NAS, self-hosted, Nutstore, TeraCloud, ...) — a fork of decky-nutstore.",
+      "repo": "comeintome/decky-webdav",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["decky-webdav"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-difm",
+      "name": "DI.FM Player",
+      "description": "Stream DI.FM premium channels in the background from the Quick Access Menu, with a CLI for Desktop Mode.",
+      "repo": "numbawon/decky-difm",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DI.FM Player"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "openrac-steam-links",
+      "name": "OpenRAC Install Links",
+      "description": "Makes the Install buttons on openrac.dev work in Steam's browser: the mod opens in the OpenRAC launcher.",
+      "repo": "qwrwed/openrac-steam-links",
+      "category": "Mod Managers",
+      "detect": { "type": "decky-plugin", "names": ["OpenRAC Install Links"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckrec-pro",
+      "name": "DeckRec Pro",
+      "description": "Zero-copy VAAPI hardware screen & audio recorder with 1080p GPU upscaling, Steam Performance Overlay capture, and offline compression.",
+      "repo": "Rio77/DeckRec-Pro",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["DeckRec Pro"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
