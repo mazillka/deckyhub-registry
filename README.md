@@ -845,7 +845,7 @@ python scripts/build_decky_store.py releases.json out/store
 | GC Deck | Utilities | [hikoxy/game-cheats-deck](https://github.com/hikoxy/game-cheats-deck) |
 | DS5Bridge | Controllers | [ccc007ccc/ds5bridge-steamos](https://github.com/ccc007ccc/ds5bridge-steamos) |
 | bonsAI | Utilities | [qd313/bonsAI](https://github.com/qd313/bonsAI) |
-| Cuivar Pulse | Controllers | [shikamaru2694/CuivarPulse](https://github.com/shikamaru2694/CuivarPulse) |
+| Cuivar Pulse | Utilities | [shikamaru2694/CuivarPulse](https://github.com/shikamaru2694/CuivarPulse) |
 | DeckTunes | Customization | [Sablinova/DeckTunes](https://github.com/Sablinova/DeckTunes) |
 | RomM Sync | Game Libraries | [melikootje/Romm-emudecky](https://github.com/melikootje/Romm-emudecky) |
 | WiFiDiagnostic | Utilities | [WanderingxLotus/WiFiDiagnostic](https://github.com/WanderingxLotus/WiFiDiagnostic) |
@@ -1292,6 +1292,24 @@ python scripts/build_decky_store.py releases.json out/store
 | DeckyDrop | Utilities | [neuwinker/deckydrop](https://github.com/neuwinker/deckydrop) |
 | Limbus CN | Utilities | [jialan123/limbus-cn-decky](https://github.com/jialan123/limbus-cn-decky) |
 | NectarLink | Utilities | [MannixWu/Decky-NectarLink](https://github.com/MannixWu/Decky-NectarLink) |
+| Better Instant Replay | Utilities | [TheAntVenom/BetterInstantReplay](https://github.com/TheAntVenom/BetterInstantReplay) |
+| A8Power | Performance | [krakerz/A8Power](https://github.com/krakerz/A8Power) |
+| XClip Deck | Utilities | [nirvanaxuan001/xclip-deck](https://github.com/nirvanaxuan001/xclip-deck) |
+| Update Now | Utilities | [hartmanfrost/decky-update-now](https://github.com/hartmanfrost/decky-update-now) |
+| Switch 2 Pro BT | Controllers | [kevinportella/decky-switch2-pro-bt](https://github.com/kevinportella/decky-switch2-pro-bt) |
+| CPU Scheduler | Performance | [wyaredaze/decky-cpu-scheduler](https://github.com/wyaredaze/decky-cpu-scheduler) |
+| Decky-Gemi | Utilities | [Havok027/Decky-Gemi](https://github.com/Havok027/Decky-Gemi) |
+| Sinoglot | Utilities | [jingzhanshi-lgtm/Sinoglot](https://github.com/jingzhanshi-lgtm/Sinoglot) |
+| ScreenDeck | Utilities | [elkarbeenus/ScreenDeck](https://github.com/elkarbeenus/ScreenDeck) |
+| X20 Control Center | Performance | [kdryja/x20-control-center](https://github.com/kdryja/x20-control-center) |
+| AnyVibration | Controllers | [TLin-Y/SteamDeckAnyVibration](https://github.com/TLin-Y/SteamDeckAnyVibration) |
+| Decky-Sage | Utilities | [Havok027/Decky-Sage](https://github.com/Havok027/Decky-Sage) |
+| VKFGR | Frame Generation | [IoannesC/VKFGR](https://github.com/IoannesC/VKFGR) |
+| Legion Power | Performance | [RDeckard/decky-legion-power](https://github.com/RDeckard/decky-legion-power) |
+| decky-webdav | Utilities | [comeintome/decky-webdav](https://github.com/comeintome/decky-webdav) |
+| DI.FM Player | Utilities | [numbawon/decky-difm](https://github.com/numbawon/decky-difm) |
+| OpenRAC Install Links | Mod Managers | [qwrwed/openrac-steam-links](https://github.com/qwrwed/openrac-steam-links) |
+| DeckRec Pro | Frame Generation | [Rio77/DeckRec-Pro](https://github.com/Rio77/DeckRec-Pro) |
 
 ## Where the plugins come from
 
