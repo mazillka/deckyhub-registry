@@ -10732,6 +10732,33 @@
       "category": "Frame Generation",
       "detect": { "type": "decky-plugin", "names": ["DeckRec Pro"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-wol",
+      "name": "Wake on LAN",
+      "description": "Wake your computers from your Steam Deck using Wake-on-LAN magic packets.",
+      "repo": "mikikiv/decky-wol",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Wake on LAN"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decksweep",
+      "name": "DeckSweep",
+      "description": "Close frozen games step by step and clean up the processes they leave behind.",
+      "repo": "Aidem12/DeckSweep",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["DeckSweep"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-battery-alert",
+      "name": "Decky Battery Alert",
+      "description": "Early and final battery alerts with configurable thresholds and time estimates for Steam Deck.",
+      "repo": "Aidem12/decky-battery-alert",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Decky Battery Alert"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

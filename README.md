@@ -1307,6 +1307,9 @@ python scripts/build_decky_store.py releases.json out/store
 | DI.FM Player | Utilities | [numbawon/decky-difm](https://github.com/numbawon/decky-difm) |
 | OpenRAC Install Links | Mod Managers | [qwrwed/openrac-steam-links](https://github.com/qwrwed/openrac-steam-links) |
 | DeckRec Pro | Frame Generation | [Rio77/DeckRec-Pro](https://github.com/Rio77/DeckRec-Pro) |
+| Wake on LAN | Utilities | [mikikiv/decky-wol](https://github.com/mikikiv/decky-wol) |
+| DeckSweep | Performance | [Aidem12/DeckSweep](https://github.com/Aidem12/DeckSweep) |
+| Decky Battery Alert | Performance | [Aidem12/decky-battery-alert](https://github.com/Aidem12/decky-battery-alert) |
 
 ## Where the plugins come from
 
