@@ -1310,6 +1310,10 @@ python scripts/build_decky_store.py releases.json out/store
 | Wake on LAN | Utilities | [mikikiv/decky-wol](https://github.com/mikikiv/decky-wol) |
 | DeckSweep | Performance | [Aidem12/DeckSweep](https://github.com/Aidem12/DeckSweep) |
 | Decky Battery Alert | Performance | [Aidem12/decky-battery-alert](https://github.com/Aidem12/decky-battery-alert) |
+| Deck Terminal | Controllers | [Sethndd/deck-terminal](https://github.com/Sethndd/deck-terminal) |
+| DeckyTube | Controllers | [vTorex/DeckyTube](https://github.com/vTorex/DeckyTube) |
+| Syncthing Tray | Utilities | [acheronfail/decky-syncthing](https://github.com/acheronfail/decky-syncthing) |
+| CoreSense | Performance | [Aidem12/CoreSense](https://github.com/Aidem12/CoreSense) |
 
 ## Where the plugins come from
 

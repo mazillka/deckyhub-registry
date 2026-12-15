@@ -10759,6 +10759,42 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Decky Battery Alert"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deck-terminal",
+      "name": "Deck Terminal",
+      "description": "Controller-first full-screen terminal for Game Mode.",
+      "repo": "Sethndd/deck-terminal",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Deck Terminal"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckytube",
+      "name": "DeckyTube",
+      "description": "Watch or listen to YouTube in a floating window over your game.",
+      "repo": "vTorex/DeckyTube",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["DeckyTube"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "acheronfail-decky-syncthing",
+      "name": "Syncthing Tray",
+      "description": "Control Syncthing from Steam Deck Game Mode with Decky Loader",
+      "repo": "acheronfail/decky-syncthing",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Syncthing Tray"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "coresense",
+      "name": "CoreSense",
+      "description": "Adaptive fan control and a configurable on-screen performance overlay for Steam Deck.",
+      "repo": "Aidem12/CoreSense",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["CoreSense"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
