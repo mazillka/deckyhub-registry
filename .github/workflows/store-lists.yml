@@ -1,0 +1,37 @@
+name: Decky store lists
+
+# The Decky Loader team allows reading /plugins twice a day at most, with an identifiable user agent
+# (https://github.com/SteamDeckHomebrew/decky-plugin-store/issues/92). Only this job reads the store;
+# release-index.yml reads its copy on the store-lists branch.
+on:
+  schedule:
+    - cron: "41 5,17 * * *"
+  workflow_dispatch:
+  # Creates the branch when this file first lands.
+  push:
+    branches: [main, develop]
+    paths: [.github/workflows/store-lists.yml]
+
+permissions:
+  contents: write
+
+concurrency: store-lists
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # No retries: each one is another request. A failed read keeps the lists published last.
+      - run: |
+          agent="DeckyHub-registry (+https://github.com/$GITHUB_REPOSITORY)"
+          curl -fsS --max-time 60 -A "$agent" -o "$RUNNER_TEMP/plugins.json" https://plugins.deckbrew.xyz/plugins
+          curl -fsS --max-time 60 -A "$agent" -o "$RUNNER_TEMP/testing.json" https://testing.deckbrew.xyz/plugins
+          for file in plugins testing; do jq -e 'type == "array" and length > 0' "$RUNNER_TEMP/$file.json" > /dev/null; done
+          git checkout --orphan store-lists
+          git rm -rfq .
+          cp "$RUNNER_TEMP"/{plugins,testing}.json .
+          git add plugins.json testing.json
+          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qm "Decky store lists"
+          git push -fq origin store-lists

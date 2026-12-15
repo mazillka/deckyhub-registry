@@ -112,7 +112,12 @@ def merge_ai_evidence(repo: str, automatic: list[str] | None) -> list[str]:
     return sorted(set(automatic or []) | set(CURATED_AI_EVIDENCE.get(repo.casefold(), [])))
 
 # The Decky store's own download counts (GitHub's count the ZIPs DeckyHub and others fetch; the store counts what Decky installs).
-STORE_URLS = ("https://plugins.deckbrew.xyz/plugins", "https://testing.deckbrew.xyz/plugins")
+# store-lists.yml alone reads the store, twice a day: never fetch it here.
+STORE_FILES = ("plugins.json", "testing.json")  # the main store, then the testing store
+
+
+def read_store_lists(folder: str) -> list:
+    return [json.loads((Path(folder) / name).read_text(encoding="utf-8")) for name in STORE_FILES]
 
 
 def store_downloads(lists: list[list[dict]]) -> dict[str, int]:
@@ -128,7 +133,7 @@ def store_downloads(lists: list[list[dict]]) -> dict[str, int]:
 
 def store_activity(lists: list[list[dict]]) -> dict[str, dict[str, int]]:
     """Sum valid download and update counters across both stores, with absent names counting as zero."""
-    if len(lists) != len(STORE_URLS):
+    if len(lists) != len(STORE_FILES):
         return {}
     per_store: list[dict[str, dict[str, int]]] = []
     invalid_per_store: list[set[str]] = []
@@ -450,7 +455,8 @@ def main() -> int:
     # warnings (keep_old_warnings below). An empty answer counts as none: it has thousands of records.
     audits = best_effort(lambda url: audit_index(json.loads(fetch(url, auth=False))), AUDIT_URL) or None
     # The Decky store is someone else's site: without it the plugins just show no store badge.
-    store_lists = best_effort(lambda: [json.loads(fetch(url, auth=False)) for url in STORE_URLS])
+    folder = os.environ.get("STORE_DIR")
+    store_lists = best_effort(read_store_lists, folder) if folder else None
     in_store = best_effort(lambda: store_downloads(store_lists)) if store_lists is not None else None
     in_store_activity = best_effort(lambda: store_activity(store_lists)) if store_lists is not None else None
     in_store = in_store or {}

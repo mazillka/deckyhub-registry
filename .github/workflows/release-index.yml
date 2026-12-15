@@ -65,11 +65,19 @@ jobs:
           path: ${{ runner.temp }}/zip-reads.json
           key: zip-reads-index-${{ matrix.branch }}-${{ github.run_id }}
           restore-keys: zip-reads-index-${{ matrix.branch }}-
+      # The Decky store lists store-lists.yml read last. Without them the run fails and the published
+      # index stays, rather than losing every store badge and version.
+      - if: steps.same.outputs.copied != 'true'
+        run: |
+          git fetch -q --depth 1 origin store-lists
+          mkdir -p "$RUNNER_TEMP/store"
+          for file in plugins.json testing.json; do git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/store/$file"; done
       - if: steps.same.outputs.copied != 'true'
         run: python3 scripts/build_release_index.py "$RUNNER_TEMP/index" "$RUNNER_TEMP/old-stats.json" "$RUNNER_TEMP/old-history.json"
         env:
           GITHUB_TOKEN: ${{ github.token }}
           VALIDATE_CACHE: ${{ runner.temp }}/zip-reads.json
+          STORE_DIR: ${{ runner.temp }}/store
       # One rolling "Audit warnings" issue (scripts/audit_alerts.py), edited in place: what
       # changed since the last published stats.json first, then every plugin's current
       # warnings. Created or reopened when needed, closed when nothing is flagged. Only for
