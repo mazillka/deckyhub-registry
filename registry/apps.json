@@ -10682,7 +10682,7 @@
     {
       "id": "vkfgr",
       "name": "VKFGR",
-      "description": "VKFGR v.0.941 — Hardware-agnostic native Linux Vulkan Frame Generation (2x-6x, Dynamic MFG, Gamescope Suspend/Resume, HDR16F/HDR10 &...",
+      "description": "Adds 2x to 6x frame generation to Vulkan and Proton games through its own Vulkan layer.",
       "repo": "IoannesC/VKFGR",
       "category": "Frame Generation",
       "detect": { "type": "decky-plugin", "names": ["VKFGR"] },
