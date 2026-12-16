@@ -10795,6 +10795,42 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["CoreSense"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "arctis-sound-manager",
+      "name": "Arctis Sound Manager",
+      "description": "Control Arctis Sound Manager from Game Mode: channel volumes and mute, Sonar EQ presets, which channel each app plays on, and audio repair.",
+      "repo": "loteran/Arctis-Sound-Manager",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Arctis Sound Manager"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "filetree",
+      "name": "FileTree",
+      "description": "Browse, copy, move, rename and trash files in Downloads, Documents, Pictures and Music from Gaming Mode.",
+      "repo": "Aidem12/FileTree",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["FileTree"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "exilemind-decky",
+      "name": "Exile Mind",
+      "description": "Manual session HUD for Gamescope",
+      "repo": "Morewen7/ExileMind-Decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Exile Mind"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deck-ally-ledsync",
+      "name": "Ally LEDSync",
+      "description": "ROG Ally (RC71L) stick RGB driven by the colors of the screen edges, like ambilight.",
+      "repo": "pietruh00s/Deck-Ally-LEDSync",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Ally LEDSync"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

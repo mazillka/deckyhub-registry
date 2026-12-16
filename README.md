@@ -1314,6 +1314,10 @@ python scripts/build_decky_store.py releases.json out/store
 | DeckyTube | Controllers | [vTorex/DeckyTube](https://github.com/vTorex/DeckyTube) |
 | Syncthing Tray | Utilities | [acheronfail/decky-syncthing](https://github.com/acheronfail/decky-syncthing) |
 | CoreSense | Performance | [Aidem12/CoreSense](https://github.com/Aidem12/CoreSense) |
+| Arctis Sound Manager | Performance | [loteran/Arctis-Sound-Manager](https://github.com/loteran/Arctis-Sound-Manager) |
+| FileTree | Controllers | [Aidem12/FileTree](https://github.com/Aidem12/FileTree) |
+| Exile Mind | Utilities | [Morewen7/ExileMind-Decky](https://github.com/Morewen7/ExileMind-Decky) |
+| Ally LEDSync | Customization | [pietruh00s/Deck-Ally-LEDSync](https://github.com/pietruh00s/Deck-Ally-LEDSync) |
 
 ## Where the plugins come from
 
