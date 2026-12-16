@@ -10831,6 +10831,51 @@
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Ally LEDSync"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-glass",
+      "name": "Decky Glass",
+      "description": "RetroArch and Retro Crisis shaders (CRT, LCD, NTSC …) for every game, via gamescope ReShade.",
+      "repo": "lumen-tools/Decky-Glass",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Decky Glass"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-ls",
+      "name": "Decky LS",
+      "description": "Lossless Scaling frame generation (LSFG 3.1) and scaling (LS1, FSR) on SteamOS devices (Steam Deck, Legion Go S, Steam Machine …)...",
+      "repo": "lumen-tools/Decky-LS",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["Decky LS"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-time",
+      "name": "Decky Time",
+      "description": "Shows the current time on top of your games, with adjustable size, position, color and style.",
+      "repo": "smurfxx/decky-time",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Decky Time"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-openrgb",
+      "name": "Decky-OpenRGB",
+      "description": "A Decky Loader client for OpenRGB",
+      "repo": "rdnamil/decky-openrgb",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Decky-OpenRGB"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ally-x20-rgb",
+      "name": "Ally X20 RGB",
+      "description": "Contrôle des anneaux RGB et du bouton Xbox pour ROG Xbox Ally X20 (0B05:1B4C)",
+      "repo": "OniGhoul/ally-x20-rgb",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Ally X20 RGB"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
