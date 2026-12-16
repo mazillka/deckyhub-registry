@@ -10,7 +10,7 @@ import urllib.request
 
 OWN = "mazillka/"
 # shortcut: GitHub issue/PR search only, no Reddit or web; add sources when this misses mentions.
-QUERY = '"deckyhub" in:title,body,comments -user:mazillka'
+QUERY = '"deckyhub" in:title,body,comments -user:mazillka -author:mazillka'
 
 
 def search(query, token):
