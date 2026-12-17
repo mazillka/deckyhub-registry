@@ -200,14 +200,21 @@ def store_versions(plugins: list[dict]) -> dict[str, tuple[str, list[str]]]:
     return {name: value for name, value in found.items() if name not in repeated}
 
 
+def is_store_original(entry: dict) -> bool:
+    """Declared the store's original beside a same-named plugin (the same-name rule, "... (Decky store)")."""
+    return entry.get("store") is True and any(name.endswith(" (Decky store)") for name in entry.get("detect", {}).get("names", []))
+
+
 def contested_names(entries: list[dict], authors: dict[str, set[str]]) -> dict[str, set[str]]:
     """Names that more than one registry entry could match (a fork and its original): each maps to the
-    store's authors for it, because a store listing belongs to one repository, not to every same-named one."""
+    store's authors for it, because a store listing belongs to one repository, not to every same-named one.
+    A name with a declared original maps to nobody else, even an author of the other store's listing."""
     claims: dict[str, int] = {}
     for entry in entries:
         for name in {name.casefold() for name in entry_names(entry)}:
             claims[name] = claims.get(name, 0) + 1
-    return {name: authors.get(name, set()) for name, count in claims.items() if count > 1}
+    original = {name.casefold() for entry in entries if is_store_original(entry) for name in entry_names(entry)}
+    return {name: set() if name in original else authors.get(name, set()) for name, count in claims.items() if count > 1}
 
 
 def store_entry(entry: dict, found: dict[str, int], activity: dict[str, dict[str, int]] | None = None, contested: dict[str, set[str]] | None = None, stable: dict[str, tuple[str, list[str]]] | None = None, fork: bool = False) -> dict | None:
@@ -218,9 +225,8 @@ def store_entry(entry: dict, found: dict[str, int], activity: dict[str, dict[str
     versions (from the stable store) drive DeckyHub's updates, so a fork gets them only when its owner is that
     author: otherwise the listing may be the original's."""
     owner = entry.get("repo", "").split("/")[0].casefold()
-    # Declared the store's original beside a same-named plugin (the same-name rule): the store's author is often a
-    # person's name, not the GitHub owner.
-    declared = entry.get("store") is True and any(name.endswith(" (Decky store)") for name in entry.get("detect", {}).get("names", []))
+    # The store's author is often a person's name, not the GitHub owner.
+    declared = is_store_original(entry)
     for name in entry_names(entry):
         if not declared and contested and name.casefold() in contested and owner not in contested[name.casefold()]:
             continue
