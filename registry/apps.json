@@ -5525,15 +5525,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "ps-xmb",
-      "name": "PS XMB",
-      "description": "Gives the Steam Deck home screen a PlayStation look: pick PS2, PS3 (vertical XMB column), PS4, PS5 or Steam Deck...",
-      "repo": "ProjectsConsoles/PS-XMB",
-      "category": "Customization",
-      "detect": { "type": "decky-plugin", "names": ["PS XMB"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "nothing-ear-control-decky",
       "name": "Nothing Ear Control",
       "description": "Battery, noise control, EQ, bass, low latency and find-my-earbuds for Nothing and CMF earbuds.",
