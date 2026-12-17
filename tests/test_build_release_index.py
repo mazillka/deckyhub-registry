@@ -312,6 +312,9 @@ class DeclaredStoreOriginalTests(unittest.TestCase):
         stable = {"tool": ("a person", ["1.0.0"])}
         self.assertEqual(store_entry(original, {"tool": 5}, contested=contested, stable=stable), {"downloads": 5, "versions": ["1.0.0"]})
         self.assertIsNone(store_entry(fork, {"tool": 5}, contested=contested, stable=stable, fork=True))
+        # The fork's owner authors the testing store's listing of that name: the counts stay the original's.
+        contested = contested_names([original, fork], {"tool": {"a person", "other"}})
+        self.assertIsNone(store_entry(fork, {"tool": 5}, contested=contested))
 
 if __name__ == "__main__":
     unittest.main()
