@@ -10867,6 +10867,42 @@
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Ally X20 RGB"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steam-machine-remote",
+      "name": "Steam Machine Remote",
+      "description": "Wake a SteamOS machine over the home network, put it to sleep over SSH, and see whether it's awake.",
+      "repo": "hoenchioma/steam-machine-remote",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Steam Machine Remote"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckmod",
+      "name": "DeckMod",
+      "description": "Native Vortex-inspired mod manager for SteamOS Gaming Mode with Free Nexus account support, Collections, controller FOMODs...",
+      "repo": "kaeldotjar/deckmod",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["DeckMod"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "waves",
+      "name": "Waves",
+      "description": "Play the albums in your Music folder from Gaming Mode, with covers, lyrics and a queue.",
+      "repo": "Aidem12/Waves",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Waves"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decktainium",
+      "name": "Decktainium",
+      "description": "Install and update apps, plugins and tools straight from GitHub and Forgejo releases, like Obtainium for Decky.",
+      "repo": "Squeaks72/decktainium",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decktainium"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

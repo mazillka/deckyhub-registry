@@ -1322,6 +1322,10 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Time | Customization | [smurfxx/decky-time](https://github.com/smurfxx/decky-time) |
 | Decky-OpenRGB | Customization | [rdnamil/decky-openrgb](https://github.com/rdnamil/decky-openrgb) |
 | Ally X20 RGB | Controllers | [OniGhoul/ally-x20-rgb](https://github.com/OniGhoul/ally-x20-rgb) |
+| Steam Machine Remote | Performance | [hoenchioma/steam-machine-remote](https://github.com/hoenchioma/steam-machine-remote) |
+| DeckMod | Controllers | [kaeldotjar/deckmod](https://github.com/kaeldotjar/deckmod) |
+| Waves | Utilities | [Aidem12/Waves](https://github.com/Aidem12/Waves) |
+| Decktainium | Utilities | [Squeaks72/decktainium](https://github.com/Squeaks72/decktainium) |
 
 ## Where the plugins come from
 
