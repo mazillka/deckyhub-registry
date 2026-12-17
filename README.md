@@ -1430,6 +1430,10 @@ DeckyHub's **Settings** → **Repositories** → **Custom Registries** accepts `
 - [deckyhub-ext](https://github.com/mazillka/deckyhub-ext): the browser extension that shows this data on GitHub
 - [deckyhub](https://github.com/mazillka/deckyhub): all the DeckyHub repositories in one clone
 
+## Thanks
+
+DeckyHub is built for [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader). Thank you to the [Decky Loader team](https://github.com/SteamDeckHomebrew) and its contributors for the plugin loader and the libraries that plugins are built with.
+
 ## Disclaimer
 
 Not affiliated with Valve or the Decky Loader project. This list is collected from public GitHub repositories, and every plugin belongs to its own authors. Entries are checked for a working release, not reviewed for safety: DeckyHub doesn't own, endorse or take responsibility for any listed plugin. Plugins are installed at your own risk, so look at a plugin's repository before you install it.
