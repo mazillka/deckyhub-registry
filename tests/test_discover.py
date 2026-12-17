@@ -204,6 +204,13 @@ class DiscoverTests(unittest.TestCase):
         icons = "Shows a platform logo (Xbox, PlayStation, Switch, and many more) in the corner of every game card based on the Steam Collection the game is in."
         self.assertEqual(short_description(icons), "Shows a platform logo (Xbox, PlayStation, Switch, and many more) in the corner of every game card based on the Steam Collection the game...")
 
+    def test_current_names_follow_renames_and_skip_gone_repos(self):
+        answers = [({"r0": {"nameWithOwner": "o/New"}, "r1": None}, {"r1"}), ({"r0": {"nameWithOwner": "o/last"}}, set())]
+        with mock.patch.object(discover, "graphql", side_effect=answers) as graphql:
+            names = discover.current_names(["o/Old", "o/gone"] + ["o/x"] * 98 + ["o/last"])
+        self.assertEqual(names, {"o/new", "o/last"})
+        self.assertEqual(graphql.call_count, 2)
+
     def test_entry_json_is_valid_json_in_the_registry_style(self):
         entry = {"id": "a", "name": "Ä", "description": "d", "repo": "o/a", "category": "Utilities", "detect": {"type": "decky-plugin", "names": ["Ä"]}, "asset": {"include": [".zip"], "exclude": ["source"]}}
         text = entry_json(entry)

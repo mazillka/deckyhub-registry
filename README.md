@@ -732,7 +732,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Tuning Advisor | Performance | [breakmylegs/tuning-advisor](https://github.com/breakmylegs/tuning-advisor) |
 | SABnzbd Monitor | Utilities | [breakmylegs/sabnzbd-monitor](https://github.com/breakmylegs/sabnzbd-monitor) |
 | qBittorrent Monitor | Utilities | [breakmylegs/qbittorrent-monitor](https://github.com/breakmylegs/qbittorrent-monitor) |
-| PS XMB | Customization | [ProjectsConsoles/PS-XMB](https://github.com/ProjectsConsoles/PS-XMB) |
 | Nothing Ear Control | Performance | [JayPrates/nothing-ear-control-decky](https://github.com/JayPrates/nothing-ear-control-decky) |
 | PSDeck | Customization | [chmodmasx/PSDeck](https://github.com/chmodmasx/PSDeck) |
 | Diablo Loot Filters Preview | Controllers | [shaifvier/Diablo-Loot-Filter-Decky-plugin](https://github.com/shaifvier/Diablo-Loot-Filter-Decky-plugin) |
@@ -1162,7 +1161,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Continue | Game Libraries | [Alexsander720/continue](https://github.com/Alexsander720/continue) |
 | Custom Loader Shuffle | Customization | [mrkingjaydee/custom-loader-shuffle](https://github.com/mrkingjaydee/custom-loader-shuffle) |
 | Twinpad | Utilities | [Kanin-020/decky-twinpad](https://github.com/Kanin-020/decky-twinpad) |
-| DeckSurroundRooms | Utilities | [lumen-tools/Deck-Surround-Rooms](https://github.com/lumen-tools/Deck-Surround-Rooms) |
+| Decky Headphone Surround | Utilities | [lumen-tools/Decky-Headphone-Surround](https://github.com/lumen-tools/Decky-Headphone-Surround) |
 | DS5-Haptics | Controllers | [tangjiahui-cn/ds5-haptics](https://github.com/tangjiahui-cn/ds5-haptics) |
 | DualSense Doctor | Controllers | [MSPortnov/DualSenseDoctor](https://github.com/MSPortnov/DualSenseDoctor) |
 | DeckForge Input Studio | Controllers | [NaustudentX18/deckforge-input-studio](https://github.com/NaustudentX18/deckforge-input-studio) |
