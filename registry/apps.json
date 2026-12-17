@@ -9429,12 +9429,12 @@
     },
     {
       "id": "deck-surround-rooms",
-      "name": "DeckSurroundRooms",
+      "name": "Decky Headphone Surround",
       "description": "Virtual 7.1 surround for headphones, with room simulation and AutoEq headphone correction.",
-      "repo": "lumen-tools/Deck-Surround-Rooms",
+      "repo": "lumen-tools/Decky-Headphone-Surround",
       "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["DeckSurroundRooms"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
+      "detect": { "type": "decky-plugin", "names": ["Decky Headphone Surround", "DeckSurroundRooms"] },
+      "asset": { "include": ["decky-headphone-surround"], "exclude": ["source"] }
     },
     {
       "id": "ds5-haptics",
