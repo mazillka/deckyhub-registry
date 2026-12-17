@@ -41,7 +41,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 from quality import unfinished
-from validate import load_registry_apps, API, README, REGISTRY, channel_releases, fetch, fetch_github, github_problems, is_decky_manifest, matching_assets, zip_plugin_manifest
+from validate import API, README, REGISTRY, channel_releases, fetch, fetch_github, github_problems, graphql, is_decky_manifest, load_registry_apps, matching_assets, zip_plugin_manifest
 
 EXPLORER_URL = "https://raw.githubusercontent.com/SafetZahirovic/decky-plugins-explorer/HEAD/data/plugins.json"
 EXTENDED_URL = "https://decky-extended-plugins.beallio.com"
@@ -343,6 +343,18 @@ def check(item: dict, repo: dict | None) -> dict | None:
     return None if errors else {**entry, "source": item.get("source"), **({"fork_of": fork_of} if fork_of else {})}
 
 
+def current_names(repos: list[str]) -> set[str]:
+    """What GitHub calls each repo now, lowercased: asked by its old name, a renamed or moved repo
+    answers with its new one. A repo that's gone is left out."""
+    names = set()
+    for start in range(0, len(repos), 100):
+        query = " ".join(f"r{index}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner }}"
+                         for index, (owner, name) in enumerate(repo.split("/", 1) for repo in repos[start:start + 100]))
+        data, _ = graphql("{ " + query + " }")
+        names |= {result["nameWithOwner"].casefold() for result in data.values() if result}
+    return names
+
+
 def pick(passed: list[dict], apps: list[dict], limit: int) -> list[dict]:
     """The first limit entries whose name and id are still free. check() names an
     entry after its ZIP, which can differ from the catalog name candidates() checked,
@@ -427,6 +439,9 @@ def main() -> int:
 
     with ThreadPoolExecutor(8) as pool:
         passed = [entry for entry in pool.map(safe_check, found) if entry]
+    # A listed plugin whose repo was renamed looks new under its new name.
+    renamed = current_names([app["repo"] for app in apps]) if passed else set()
+    passed = [entry for entry in passed if entry["repo"].casefold() not in renamed]
     now = datetime.now(timezone.utc)
     # By the name check() used, which differs from the catalog's for a renamed repo.
     repos = {repo["full_name"].casefold(): repo for repo in github.values()}
