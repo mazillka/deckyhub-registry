@@ -6609,11 +6609,11 @@
     },
     {
       "id": "deckglass",
-      "name": "DeckGlass",
+      "name": "Decky Glass",
       "description": "RetroArch and Retro Crisis shaders (CRT, LCD, NTSC …) for every game, via gamescope ReShade.",
-      "repo": "lumen-tools/DeckGlass",
+      "repo": "lumen-tools/Decky-Glass",
       "category": "Game Libraries",
-      "detect": { "type": "decky-plugin", "names": ["DeckGlass"] },
+      "detect": { "type": "decky-plugin", "names": ["DeckGlass", "Decky Glass"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
@@ -10830,15 +10830,6 @@
       "repo": "pietruh00s/Deck-Ally-LEDSync",
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Ally LEDSync"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "decky-glass",
-      "name": "Decky Glass",
-      "description": "RetroArch and Retro Crisis shaders (CRT, LCD, NTSC …) for every game, via gamescope ReShade.",
-      "repo": "lumen-tools/Decky-Glass",
-      "category": "Game Libraries",
-      "detect": { "type": "decky-plugin", "names": ["Decky Glass"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {

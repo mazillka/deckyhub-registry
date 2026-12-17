@@ -852,7 +852,7 @@ python scripts/build_decky_store.py releases.json out/store
 | TrainerDeck | Utilities | [chen-coco/trainerdeck](https://github.com/chen-coco/trainerdeck) |
 | Jelly Tunes | Game Libraries | [sensei-b/jelly-tunes](https://github.com/sensei-b/jelly-tunes) |
 | DeckGrade | Customization | [Olajur/DeckGrade](https://github.com/Olajur/DeckGrade) |
-| DeckGlass | Game Libraries | [lumen-tools/DeckGlass](https://github.com/lumen-tools/DeckGlass) |
+| Decky Glass | Game Libraries | [lumen-tools/Decky-Glass](https://github.com/lumen-tools/Decky-Glass) |
 | RAT (Radical Advanced Tools) | Frame Generation | [berczeller/RAT](https://github.com/berczeller/RAT) |
 | CheatDeck 2 | Launch Options | [ilukezippo/CheatDeck2](https://github.com/ilukezippo/CheatDeck2) |
 | DeckyMus | Utilities | [Kowalski-coder/DeckyMus](https://github.com/Kowalski-coder/DeckyMus) |
@@ -1318,7 +1318,6 @@ python scripts/build_decky_store.py releases.json out/store
 | FileTree | Controllers | [Aidem12/FileTree](https://github.com/Aidem12/FileTree) |
 | Exile Mind | Utilities | [Morewen7/ExileMind-Decky](https://github.com/Morewen7/ExileMind-Decky) |
 | Ally LEDSync | Customization | [pietruh00s/Deck-Ally-LEDSync](https://github.com/pietruh00s/Deck-Ally-LEDSync) |
-| Decky Glass | Game Libraries | [lumen-tools/Decky-Glass](https://github.com/lumen-tools/Decky-Glass) |
 | Decky LS | Frame Generation | [lumen-tools/Decky-LS](https://github.com/lumen-tools/Decky-LS) |
 | Decky Time | Customization | [smurfxx/decky-time](https://github.com/smurfxx/decky-time) |
 | Decky-OpenRGB | Customization | [rdnamil/decky-openrgb](https://github.com/rdnamil/decky-openrgb) |
