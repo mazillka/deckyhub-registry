@@ -1858,7 +1858,7 @@
     {
       "id": "quest-compendium-decky",
       "name": "Quest Compendium",
-      "description": "An AI game guide that can see your screen.",
+      "description": "Ask an AI guide by voice or text in Quick Access. Add a screenshot and check off steps in your Quest Log.",
       "repo": "TuriusX/Quest-Compendium-Decky",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Quest Compendium"] },
