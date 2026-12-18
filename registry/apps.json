@@ -10912,6 +10912,33 @@
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Deck Home"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "subvoice",
+      "name": "SubVoice",
+      "description": "Lê a legenda do jogo em voz alta, com uma voz pt-BR para cada personagem.",
+      "repo": "raphaelfuchter/subvoice",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["SubVoice"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ally-x20-rgb-control",
+      "name": "Ally X20 RGB Control",
+      "description": "Smooth LampArray RGB effects and controls for the ASUS ROG Xbox Ally X RC74XA.",
+      "repo": "matejbludsky/ally-x20-rgb-control",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Ally X20 RGB Control"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-shell",
+      "name": "Shell",
+      "description": "A Quick Access tab of buttons, each running a shell command from a config file.",
+      "repo": "L1ttleFlyyy/decky-shell",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Shell"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

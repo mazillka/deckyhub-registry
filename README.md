@@ -1327,6 +1327,9 @@ python scripts/build_decky_store.py releases.json out/store
 | Decktainium | Utilities | [Squeaks72/decktainium](https://github.com/Squeaks72/decktainium) |
 | LicznikGraczy | Utilities | [Mamateusz/LicznikGraczy](https://github.com/Mamateusz/LicznikGraczy) |
 | Deck Home | Game Libraries | [jltorre/deckyhome](https://github.com/jltorre/deckyhome) |
+| SubVoice | Performance | [raphaelfuchter/subvoice](https://github.com/raphaelfuchter/subvoice) |
+| Ally X20 RGB Control | Customization | [matejbludsky/ally-x20-rgb-control](https://github.com/matejbludsky/ally-x20-rgb-control) |
+| Shell | Utilities | [L1ttleFlyyy/decky-shell](https://github.com/L1ttleFlyyy/decky-shell) |
 
 ## Where the plugins come from
 
