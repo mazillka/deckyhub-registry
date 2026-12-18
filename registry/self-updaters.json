@@ -484,7 +484,7 @@
    "method": "decky",
    "evidence": [
     "src/updater.ts:13: \"https://api.github.com/repos/lobinuxsoft/decky-capydeploy/releases/latest\";",
-    "src/updater.ts:121: export function canSelfUpdate(): boolean {",
+    "src/updater.ts:209: export function canSelfUpdate(): boolean {",
     "src/updater.ts:6: * (`utilities/install_plugin`, update mode). Decky shows its confirmation"
    ]
   },
@@ -494,7 +494,7 @@
     "install.sh:22: api=\"https://api.github.com/repos/$REPO/releases/tags/$VERSION\"",
     "main.py:244: async def install_update(self, zip_url: str) -> dict:",
     "calls: install_update -> install -> _install_sync",
-    "py_modules/allyfix/updater.py:93: zf.extractall(staging)"
+    "py_modules/allyfix/updater.py:153: zf.extractall(staging)"
    ]
   },
   "lsaac1208/deckharbor": {
@@ -621,15 +621,15 @@
    "method": "decky",
    "evidence": [
     "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1611: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1620: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "src/index.tsx:1700: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1709: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
    "method": "own",
    "evidence": [
-    "main.py:869: ps://api.github.com/repos/{src['repo']}/releases/latest\"",
-    "main.py:1036: async def apply_update(self, url):",
+    "main.py:876: ps://api.github.com/repos/{src['repo']}/releases/latest\"",
+    "main.py:1043: async def apply_update(self, url):",
     "calls: apply_update -> apply -> _apply_blocking",
     "updater.py:195: def _apply_blocking(url: str) -> None:"
    ]
@@ -638,7 +638,7 @@
    "method": "own",
    "evidence": [
     "defaults/updater.py:52: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "main.py:1302: async def apply_update(cls, url):",
+    "main.py:1306: async def apply_update(cls, url):",
     "calls: apply_update -> apply -> _apply_blocking",
     "defaults/updater.py:298: def _apply_blocking(url: str) -> None:"
    ]
@@ -873,6 +873,14 @@
     "main.py:361: Y_RELEASES_URL = \"https://api.github.com/repos/sigboe/wowdeck/releases/latest\"",
     "src/selfUpdate.ts:4: import { createSelfUpdateStore } from \"./selfUpdateStore\";",
     "src/pluginUpdate.ts:196: * (utilities/install_plugin, install type UPDATE): the loader shows its"
+   ]
+  },
+  "smurfxx/decky-time": {
+   "method": "decky",
+   "evidence": [
+    "src/updater.ts:36: wait fetchNoCors(`https://api.github.com/repos/${REPO}/releases/latest`, {",
+    "src/index.tsx:14: import { UpdateInfo, checkForUpdate, installUpdate } from \"./updater\";",
+    "src/updater.ts:58: await backend.call(\"utilities/install_plugin\", info.url, PLUGIN_NAME, info.version, \"\", INSTALL_TYPE_UPDATE);"
    ]
   },
   "starkka15/gamevault": {
