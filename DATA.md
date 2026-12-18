@@ -7,6 +7,7 @@ Addresses start with `https://raw.githubusercontent.com/mazillka/deckyhub-regist
 | File | Branch | Written by | Read by | Schema |
 | --- | --- | --- | --- | --- |
 | `registry/apps.json` | `main`, `develop` | pull requests | plugin, site, extension (`main` only) | [apps](registry/apps.schema.json) |
+| `registry/icons.json` and `registry/icons/<owner>/<repo>.png` | `main`, `develop` | pull requests | plugin | [lowercase repository names and square PNGs](PLUGIN_AUTHORS.md#plugin-icons) |
 | `apps.json` on a `registry-*` release | releases | `registry-release.yml` | plugin | [apps](registry/apps.schema.json) |
 | `releases.json` | `release-index`, `release-index-develop` | `release-index.yml` | plugin, site, registry workflows | [releases](registry/releases.schema.json) |
 | `stats.json` | `release-index`, `release-index-develop` | `release-index.yml` | plugin, site, extension (`release-index` only), registry workflows | [stats](registry/stats.schema.json) |

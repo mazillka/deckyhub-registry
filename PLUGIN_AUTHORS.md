@@ -14,6 +14,16 @@ DeckyHub downloads the plugin ZIP of your latest GitHub release and reads two fi
 | **A tag that matches that version** | The release tag, e.g. `v1.2.0`, against `1.2.0` | If they differ, the installed version never equals the release, so the same update is offered forever. |
 | **A `repository`** | `package.json` in the ZIP (else `plugin.json`): `"repository": "https://github.com/owner/name"` | DeckyHub recognises an installed plugin by this. A missing one, or Decky's template repository, means it can't tell your plugin from another with the same name. |
 
+## Plugin icons
+
+To supply a logo for your listing, open a pull request against `develop`. Use a square PNG you have permission to share, up to 256 × 256 pixels and 64 KiB. Include the source of the artwork in your pull request.
+
+1. Save the file as `registry/icons/<owner>/<repo>.png`, using the lowercase GitHub repository name from the listing.
+2. Add `"owner/repo"` to [registry/icons.json](registry/icons.json) in alphabetical order.
+3. Run `python -m unittest tests.test_icons`.
+
+The list lets DeckyHub load images from this repository without contacting authors' websites or requesting an image for every listing. Entries without an icon keep their initials. The store's `publish.image` field is independent.
+
 ## Check a release
 
 From a checkout of this repository:
