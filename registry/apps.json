@@ -10939,6 +10939,15 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Shell"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-unhobblex",
+      "name": "UnhobbleX",
+      "description": "Decky Loader plugin for UnhobbleX (multithreaded CPU PhysX)",
+      "repo": "mazillka/Decky-UnhobbleX",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["UnhobbleX"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
