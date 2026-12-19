@@ -10943,7 +10943,7 @@
     {
       "id": "decky-unhobblex",
       "name": "UnhobbleX",
-      "description": "Multithreaded CPU PhysX for classic games like Borderlands 2 and Metro.",
+      "description": "Decky Loader plugin for UnhobbleX (multithreaded CPU PhysX)",
       "repo": "mazillka/Decky-UnhobbleX",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["UnhobbleX"] },
