@@ -14,6 +14,22 @@ DeckyHub downloads the plugin ZIP of your latest GitHub release and reads two fi
 | **A tag that matches that version** | The release tag, e.g. `v1.2.0`, against `1.2.0` | If they differ, the installed version never equals the release, so the same update is offered forever. |
 | **A `repository`** | `package.json` in the ZIP (else `plugin.json`): `"repository": "https://github.com/owner/name"` | DeckyHub recognises an installed plugin by this. A missing one, or Decky's template repository, means it can't tell your plugin from another with the same name. |
 
+## Declare your repository
+
+DeckyHub matches an installed plugin to its listing by the `repository` it declares, not by its name, so two plugins that share a name can be told apart. Without it, DeckyHub can't verify which project an installed copy is.
+
+Put your own repository in the `package.json` that is **packed in your release ZIP** (Decky's template requires one there). A `package.json` that stays only in the repository doesn't count:
+
+```json
+{
+  "repository": "https://github.com/owner/name"
+}
+```
+
+These forms are read: `https://github.com/owner/name`, `git+https://github.com/owner/name.git`, `git@github.com:owner/name.git`, `github:owner/name`, or an object with the address in `url`. If the ZIP has no `repository` in `package.json`, the same key in `plugin.json` is read. The Decky template's repository, or the original repository of a fork you changed, doesn't identify your plugin.
+
+Check it before you tag a release with `python scripts/check_entry.py owner/name` (see [Check a release](#check-a-release)): it says `declares no repository` or `declares repository …` for the release DeckyHub would offer.
+
 ## Plugin icons
 
 To supply a logo for your listing, open a pull request against `develop`. Use a square PNG you have permission to share, up to 256 × 256 pixels and 64 KiB. Include the source of the artwork in your pull request.
