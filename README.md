@@ -1330,6 +1330,7 @@ python scripts/build_decky_store.py releases.json out/store
 | SubVoice | Performance | [raphaelfuchter/subvoice](https://github.com/raphaelfuchter/subvoice) |
 | Ally X20 RGB Control | Customization | [matejbludsky/ally-x20-rgb-control](https://github.com/matejbludsky/ally-x20-rgb-control) |
 | Shell | Utilities | [L1ttleFlyyy/decky-shell](https://github.com/L1ttleFlyyy/decky-shell) |
+| UnhobbleX | Performance | [mazillka/Decky-UnhobbleX](https://github.com/mazillka/Decky-UnhobbleX) |
 
 ## Where the plugins come from
 
