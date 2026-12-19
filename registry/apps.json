@@ -10948,6 +10948,42 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["UnhobbleX"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "vitrum",
+      "name": "Vitrum",
+      "description": "A minimal glass look for Gaming Mode: a cleaner top bar, side menus you can arrange, and game pages that follow the art.",
+      "repo": "Aidem12/Vitrum",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Vitrum"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "legate",
+      "name": "Legate",
+      "description": "Controller, lighting, power and fan settings for the original Lenovo Legion Go (83E1).",
+      "repo": "Maikuh/legate",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Legate"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "sweetspot-decky",
+      "name": "SweetSpot",
+      "description": "The best graphics settings for each game on your SteamOS handheld, for the FPS and battery you want...",
+      "repo": "Cenadros/sweetspot-decky",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["SweetSpot"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "top-bar-pins",
+      "name": "Top Bar Pins",
+      "description": "Pin your Decky plugins and Steam shortcuts to Steam's top bar and open them with one press.",
+      "repo": "Cymouz/top-bar-pins",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Top Bar Pins"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
