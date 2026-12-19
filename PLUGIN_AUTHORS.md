@@ -28,6 +28,8 @@ Put your own repository in the `package.json` that is **packed in your release Z
 
 These forms are read: `https://github.com/owner/name`, `git+https://github.com/owner/name.git`, `git@github.com:owner/name.git`, `github:owner/name`, or an object with the address in `url`. If the ZIP has no `repository` in `package.json`, the same key in `plugin.json` is read. The Decky template's repository, or the original repository of a fork you changed, doesn't identify your plugin.
 
+Or start from [deckyhub-plugin-template](https://github.com/mazillka/deckyhub-plugin-template): its release workflow writes your repository into the packed `package.json` and checks the tag against `version`, so you can't forget either.
+
 Check it before you tag a release with `python scripts/check_entry.py owner/name` (see [Check a release](#check-a-release)): it says `declares no repository` or `declares repository …` for the release DeckyHub would offer.
 
 ## Plugin icons
