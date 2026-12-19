@@ -1330,6 +1330,11 @@ python scripts/build_decky_store.py releases.json out/store
 | SubVoice | Performance | [raphaelfuchter/subvoice](https://github.com/raphaelfuchter/subvoice) |
 | Ally X20 RGB Control | Customization | [matejbludsky/ally-x20-rgb-control](https://github.com/matejbludsky/ally-x20-rgb-control) |
 | Shell | Utilities | [L1ttleFlyyy/decky-shell](https://github.com/L1ttleFlyyy/decky-shell) |
+| Vitrum | Customization | [Aidem12/Vitrum](https://github.com/Aidem12/Vitrum) |
+| Legate | Controllers | [Maikuh/legate](https://github.com/Maikuh/legate) |
+| SweetSpot | Performance | [Cenadros/sweetspot-decky](https://github.com/Cenadros/sweetspot-decky) |
+| UnhobbleX | Performance | [mazillka/decky-UnhobbleX](https://github.com/mazillka/decky-UnhobbleX) |
+| Top Bar Pins | Utilities | [Cymouz/top-bar-pins](https://github.com/Cymouz/top-bar-pins) |
 
 ## Where the plugins come from
 
