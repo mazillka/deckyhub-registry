@@ -1335,6 +1335,8 @@ python scripts/build_decky_store.py releases.json out/store
 | Legate | Controllers | [Maikuh/legate](https://github.com/Maikuh/legate) |
 | SweetSpot | Performance | [Cenadros/sweetspot-decky](https://github.com/Cenadros/sweetspot-decky) |
 | Top Bar Pins | Utilities | [Cymouz/top-bar-pins](https://github.com/Cymouz/top-bar-pins) |
+| HDRDeck | Launch Options | [prtyslth/decky-hdrdeck](https://github.com/prtyslth/decky-hdrdeck) |
+| LSFG-VK RP5 | Frame Generation | [Bantyque/lsfg-vk-rp5](https://github.com/Bantyque/lsfg-vk-rp5) |
 
 ## Where the plugins come from
 
