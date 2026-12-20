@@ -1337,6 +1337,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Top Bar Pins | Utilities | [Cymouz/top-bar-pins](https://github.com/Cymouz/top-bar-pins) |
 | HDRDeck | Launch Options | [prtyslth/decky-hdrdeck](https://github.com/prtyslth/decky-hdrdeck) |
 | LSFG-VK RP5 | Frame Generation | [Bantyque/lsfg-vk-rp5](https://github.com/Bantyque/lsfg-vk-rp5) |
+| Alt+Tab Switcher | Utilities | [Theadrill/decky-alt-tab](https://github.com/Theadrill/decky-alt-tab) |
 
 ## Where the plugins come from
 

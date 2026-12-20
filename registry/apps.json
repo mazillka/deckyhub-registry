@@ -11002,6 +11002,15 @@
       "category": "Frame Generation",
       "detect": { "type": "decky-plugin", "names": ["LSFG-VK RP5"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-alt-tab",
+      "name": "Alt+Tab Switcher",
+      "description": "Windows-style Alt+Tab window switcher with live thumbnails for Game Mode.",
+      "repo": "Theadrill/decky-alt-tab",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Alt+Tab Switcher"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
