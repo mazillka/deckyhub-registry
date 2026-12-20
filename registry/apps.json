@@ -10984,6 +10984,24 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Top Bar Pins"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-hdrdeck",
+      "name": "HDRDeck",
+      "description": "Per-game HDR and graphics mods for Proton games.",
+      "repo": "prtyslth/decky-hdrdeck",
+      "category": "Launch Options",
+      "detect": { "type": "decky-plugin", "names": ["HDRDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "lsfg-vk-rp5",
+      "name": "LSFG-VK RP5",
+      "description": "Lossless Scaling frame generation (lsfg-vk) for the Retroid Pocket 5 (Snapdragon 865, Turnip).",
+      "repo": "Bantyque/lsfg-vk-rp5",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["LSFG-VK RP5"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
