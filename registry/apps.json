@@ -10984,6 +10984,51 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Top Bar Pins"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-hdrdeck",
+      "name": "HDRDeck",
+      "description": "Per-game HDR and graphics mods for Proton games.",
+      "repo": "prtyslth/decky-hdrdeck",
+      "category": "Launch Options",
+      "detect": { "type": "decky-plugin", "names": ["HDRDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "lsfg-vk-rp5",
+      "name": "LSFG-VK RP5",
+      "description": "Lossless Scaling frame generation (lsfg-vk) for the Retroid Pocket 5 (Snapdragon 865, Turnip).",
+      "repo": "Bantyque/lsfg-vk-rp5",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["LSFG-VK RP5"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-keyboard-preview",
+      "name": "Keyboard Preview",
+      "description": "Live preview bar for the text typed on the Steam on-screen keyboard.",
+      "repo": "Theadrill/decky-keyboard-preview",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Keyboard Preview"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-alt-tab",
+      "name": "Alt+Tab Switcher",
+      "description": "Windows-style Alt+Tab window switcher with live thumbnails for Game Mode.",
+      "repo": "Theadrill/decky-alt-tab",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Alt+Tab Switcher"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "frosted-fluorite",
+      "name": "Frosted Fluorite",
+      "description": "A configurable, Bazzite-inspired glass theme for Steam Gaming Mode, using Steam's native navigation.",
+      "repo": "andy10115/frosted-fluorite",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Frosted Fluorite"] },
+      "asset": { "include": [".zip"], "exclude": ["source", "sha256"] }
     }
   ]
 }
