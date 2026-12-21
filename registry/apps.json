@@ -11002,6 +11002,15 @@
       "category": "Frame Generation",
       "detect": { "type": "decky-plugin", "names": ["LSFG-VK RP5"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "frosted-fluorite",
+      "name": "Frosted Fluorite",
+      "description": "A configurable, Bazzite-inspired glass theme for Steam Gaming Mode, using Steam's native navigation.",
+      "repo": "andy10115/frosted-fluorite",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Frosted Fluorite"] },
+      "asset": { "include": [".zip"], "exclude": ["source", "sha256"] }
     }
   ]
 }
