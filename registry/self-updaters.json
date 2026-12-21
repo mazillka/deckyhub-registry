@@ -107,6 +107,14 @@
     "src/updater.ts:108: \"utilities/install_plugin\","
    ]
   },
+  "cenadros/sweetspot-decky": {
+   "method": "decky",
+   "evidence": [
+    "py_modules/advisor/updater.py:17: API = f\"https://api.github.com/repos/{REPO}/releases?per_page=30\"",
+    "src/updates.tsx:1: // In-plugin updates (design v12): GitHub releases checked once per plugin load, a card under the tabs when no game",
+    "src/updates.tsx:101: (window as any).DeckyBackend.call(\"utilities/install_plugin\", p.url, \"SweetSpot\", p.version, p.sha256, 2).catch(() => {});"
+   ]
+  },
   "daggenthal/discordio": {
    "method": "decky",
    "evidence": [
@@ -194,7 +202,7 @@
   "featherwolf/enhancedgv": {
    "method": "decky",
    "evidence": [
-    "main.py:1252: RELEASES_API = \"https://api.github.com/repos/Featherwolf/EnhancedGV/releases\"",
+    "main.py:1336: RELEASES_API = \"https://api.github.com/repos/Featherwolf/EnhancedGV/releases\"",
     "src/types.ts:134: self_update?: boolean; // has the Update button; older builds update by hand",
     "src/updater.ts:4: // \"utilities/install_plugin\", reachable from any plugin as window.DeckyBackend"
    ]
@@ -510,7 +518,7 @@
    "method": "decky",
    "evidence": [
     "src/addonList.ts:80: ly = await fetch(`https://api.github.com/repos/${OWNER}/${o.repo}/releases/latest`, {",
-    "src/SettingsPanel.tsx:9: import { checkForUpdate, installUpdate, useUpdate } from \"./update\";",
+    "src/SettingsPanel.tsx:10: import { checkForUpdate, installUpdate, useUpdate } from \"./update\";",
     "src/addonList.ts:101: await DeckyBackend.call(\"utilities/install_plugin\", release.url, o.plugin, release.version, release.hash, have ? UPDATE : INST"
    ]
   },
@@ -612,26 +620,26 @@
    "method": "own",
    "evidence": [
     "main.py:483: /github.com/movacx/bc250-control-center/releases/download/\"",
-    "main.py:823: async def apply_update(self, url):",
+    "main.py:820: async def apply_update(self, url):",
     "calls: apply_update -> apply -> _apply_blocking",
-    "updater.py:183: def _apply_blocking(url: str) -> None:"
+    "updater.py:182: def _apply_blocking(url: str) -> None:"
    ]
   },
   "necrosiak/bonecast": {
    "method": "decky",
    "evidence": [
     "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1700: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1709: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "src/index.tsx:1844: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1853: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
    "method": "own",
    "evidence": [
-    "main.py:876: ps://api.github.com/repos/{src['repo']}/releases/latest\"",
-    "main.py:1043: async def apply_update(self, url):",
+    "main.py:875: ps://api.github.com/repos/{src['repo']}/releases/latest\"",
+    "main.py:1042: async def apply_update(self, url):",
     "calls: apply_update -> apply -> _apply_blocking",
-    "updater.py:195: def _apply_blocking(url: str) -> None:"
+    "updater.py:194: def _apply_blocking(url: str) -> None:"
    ]
   },
   "necrosiak/steamcord": {
@@ -671,9 +679,9 @@
    "method": "own",
    "evidence": [
     "py_modules/qam_updates.py:33: return f\"https://{API_HOST}/repos/{repo}/releases?per_page=15\"",
-    "main.py:1053: async def self_update(self) -> dict:",
+    "main.py:1212: async def self_update(self) -> dict:",
     "calls: self_update",
-    "main.py:1058: return {\"ok\": False, \"error\": \"la versión dev no se actualiza desde GitHub (usa install.sh --dev)\"}"
+    "main.py:1217: return {\"ok\": False, \"error\": \"la versión dev no se actualiza desde GitHub (usa install.sh --dev)\"}"
    ]
   },
   "paulorband/decky-system-monitor": {
@@ -819,10 +827,10 @@
   "sauliiin/jedi-reframeshade4all": {
    "method": "own",
    "evidence": [
-    "main.py:196: N_RELEASES_API = \"https://api.github.com/repos/zgauthier2000/fsr4-shader-performance-overrides/releases?per_page=30\"",
-    "main.py:5199: def _apply_plugin_update(self, latest: dict) -> list[str]:",
+    "main.py:197: N_RELEASES_API = \"https://api.github.com/repos/zgauthier2000/fsr4-shader-performance-overrides/releases?per_page=30\"",
+    "main.py:5201: def _apply_plugin_update(self, latest: dict) -> list[str]:",
     "calls: _apply_plugin_update",
-    "main.py:5199: def _apply_plugin_update(self, latest: dict) -> list[str]:"
+    "main.py:5201: def _apply_plugin_update(self, latest: dict) -> list[str]:"
    ]
   },
   "sauliiin/jedi-reframeshade4all-armada": {

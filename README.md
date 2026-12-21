@@ -1339,6 +1339,9 @@ python scripts/build_decky_store.py releases.json out/store
 | LSFG-VK RP5 | Frame Generation | [Bantyque/lsfg-vk-rp5](https://github.com/Bantyque/lsfg-vk-rp5) |
 | Kumo | Game Libraries | [ludocky/kumo-decky](https://github.com/ludocky/kumo-decky) |
 | DeckyThunder | Mod Managers | [wishmaker385/DeckyThunder](https://github.com/wishmaker385/DeckyThunder) |
+| Keyboard Preview | Utilities | [Theadrill/decky-keyboard-preview](https://github.com/Theadrill/decky-keyboard-preview) |
+| Alt+Tab Switcher | Utilities | [Theadrill/decky-alt-tab](https://github.com/Theadrill/decky-alt-tab) |
+| Frosted Fluorite | Customization | [andy10115/frosted-fluorite](https://github.com/andy10115/frosted-fluorite) |
 
 ## Where the plugins come from
 
