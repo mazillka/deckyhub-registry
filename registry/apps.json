@@ -11004,6 +11004,15 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
+      "id": "decky-keyboard-preview",
+      "name": "Keyboard Preview",
+      "description": "Live preview bar for the text typed on the Steam on-screen keyboard.",
+      "repo": "Theadrill/decky-keyboard-preview",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Keyboard Preview"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "decky-alt-tab",
       "name": "Alt+Tab Switcher",
       "description": "Windows-style Alt+Tab window switcher with live thumbnails for Game Mode.",
