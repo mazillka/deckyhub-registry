@@ -1338,6 +1338,8 @@ python scripts/build_decky_store.py releases.json out/store
 | HDRDeck | Launch Options | [prtyslth/decky-hdrdeck](https://github.com/prtyslth/decky-hdrdeck) |
 | LSFG-VK RP5 | Frame Generation | [Bantyque/lsfg-vk-rp5](https://github.com/Bantyque/lsfg-vk-rp5) |
 | Keyboard Preview | Utilities | [Theadrill/decky-keyboard-preview](https://github.com/Theadrill/decky-keyboard-preview) |
+| Alt+Tab Switcher | Utilities | [Theadrill/decky-alt-tab](https://github.com/Theadrill/decky-alt-tab) |
+| Frosted Fluorite | Customization | [andy10115/frosted-fluorite](https://github.com/andy10115/frosted-fluorite) |
 
 ## Where the plugins come from
 
