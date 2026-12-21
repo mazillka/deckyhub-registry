@@ -11004,6 +11004,24 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
+      "id": "kumo-decky",
+      "name": "Kumo",
+      "description": "Kumo habille Steam d'un style doux et coloré : panneau du bouton Steam, accueil, bibliothèque, fiches de jeu sur un écran...",
+      "repo": "ludocky/kumo-decky",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Kumo"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckythunder",
+      "name": "DeckyThunder",
+      "description": "Manage Thunderstore mods, r2modman profiles, share codes, and modded Steam launches directly from Game Mode.",
+      "repo": "wishmaker385/DeckyThunder",
+      "category": "Mod Managers",
+      "detect": { "type": "decky-plugin", "names": ["DeckyThunder"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "decky-keyboard-preview",
       "name": "Keyboard Preview",
       "description": "Live preview bar for the text typed on the Steam on-screen keyboard.",
