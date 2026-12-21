@@ -11004,6 +11004,15 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
+      "id": "decky-alt-tab",
+      "name": "Alt+Tab Switcher",
+      "description": "Windows-style Alt+Tab window switcher with live thumbnails for Game Mode.",
+      "repo": "Theadrill/decky-alt-tab",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Alt+Tab Switcher"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "frosted-fluorite",
       "name": "Frosted Fluorite",
       "description": "A configurable, Bazzite-inspired glass theme for Steam Gaming Mode, using Steam's native navigation.",
