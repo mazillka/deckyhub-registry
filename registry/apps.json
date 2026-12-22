@@ -11080,7 +11080,7 @@
       "name": "Lumine Linux",
       "description": "Game Mode controller for the user's Lumine sing-box TUN configuration.",
       "repo": "anglesgirl/LumineDecky",
-      "category": "Controllers",
+      "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Lumine Linux"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
@@ -11105,7 +11105,7 @@
     {
       "id": "rog-ally-decky",
       "name": "ROG Ally",
-      "description": "TDP, profil, CPU, GPU, lumières RGB et limite de batterie pour la ROG Ally.",
+      "description": "TDP, profile, CPU, GPU, RGB lights and battery charge limit for the ROG Ally.",
       "repo": "deviloufr-ai/rog-ally-decky",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["ROG Ally"] },

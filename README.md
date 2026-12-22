@@ -1345,7 +1345,7 @@ python scripts/build_decky_store.py releases.json out/store
 | FSR 4.1 Lite | Frame Generation | [drew1522/fsr4-lite-steamos](https://github.com/drew1522/fsr4-lite-steamos) |
 | Game Cartridges | Game Libraries | [saschb2b/decky-game-cartridges](https://github.com/saschb2b/decky-game-cartridges) |
 | Decky LLM | Utilities | [tetractius/Decky-LLM](https://github.com/tetractius/Decky-LLM) |
-| Lumine Linux | Controllers | [anglesgirl/LumineDecky](https://github.com/anglesgirl/LumineDecky) |
+| Lumine Linux | Utilities | [anglesgirl/LumineDecky](https://github.com/anglesgirl/LumineDecky) |
 | Stiim | Game Libraries | [roger719/Stiim](https://github.com/roger719/Stiim) |
 | Ror Hardware | Performance | [Rorenheim/ror-hardware](https://github.com/Rorenheim/ror-hardware) |
 | ROG Ally | Performance | [deviloufr-ai/rog-ally-decky](https://github.com/deviloufr-ai/rog-ally-decky) |
