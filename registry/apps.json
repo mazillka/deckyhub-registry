@@ -6083,7 +6083,7 @@
       "repo": "Buly-dog/radmin-decky",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Radmin VPN"] },
-      "asset": { "include": ["vpn",".zip"], "exclude": ["source"] }
+      "asset": { "include": ["vpn", ".zip"], "exclude": ["source"] }
     },
     {
       "id": "decky-dictation-ptt",
@@ -10910,7 +10910,7 @@
       "description": "Plugin de Decky Loader: elige qué juegos aparecen en la home de Steam Deck / Steam Machine",
       "repo": "jltorre/deckyhome",
       "category": "Game Libraries",
-      "detect": { "type": "decky-plugin", "names": ["DeckyHome","Deck Home"] },
+      "detect": { "type": "decky-plugin", "names": ["DeckyHome", "Deck Home"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
