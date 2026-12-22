@@ -30,7 +30,7 @@
    "evidence": [
     "src/pluginUpdate.ts:4: const RELEASES = \"https://api.github.com/repos/armcade-dev/armcade-decky/releases/latest\";",
     "src/Settings.tsx:19: import { canInstallPlugin, installPluginUpdate, pluginUpdate } from \"./updates\";",
-    "src/updates.ts:70: await decky().call!(\"utilities/install_plugin\", update.url, \"Armcade\", update.version, update.sha256, 2);"
+    "src/updates.ts:72: await decky().call!(\"utilities/install_plugin\", update.url, \"Armcade\", update.version, update.sha256, 2);"
    ]
   },
   "avivkilloz/deckyfin": {
@@ -186,9 +186,9 @@
   "evoluketion/decky-compat-loader": {
    "method": "decky",
    "evidence": [
-    "py_modules/decky_compat/apps.py:59: return (f\"https://api.github.com/repos/{path}/releases?per_page={per_page}\",",
-    "src/backend.ts:165: export const checkSelfUpdate = () => call<[], SelfState>(\"check_self_update\");",
-    "src/backend.ts:182: \"utilities/install_plugin\","
+    "py_modules/decky_compat/apps.py:61: return (f\"https://api.github.com/repos/{path}/releases?per_page={per_page}\",",
+    "src/backend.ts:197: export const checkSelfUpdate = () => call<[], SelfState>(\"check_self_update\");",
+    "src/backend.ts:214: \"utilities/install_plugin\","
    ]
   },
   "farfaboulette7/nier-ui": {
@@ -508,10 +508,18 @@
   "lsaac1208/deckharbor": {
    "method": "own",
    "evidence": [
-    "py_modules/self_updater.py:23: _LATEST_URL = f\"https://api.github.com/repos/{_REPOSITORY}/releases/latest\"",
-    "py_modules/self_updater.py:208: def apply_update(plugin_dir, payload):",
+    "py_modules/self_updater.py:25: _LATEST_URL = f\"https://api.github.com/repos/{_REPOSITORY}/releases/latest\"",
+    "py_modules/self_updater.py:210: def apply_update(plugin_dir, payload, *, state_dir=None):",
     "calls: apply_update -> _extract_release",
-    "py_modules/self_updater.py:138: def _extract_release(zip_path, stage):"
+    "py_modules/self_updater.py:140: def _extract_release(zip_path, stage):"
+   ]
+  },
+  "ludocky/kumo-decky": {
+   "method": "decky",
+   "evidence": [
+    "main.py:100: RELEASES_API = \"https://api.github.com/repos/ludocky/kumo-decky/releases/latest\"",
+    "src/index.tsx:11: import { checkUpdate, installUpdate, notifyUpdate, UpdateInfo } from \"./update\";",
+    "src/update.ts:19: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", info.url, \"Kumo\", info.latest, false, UPDATE);"
    ]
   },
   "m4rz3r0/vistazo-decky": {
@@ -723,6 +731,14 @@
     "src/updater.tsx:8: st releasesURL = `https://api.github.com/repos/${repository}/releases`;",
     "src/updater.tsx:1: import { fetchNoCors, toaster } from \"@decky/api\";",
     "src/updater.tsx:169: await backend.call(\"utilities/install_plugin\", build.url, \"WireGuard\", build.version, build.hash, 2);"
+   ]
+  },
+  "prtyslth/decky-hdrdeck": {
+   "method": "decky",
+   "evidence": [
+    "dev/server.py:117: tps://github.com/Filoppi/Luma-Framework/releases/latest/download/Luma-Mafia_III.zip\": luma_zip(",
+    "src/selfUpdate.ts:15: export function canSelfUpdate(update: PluginUpdate): boolean {",
+    "src/selfUpdate.ts:28: st install = deckyBackend()!.callable!(\"utilities/install_plugin\");"
    ]
   },
   "qualbyyy/decky-native-home": {
