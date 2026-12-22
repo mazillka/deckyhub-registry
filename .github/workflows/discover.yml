@@ -35,6 +35,8 @@ jobs:
         run: |
           gh pr list --state closed --search 'head:discover/' --limit 200 --json body --jq '.[].body' > "$RUNNER_TEMP/closed.txt"
           python3 scripts/discover.py --ignore "$RUNNER_TEMP/closed.txt" | tee "$RUNNER_TEMP/found.txt"
+          # Seen even when nothing is added and no pull request opens (the same-name forks).
+          cat "$RUNNER_TEMP/found.txt" >> "$GITHUB_STEP_SUMMARY"
         env:
           GITHUB_TOKEN: ${{ github.token }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
