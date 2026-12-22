@@ -21,6 +21,17 @@ LISTED = [{"repo": "o/listed", "detect": {"names": ["Taken"]}}]
 
 
 class DiscoverTests(unittest.TestCase):
+    def test_forks_of_listed_plugins_with_releases_are_found(self):
+        def fork(name, releases=1, archived=False):
+            return {"nameWithOwner": name, "description": "d", "pushedAt": "2026-10-01T00:00:00Z", "isArchived": archived, "stargazerCount": 1, "releases": {"totalCount": releases}}
+        nodes = [fork("a/released"), fork("b/none", releases=0), fork("c/archived", archived=True)]
+        found = discover.forks_with_releases(["o/listed", "o/gone"], lambda body: ({"r0": {"forks": {"nodes": nodes}}, "r1": None}, None))
+        self.assertEqual([repo["full_name"] for repo in found], ["a/released"])
+
+    def test_same_name_repositories_are_kept_apart_from_candidates(self):
+        items = [item("a/fork", "Taken"), item("a/fork", "Taken"), item("a/other", "Free"), item("o/listed", "Taken")]
+        self.assertEqual([entry["repo"] for entry in discover.same_name(items, LISTED)], ["a/fork"])
+
     def test_reddit_link_extraction_normalizes_repo_paths_and_rejects_other_urls(self):
         text = "https://github.com/Owner/Project/releases/tag/v1.0 .git https://evil.com/a/b https://github.com/topics/decky https://github.com/Owner/Project.git"
         self.assertEqual(reddit_repo_links(text), ["Owner/Project"])
