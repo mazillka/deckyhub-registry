@@ -1342,6 +1342,14 @@ python scripts/build_decky_store.py releases.json out/store
 | Keyboard Preview | Utilities | [Theadrill/decky-keyboard-preview](https://github.com/Theadrill/decky-keyboard-preview) |
 | Alt+Tab Switcher | Utilities | [Theadrill/decky-alt-tab](https://github.com/Theadrill/decky-alt-tab) |
 | Frosted Fluorite | Customization | [andy10115/frosted-fluorite](https://github.com/andy10115/frosted-fluorite) |
+| FSR 4.1 Lite | Frame Generation | [drew1522/fsr4-lite-steamos](https://github.com/drew1522/fsr4-lite-steamos) |
+| Game Cartridges | Game Libraries | [saschb2b/decky-game-cartridges](https://github.com/saschb2b/decky-game-cartridges) |
+| Decky LLM | Utilities | [tetractius/Decky-LLM](https://github.com/tetractius/Decky-LLM) |
+| Lumine Linux | Utilities | [anglesgirl/LumineDecky](https://github.com/anglesgirl/LumineDecky) |
+| Stiim | Game Libraries | [roger719/Stiim](https://github.com/roger719/Stiim) |
+| Ror Hardware | Performance | [Rorenheim/ror-hardware](https://github.com/Rorenheim/ror-hardware) |
+| ROG Ally | Performance | [deviloufr-ai/rog-ally-decky](https://github.com/deviloufr-ai/rog-ally-decky) |
+| Steam Sync | Game Libraries | [guilaorian/decky-steam-sync](https://github.com/guilaorian/decky-steam-sync) |
 
 ## Where the plugins come from
 

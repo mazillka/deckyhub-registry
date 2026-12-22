@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
 from build_release_index import add_downloads_week, download_history
+from build_release_index import declared_repositories, former_repos
 from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
 from validate import REGISTRY, load_registry_apps
 from validate import rest_shape  # noqa: E402
@@ -315,6 +316,28 @@ class DeclaredStoreOriginalTests(unittest.TestCase):
         # The fork's owner authors the testing store's listing of that name: the counts stay the original's.
         contested = contested_names([original, fork], {"tool": {"a person", "other"}})
         self.assertIsNone(store_entry(fork, {"tool": 5}, contested=contested))
+
+class FormerRepos(unittest.TestCase):
+    def test_the_newest_zip_of_each_channel_says_where_it_is_from(self):
+        releases = [release("v2-rc", 3, [("a.zip", 0)], prerelease=True), release("v1", 2, [("a.zip", 0)])]
+        zips = iter([({}, {"repository": "https://github.com/Old/Repo"}), ({}, {"repository": "github:new/repo"})])
+        self.assertEqual(declared_repositories(entry(), releases, lambda asset: next(zips)), {"old/repo", "new/repo"})
+
+    def test_a_declared_address_counts_only_when_github_takes_it_to_the_listed_repo(self):
+        current = {"o/a": "o/a", "old/a": "o/a", "other/a": "other/a", "listed/b": "o/a"}
+        declared = {"o/a": {"o/a", "old/a", "other/a", "gone/a", "listed/b"}, "listed/b": set()}
+        self.assertEqual(former_repos(declared, {}, lambda repos: current), {"o/a": ["old/a"]})
+
+    def test_it_also_counts_when_the_listed_address_is_the_old_one(self):
+        current = {"o/a": "moved/a", "moved/a": "moved/a"}
+        self.assertEqual(former_repos({"o/a": {"moved/a"}}, {}, lambda repos: current), {"o/a": ["moved/a"]})
+
+    def test_an_address_found_before_is_kept_when_github_or_the_zip_no_longer_says_it(self):
+        old = {"o/a": {"formerRepos": ["old/a", "listed/b"]}}
+        def down(repos):
+            raise OSError("rate limit")
+        self.assertEqual(former_repos({"o/a": {"older/a"}, "listed/b": set()}, old, down), {"o/a": ["old/a"]})
+
 
 if __name__ == "__main__":
     unittest.main()
