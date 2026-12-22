@@ -1350,6 +1350,13 @@ python scripts/build_decky_store.py releases.json out/store
 | Ror Hardware | Performance | [Rorenheim/ror-hardware](https://github.com/Rorenheim/ror-hardware) |
 | ROG Ally | Performance | [deviloufr-ai/rog-ally-decky](https://github.com/deviloufr-ai/rog-ally-decky) |
 | Steam Sync | Game Libraries | [guilaorian/decky-steam-sync](https://github.com/guilaorian/decky-steam-sync) |
+| Ear Tuner | Utilities | [collinschupman/decky-ear-tuner-plugin](https://github.com/collinschupman/decky-ear-tuner-plugin) |
+| 网易云音乐 | Utilities | [LuoTian48/decky-netease-music](https://github.com/LuoTian48/decky-netease-music) |
+| VoiceMode | Utilities | [pedrocolon93/decky-voicemode](https://github.com/pedrocolon93/decky-voicemode) |
+| Alternator | Controllers | [siljelb/decky-alternator](https://github.com/siljelb/decky-alternator) |
+| Decky Speedhack | Launch Options | [Vanderit/decky-speedhack](https://github.com/Vanderit/decky-speedhack) |
+| Guide Filters | Utilities | [rlach/decky-guide-filters](https://github.com/rlach/decky-guide-filters) |
+| Steam Link Gyro | Controllers | [dx09271/decky-steamlink-gyro](https://github.com/dx09271/decky-steamlink-gyro) |
 
 ## Where the plugins come from
 
