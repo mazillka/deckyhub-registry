@@ -11047,6 +11047,78 @@
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Frosted Fluorite"] },
       "asset": { "include": [".zip"], "exclude": ["source", "sha256"] }
+    },
+    {
+      "id": "fsr4-lite-steamos",
+      "name": "FSR 4.1 Lite",
+      "description": "AMD's FSR 4.1.2 Lite model in your games on the Steam Machine, Steam Deck or any SteamOS device, through OptiScaler. One button per game.",
+      "repo": "drew1522/fsr4-lite-steamos",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["FSR 4.1 Lite"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-game-cartridges",
+      "name": "Game Cartridges",
+      "description": "Turn a USB SSD into a game cartridge. Move Steam games, copy non-Steam games and eject the drive from Quick Access.",
+      "repo": "saschb2b/decky-game-cartridges",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Game Cartridges"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-llm",
+      "name": "Decky LLM",
+      "description": "Screenshot the game you are playing and chat about it with Claude, OpenAI, or your own Ollama server. Bring your own API keys.",
+      "repo": "tetractius/Decky-LLM",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky LLM"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "luminedecky",
+      "name": "Lumine Linux",
+      "description": "Game Mode controller for the user's Lumine sing-box TUN configuration.",
+      "repo": "anglesgirl/LumineDecky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Lumine Linux"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "stiim",
+      "name": "Stiim",
+      "description": "Custom paginated Bento Home & Library launcher for SteamOS Big Picture with resizable tiles, folders, widgets, background music...",
+      "repo": "roger719/Stiim",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Stiim"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ror-hardware",
+      "name": "Ror Hardware",
+      "description": "Live CPU and GPU readings: load, clocks, temperatures and power.",
+      "repo": "Rorenheim/ror-hardware",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Ror Hardware"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "rog-ally-decky",
+      "name": "ROG Ally",
+      "description": "TDP, profile, CPU, GPU, RGB lights and battery charge limit for the ROG Ally.",
+      "repo": "deviloufr-ai/rog-ally-decky",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["ROG Ally"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-steam-sync",
+      "name": "Steam Sync",
+      "description": "Puts every game you own but haven't installed into Steam, so picking it opens the right launcher.",
+      "repo": "guilaorian/decky-steam-sync",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Steam Sync"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
