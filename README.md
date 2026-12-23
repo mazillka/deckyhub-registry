@@ -1365,6 +1365,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Audio Loader Encore | Customization | [jwvdqx/SDH-AudioLoader-Encore](https://github.com/jwvdqx/SDH-AudioLoader-Encore) |
 | Shattered Grid | Utilities | [BigHalalChickenProductions/steamgriddb](https://github.com/BigHalalChickenProductions/steamgriddb) |
 | EmuRomm Sync | Game Libraries | [DaFr0n/Romm-emudecky](https://github.com/DaFr0n/Romm-emudecky) |
+| TailRemote | Performance | [gooob5/tailremote-decky](https://github.com/gooob5/tailremote-decky) |
 
 ## Where the plugins come from
 
