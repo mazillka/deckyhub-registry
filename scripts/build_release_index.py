@@ -30,6 +30,8 @@ It also writes stats.json for the catalog page, per plugin:
   repo has none.
 - screenshots: up to 4 https addresses of pictures in the repo's README (readme_images in validate.py), in the order
   they appear. Missing when there are none. The author's own pictures, shown as they are; nobody checks them.
+- formerRepos: old owner/name addresses the newest release ZIPs declare that GitHub now takes to this repository (a moved or
+  renamed repo), so DeckyHub can still match an installed copy to it. Kept once found. Missing when there are none.
 - rust: true when the repo ships Rust code (a Cargo.toml or rust-toolchain file at its root, or a Cargo.toml in backend/). Missing
   otherwise; it says what the plugin is written in, nothing about its quality or safety.
 - selfUpdate: how the plugin's own code updates it, missing when no updater was found (which proves nothing):
@@ -75,7 +77,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from scan_self_updaters import OVERRIDES, RESULTS, load, marked, signs
-from validate import load_registry_apps, REGISTRY, channel_releases, fetch, fetch_github, inherited_ai, installable_releases, load_zip_cache, matching_assets, plugin_version, save_zip_cache, zip_plugin_files
+from validate import BATCH, load_registry_apps, REGISTRY, channel_releases, declared_repository, fetch, fetch_github, graphql, inherited_ai, installable_releases, load_zip_cache, matching_assets, plugin_version, save_zip_cache, zip_plugin_files
 
 AUDIT_URL = "https://decky-extended-plugins.beallio.com/audit.json"
 # The audit's rule ID prefixes worth a warning on a card, like Runs as root. Routine ones
@@ -430,6 +432,47 @@ def build(entries: list[dict], fetch, stats, version=lambda asset: None) -> dict
     }
 
 
+def current_names(repos: list[str]) -> dict[str, str]:
+    """Where each owner/name lives now, both casefolded: GitHub answers a moved or renamed
+    repository with its new name. One that's gone, or that GitHub didn't answer for, is left out."""
+    found: dict[str, str] = {}
+    for start in range(0, len(repos), BATCH):
+        batch = repos[start:start + BATCH]
+        data, _ = graphql("{ " + " ".join(f"r{index}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ nameWithOwner }}"
+                                          for index, (owner, name) in enumerate(repo.split("/", 1) for repo in batch)) + " }")
+        found.update({repo: data[f"r{index}"]["nameWithOwner"].casefold() for index, repo in enumerate(batch) if data.get(f"r{index}")})
+    return found
+
+
+def declared_repositories(entry: dict, releases: list[dict], read) -> set[str]:
+    """The repositories the entry's newest release ZIPs (one per channel) say they're from."""
+    declared = set()
+    for release in channel_releases(entry, releases).values():
+        assets = matching_assets(entry, release) if release else []
+        files = best_effort(read, assets[0]) if assets else None
+        if files and (name := declared_repository(*files)[1]):
+            declared.add(name)
+    return declared
+
+
+def former_repos(declared: dict[str, set[str]], old: dict, lookup=current_names) -> dict[str, list[str]]:
+    """The old addresses of each listed repo (casefolded, like the keys of declared): those
+    its ZIPs declare that GitHub now takes to the same repository. DeckyHub can then match an
+    installed plugin that still names one. An address found before is kept (old: the last
+    published stats), since copies installed from older releases go on naming it after the
+    author corrects it. A listed repo is never another's old address."""
+    unlisted = {repo: sorted(names - declared.keys()) for repo, names in declared.items()}
+    asked = sorted({name for repo, names in unlisted.items() if names for name in [repo, *names]})
+    current = best_effort(lookup, asked) or {} if asked else {}
+    result = {}
+    for repo, names in unlisted.items():
+        kept = (old.get(repo) or {}).get("formerRepos") or []
+        moved = [name for name in names if repo in current and current.get(name) == current[repo]]
+        if found := sorted((set(kept) | set(moved)) - declared.keys()):
+            result[repo] = found
+    return result
+
+
 def fork_of(repo: dict) -> str | None:
     return (repo.get("parent") or {}).get("full_name") if repo.get("fork") else None
 
@@ -482,8 +525,11 @@ def main() -> int:
     matched = signs(load(RESULTS), load(OVERRIDES))
     marks = {name.casefold(): mark for name, mark in json.loads(DEPRECATED.read_text(encoding="utf-8"))["plugins"].items()}
 
+    declared: dict[str, set[str]] = {}
+
     def stats_of(entry: dict, releases: list[dict]) -> dict:
         """One plugin's stats.json entry, from everything fetched above."""
+        declared[entry["repo"].casefold()] = declared_repositories(entry, releases, read)
         repo = github[entry["repo"].casefold()]
         fork = entry.get("upstream") or fork_of(repo)
         store = store_entry(entry, in_store, in_store_activity, contested, stable_versions, bool(fork))
@@ -491,11 +537,15 @@ def main() -> int:
 
     index = build(entries, lambda repo: github[repo.casefold()]["releases"], stats_of, version=lambda asset: plugin_version(*read(asset)))
     save_zip_cache(cache)
-    if audits is None and len(sys.argv) > 2:
-        try:
-            keep_old_warnings(index["stats"], json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")).get("plugins") or {})
-        except (OSError, ValueError, AttributeError) as error:
-            print(f"warning: no earlier stats to keep warnings from: {error}", file=sys.stderr)
+    try:
+        old_stats = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")).get("plugins") or {} if len(sys.argv) > 2 else {}
+    except (OSError, ValueError, AttributeError) as error:
+        print(f"warning: no earlier stats: {error}", file=sys.stderr)
+        old_stats = {}
+    if audits is None:
+        keep_old_warnings(index["stats"], old_stats)
+    for repo, names in former_repos(declared, old_stats).items():
+        index["stats"][repo]["formerRepos"] = names
     try:
         old_history = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")) if len(sys.argv) > 3 else {}
     except (OSError, ValueError) as error:

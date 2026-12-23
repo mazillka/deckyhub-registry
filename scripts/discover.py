@@ -153,6 +153,27 @@ def github_items(repos: list[dict], manifest, source: str = "GitHub search") -> 
     } for repo, plugin in zip(unique, manifests) if isinstance(plugin, dict) and plugin.get("name")]
 
 
+def forks_with_releases(repos: list[str], query=graphql) -> list[dict]:
+    """The listed plugins' most recently pushed forks that publish releases of their own, in
+    search_repos()'s shape. Searches miss a fork whose name and description say nothing new."""
+    fields = ("forks(first: 5, orderBy: {field: PUSHED_AT, direction: DESC}) { nodes "
+              "{ nameWithOwner description pushedAt isArchived stargazerCount releases(first: 1) { totalCount } } }")
+    found = []
+    for start in range(0, len(repos), 10):
+        body = " ".join(f"r{index}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ {fields} }}"
+                        for index, (owner, name) in enumerate(repo.split("/", 1) for repo in repos[start:start + 10]))
+        try:
+            data, _ = query("{ " + body + " }")
+        except Exception as error:  # noqa: BLE001 - one batch must not stop the others
+            print(f"warning: forks of listed plugins {start + 1}-{start + 10} unavailable: {error}", file=sys.stderr)
+            continue
+        found += [{"full_name": fork["nameWithOwner"], "description": fork["description"], "pushed_at": fork["pushedAt"],
+                   "archived": fork["isArchived"], "stargazers_count": fork["stargazerCount"]}
+                  for result in data.values() if result
+                  for fork in result["forks"]["nodes"] if fork["releases"]["totalCount"] and not fork["isArchived"]]
+    return found
+
+
 def raw_manifest(repo: str) -> dict | None:
     """A repo's root plugin.json from raw.githubusercontent.com (outside the API limit)."""
     try:
@@ -271,10 +292,24 @@ def reddit_items(client_id: str | None = None, client_secret: str | None = None,
         return []
 
 
+def taken_names(apps: list[dict]) -> set[str]:
+    return {name.casefold() for app in apps for name in app["detect"]["names"]} | {"deckyhub"}
+
+
+def same_name(items: list[dict], apps: list[dict]) -> list[dict]:
+    """Unlisted repos whose plugin name an entry already has, one record per repo. candidates() drops
+    them; the active forks among them are reported for a person to decide (same-name-plugins skill)."""
+    listed = {app["repo"].casefold() for app in apps}
+    names = taken_names(apps)
+    return list({item["repo"].casefold(): item for item in items
+                 if item["repo"].casefold() not in listed
+                 and ((item.get("plugin") or {}).get("name") or "").strip().casefold() in names}.values())
+
+
 def candidates(explorer: list[dict], apps: list[dict], now: datetime, ignored: set[str] = frozenset()) -> list[dict]:
     """Eligible catalog records, one per repo, preferring the highest downloads."""
     listed = {app["repo"].casefold() for app in apps} | ignored
-    names = {name.casefold() for app in apps for name in app["detect"]["names"]} | {"deckyhub"}
+    names = taken_names(apps)
     by_repo = {}
     for item in explorer:
         if not isinstance(item.get("repo"), str) or not item["repo"]:
@@ -415,8 +450,13 @@ def main() -> int:
     def reddit():
         return reddit_items(listed=listed)
 
+    def forks():
+        found = forks_with_releases([app["repo"] for app in apps])
+        return github_items([repo for repo in found if repo["full_name"].casefold() not in listed], raw_manifest,
+                            "forks of listed plugins")
+
     items = []
-    for label, load in (("Decky Plugins Explorer", explorer), ("Decky Extended Plugins", extended), ("GitHub search", github), ("Reddit r/deckyloader", reddit)):
+    for label, load in (("Decky Plugins Explorer", explorer), ("Decky Extended Plugins", extended), ("GitHub search", github), ("Reddit r/deckyloader", reddit), ("Forks of listed plugins", forks)):
         try:
             loaded = load()
         except Exception as error:  # noqa: BLE001 - one source being down shouldn't stop the others
@@ -426,9 +466,10 @@ def main() -> int:
         items += loaded
     ignored = ignored_repos(open(sys.argv[sys.argv.index("--ignore") + 1], encoding="utf-8").read()) if "--ignore" in sys.argv else set()
     found = candidates(items, apps, datetime.now(timezone.utc), ignored)
+    clashing = same_name(items, apps)
 
     # One batched lookup for every candidate, rather than a GraphQL query per thread.
-    github = fetch_github([item["repo"] for item in found])
+    github = fetch_github([item["repo"] for item in found + clashing])
 
     def safe_check(item):
         try:
@@ -439,6 +480,8 @@ def main() -> int:
 
     with ThreadPoolExecutor(8) as pool:
         passed = [entry for entry in pool.map(safe_check, found) if entry]
+        # check() passes a fork only while it's the active one.
+        active = [entry for entry in pool.map(safe_check, clashing) if entry and entry.get("fork_of")]
     # A listed plugin whose repo was renamed looks new under its new name.
     renamed = current_names([app["repo"] for app in apps]) if passed else set()
     passed = [entry for entry in passed if entry["repo"].casefold() not in renamed]
@@ -459,6 +502,11 @@ def main() -> int:
     for entry in picked:
         fork = f", fork of https://github.com/{entry['fork_of']}" if entry.get("fork_of") else ""
         print(f"- {entry['name']} ({entry['category']}): https://github.com/{entry['repo']} (via {entry['source']}{fork})")
+    if active:
+        # Not "- name (category): url" lines: ignored_repos() would read those as proposed and turned down.
+        print("\n**Active forks not added, their plugin name is already listed** (see the same-name-plugins skill):")
+        for entry in sorted(active, key=lambda entry: entry["repo"].casefold()):
+            print(f"* {entry['name']}: https://github.com/{entry['repo']}, fork of https://github.com/{entry['fork_of']}")
     if picked and "--dry-run" not in sys.argv:
         add(picked)
     return 0

@@ -110,7 +110,7 @@ The [VirusTotal backfill](.github/workflows/virustotal-scan.yml) runs daily: it 
 
 ### Finding new plugins
 
-New plugins are found automatically too. Every three hours the [discover workflow](.github/workflows/discover.yml) runs [`scripts/discover.py`](scripts/discover.py) over two community catalogs, [Decky Plugins Explorer](https://safetzahirovic.github.io/decky-plugins-explorer/)'s nightly list of every public repository with a Decky `plugin.json` and [Decky Extended Plugins](https://decky-extended-plugins.beallio.com/) (the Decky store plus community plugins), our own GitHub search, and optionally Reddit's [r/deckyloader](https://www.reddit.com/r/deckyloader/). Reddit discovery uses only the approved OAuth Data API, reads recent post links/text and a bounded set of comments, and runs only when maintainers configure the `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` GitHub Actions secrets. Without them, the other sources continue normally.
+New plugins are found automatically too. Every three hours the [discover workflow](.github/workflows/discover.yml) runs [`scripts/discover.py`](scripts/discover.py) over two community catalogs, [Decky Plugins Explorer](https://safetzahirovic.github.io/decky-plugins-explorer/)'s nightly list of every public repository with a Decky `plugin.json` and [Decky Extended Plugins](https://decky-extended-plugins.beallio.com/) (the Decky store plus community plugins), our own GitHub search, the listed plugins' own forks that publish releases, and optionally Reddit's [r/deckyloader](https://www.reddit.com/r/deckyloader/). Reddit discovery uses only the approved OAuth Data API, reads recent post links/text and a bounded set of comments, and runs only when maintainers configure the `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` GitHub Actions secrets. Without them, the other sources continue normally.
 
 Plugins that aren't listed yet, pass the same checks as `validate.py` (on their newest stable release, else their newest pre-release, so plugins with pre-releases only are found too), whose `plugin.json` is a Decky Loader one (a `flags` list, or `api_version` with a `publish` block; other apps' plugins have a `plugin.json` too) and don't look unfinished ([`scripts/quality.py`](scripts/quality.py): a `0.0.x` version or no description; those are tried again later) are opened as a pull request against `develop`, at most 50 at a time. Nothing is merged without review.
 
@@ -1337,9 +1337,26 @@ python scripts/build_decky_store.py releases.json out/store
 | Top Bar Pins | Utilities | [Cymouz/top-bar-pins](https://github.com/Cymouz/top-bar-pins) |
 | HDRDeck | Launch Options | [prtyslth/decky-hdrdeck](https://github.com/prtyslth/decky-hdrdeck) |
 | LSFG-VK RP5 | Frame Generation | [Bantyque/lsfg-vk-rp5](https://github.com/Bantyque/lsfg-vk-rp5) |
+| Kumo | Game Libraries | [ludocky/kumo-decky](https://github.com/ludocky/kumo-decky) |
+| DeckyThunder | Mod Managers | [wishmaker385/DeckyThunder](https://github.com/wishmaker385/DeckyThunder) |
 | Keyboard Preview | Utilities | [Theadrill/decky-keyboard-preview](https://github.com/Theadrill/decky-keyboard-preview) |
 | Alt+Tab Switcher | Utilities | [Theadrill/decky-alt-tab](https://github.com/Theadrill/decky-alt-tab) |
 | Frosted Fluorite | Customization | [andy10115/frosted-fluorite](https://github.com/andy10115/frosted-fluorite) |
+| FSR 4.1 Lite | Frame Generation | [drew1522/fsr4-lite-steamos](https://github.com/drew1522/fsr4-lite-steamos) |
+| Game Cartridges | Game Libraries | [saschb2b/decky-game-cartridges](https://github.com/saschb2b/decky-game-cartridges) |
+| Decky LLM | Utilities | [tetractius/Decky-LLM](https://github.com/tetractius/Decky-LLM) |
+| Lumine Linux | Utilities | [anglesgirl/LumineDecky](https://github.com/anglesgirl/LumineDecky) |
+| Stiim | Game Libraries | [roger719/Stiim](https://github.com/roger719/Stiim) |
+| Ror Hardware | Performance | [Rorenheim/ror-hardware](https://github.com/Rorenheim/ror-hardware) |
+| ROG Ally | Performance | [deviloufr-ai/rog-ally-decky](https://github.com/deviloufr-ai/rog-ally-decky) |
+| Steam Sync | Game Libraries | [guilaorian/decky-steam-sync](https://github.com/guilaorian/decky-steam-sync) |
+| Ear Tuner | Utilities | [collinschupman/decky-ear-tuner-plugin](https://github.com/collinschupman/decky-ear-tuner-plugin) |
+| 网易云音乐 | Utilities | [LuoTian48/decky-netease-music](https://github.com/LuoTian48/decky-netease-music) |
+| VoiceMode | Utilities | [pedrocolon93/decky-voicemode](https://github.com/pedrocolon93/decky-voicemode) |
+| Alternator | Controllers | [siljelb/decky-alternator](https://github.com/siljelb/decky-alternator) |
+| Decky Speedhack | Launch Options | [Vanderit/decky-speedhack](https://github.com/Vanderit/decky-speedhack) |
+| Guide Filters | Utilities | [rlach/decky-guide-filters](https://github.com/rlach/decky-guide-filters) |
+| Steam Link Gyro | Controllers | [dx09271/decky-steamlink-gyro](https://github.com/dx09271/decky-steamlink-gyro) |
 
 ## Where the plugins come from
 
