@@ -393,9 +393,12 @@ def current_names(repos: list[str]) -> set[str]:
 def pick(passed: list[dict], apps: list[dict], limit: int) -> list[dict]:
     """The first limit entries whose name and id are still free. check() names an
     entry after its ZIP, which can differ from the catalog name candidates() checked,
-    so names already in the registry count as taken here too."""
+    so names already in the registry count as taken here too. A description another
+    plugin has (a renamed fork keeps its original's) gets the name in front: no two
+    plugins may share one."""
     ids = {app["id"] for app in apps}
     names = {name.casefold() for app in apps for name in app["detect"]["names"]} | {"deckyhub"}
+    descriptions = {app["description"].strip().casefold() for app in apps}
     picked = []
     for entry in passed:
         if entry["name"].casefold() in names:
@@ -404,6 +407,9 @@ def pick(passed: list[dict], apps: list[dict], limit: int) -> list[dict]:
             entry["id"] = slug(entry["repo"])
         if entry["id"] in ids:
             continue
+        if entry["description"].strip().casefold() in descriptions:
+            entry["description"] = short_description(f"{entry['name']}: {entry['description']}")
+        descriptions.add(entry["description"].strip().casefold())
         ids.add(entry["id"])
         names.add(entry["name"].casefold())
         picked.append(entry)
