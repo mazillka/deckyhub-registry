@@ -1357,6 +1357,14 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Speedhack | Launch Options | [Vanderit/decky-speedhack](https://github.com/Vanderit/decky-speedhack) |
 | Guide Filters | Utilities | [rlach/decky-guide-filters](https://github.com/rlach/decky-guide-filters) |
 | Steam Link Gyro | Controllers | [dx09271/decky-steamlink-gyro](https://github.com/dx09271/decky-steamlink-gyro) |
+| HandheldOpt | Performance | [Micuks/handheld-opt-decky](https://github.com/Micuks/handheld-opt-decky) |
+| MoonPause | Performance | [CocoShun/MoonPause](https://github.com/CocoShun/MoonPause) |
+| Sleep Inhibitor | Utilities | [addmix/DeckySleepInhibitor](https://github.com/addmix/DeckySleepInhibitor) |
+| TabMaster Lock | Game Libraries | [ChronoStriker1/TabMaster-Lock](https://github.com/ChronoStriker1/TabMaster-Lock) |
+| Armory | Game Libraries | [M2ljay/Eternal-Armory](https://github.com/M2ljay/Eternal-Armory) |
+| Audio Loader Encore | Customization | [jwvdqx/SDH-AudioLoader-Encore](https://github.com/jwvdqx/SDH-AudioLoader-Encore) |
+| Shattered Grid | Utilities | [BigHalalChickenProductions/steamgriddb](https://github.com/BigHalalChickenProductions/steamgriddb) |
+| EmuRomm Sync | Game Libraries | [DaFr0n/Romm-emudecky](https://github.com/DaFr0n/Romm-emudecky) |
 
 ## Where the plugins come from
 
