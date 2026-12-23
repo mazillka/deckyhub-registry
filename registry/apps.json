@@ -11254,6 +11254,15 @@
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["EmuRomm Sync"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "tailremote-decky",
+      "name": "TailRemote",
+      "description": "Steam Remote Play's Stream button, powered by TailRemote: stream games from your Linux PC to the Steam Deck over Tailscale, with Wake-on-LAN.",
+      "repo": "gooob5/tailremote-decky",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["TailRemote"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
