@@ -67,6 +67,14 @@
     "py_modules/wifioptimizer/archives.py:44: t.extractall(dest, filter=\"data\")"
    ]
   },
+  "bighalalchickenproductions/steamgriddb": {
+   "method": "decky",
+   "evidence": [
+    "src/utils/updater.ts:11: t RELEASES_URL = 'https://api.github.com/repos/BigHalalChickenProductions/steamgriddb/releases/latest';",
+    "src/utils/updater.ts:73: export const installUpdate = async (release: Release): Promise<boolean> => {",
+    "src/utils/updater.ts:77: await backend.call('utilities/install_plugin', release.url, PLUGIN_NAME, release.version, release.sha256, INSTALL_TYPE_UPDATE)"
+   ]
+  },
   "breakmylegs/qbittorrent-monitor": {
    "method": "decky",
    "evidence": [
@@ -159,12 +167,29 @@
     "decky-plugin/egpu-buddy/main.py:1212: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
    ]
   },
+  "deviloufr-ai/rog-ally-decky": {
+   "method": "own",
+   "evidence": [
+    "updater.py:13: API = f\"https://api.github.com/repos/{REPO}/releases/latest\"",
+    "updater.py:1: \"\"\"Self-update from this plugin's GitHub releases (zip + sha256 built by CI on each tag).\"\"\"",
+    "calls: the plugin's updater module",
+    "updater.py:56: z.extractall(tmp)"
+   ]
+  },
   "dmitrii-galantsev/vaportype": {
    "method": "decky",
    "evidence": [
     "main.py:22: RELEASES_API = \"https://api.github.com/repos/dmitrii-galantsev/VaporType/releases/latest\"",
     "src/updates.ts:31: const installUpdate = callable<[version: string, auto: boolean], InstallResult>(\"install_update\");",
     "src/updates.ts:196: await router.call(\"utilities/install_plugin\", nd.url, PLUGIN, nd.version, nd.sha256, UPDATE_INSTALL);"
+   ]
+  },
+  "drew1522/fsr4-lite-steamos": {
+   "method": "decky",
+   "evidence": [
+    "dk_update.py:139: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
+    "src/api.ts:94: export const performUpdate = rpc<[string], UpdateDownload>(\"perform_update\");",
+    "src/installer.ts:21: await backend.call(\"utilities/install_plugin\", `file://${path}`, PLUGIN_NAME, version, sha256, UPDATE);"
    ]
   },
   "elpendor/deckyemu": {
@@ -637,8 +662,8 @@
    "method": "decky",
    "evidence": [
     "defaults/updater.py:46: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
-    "src/index.tsx:1844: nst r: any = await call<[string], any>(\"apply_update\", url);",
-    "src/index.tsx:1853: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
+    "src/index.tsx:1853: nst r: any = await call<[string], any>(\"apply_update\", url);",
+    "src/index.tsx:1862: // PAS utilities/install_plugin, la route du Store, qui se perd sur un"
    ]
   },
   "necrosiak/skullkey": {
@@ -736,9 +761,9 @@
   "prtyslth/decky-hdrdeck": {
    "method": "decky",
    "evidence": [
-    "dev/server.py:117: tps://github.com/Filoppi/Luma-Framework/releases/latest/download/Luma-Mafia_III.zip\": luma_zip(",
-    "src/selfUpdate.ts:15: export function canSelfUpdate(update: PluginUpdate): boolean {",
-    "src/selfUpdate.ts:28: st install = deckyBackend()!.callable!(\"utilities/install_plugin\");"
+    "dev/server.py:127: tps://github.com/Filoppi/Luma-Framework/releases/latest/download/Luma-Mafia_III.zip\": luma_zip(",
+    "src/index.tsx:7: import { markReplaced } from \"./selfUpdate\";",
+    "src/selfUpdate.ts:41: st install = deckyBackend()!.callable!(\"utilities/install_plugin\");"
    ]
   },
   "qualbyyy/decky-native-home": {
@@ -897,6 +922,14 @@
     "main.py:361: Y_RELEASES_URL = \"https://api.github.com/repos/sigboe/wowdeck/releases/latest\"",
     "src/selfUpdate.ts:4: import { createSelfUpdateStore } from \"./selfUpdateStore\";",
     "src/pluginUpdate.ts:196: * (utilities/install_plugin, install type UPDATE): the loader shows its"
+   ]
+  },
+  "siljelb/decky-alternator": {
+   "method": "decky",
+   "evidence": [
+    "backend/selfupdate.py:15: API = f\"https://api.github.com/repos/{REPO}/releases?per_page=20\"",
+    "src/about.tsx:58: const enabled = data.prefs.selfUpdate ?? true;",
+    "src/api.ts:327: \"utilities/install_plugin\","
    ]
   },
   "smurfxx/decky-time": {

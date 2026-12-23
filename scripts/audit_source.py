@@ -89,10 +89,18 @@ def _excluded(path):
             parts[-1].endswith(('.min.js', '.bundle.js', '.map')))
 
 
-def compare_source(plugin_zip_path, repo, tag, fetch=None):
-    """Compare code files at matching paths; fetch, when supplied, takes a URL.
+def _identity(path, entry):
+    return path.rsplit('/', 1)[-1], entry.file_size, entry.CRC
 
-    Findings mean only that an eligible file differs or was absent at its path.
+
+def compare_source(plugin_zip_path, repo, tag, fetch=None):
+    """Compare code files with the tag's source; fetch, when supplied, takes a URL.
+
+    A file absent at its own path matches a source file of the same name and
+    content, since release packaging may move files (backend/ to the root).
+
+    Findings mean only that an eligible file differs at its path, or was absent
+    there and from every other path under its name.
     Skipped files and ambiguous layouts yield incomplete, never source equivalence.
     """
     if (not isinstance(repo, str) or not _REPO.fullmatch(repo) or
@@ -115,6 +123,7 @@ def compare_source(plugin_zip_path, repo, tag, fetch=None):
                 roots = {path.split('/', 1)[0] for path in paths}
                 if len(roots) == 1 and any(path.split('/', 1)[1] == 'plugin.json' for path in paths):
                     plugin = {path.split('/', 1)[1]: entry for path, entry in plugin.items()}
+            moved = {_identity(path, entry): entry for path, entry in source.items()}
             findings = []
             skipped = False
             checked = 0
@@ -127,7 +136,7 @@ def compare_source(plugin_zip_path, repo, tag, fetch=None):
                     skipped = True
                     continue
                 checked += 1
-                other = source.get(path)
+                other = source.get(path) or moved.get(_identity(path, entry))
                 if other is None:
                     if len(findings) < MAX_FINDINGS:
                         findings.append({'rule': 'source_path_missing', 'path': path})
