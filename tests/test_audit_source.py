@@ -42,6 +42,12 @@ class SourceComparisonTests(unittest.TestCase):
         self.assertEqual(result['findings'], [{'rule': 'source_file_differs', 'path': 'main.py'},
                                              {'rule': 'source_path_missing', 'path': 'other.sh'}])
 
+    def test_moved_file_matches_by_name_and_content(self):
+        result = self.compare({'main.py': 'x', 'util.py': 'new', 'copy.py': 'x'},
+                              archive({'r/backend/main.py': 'x', 'r/backend/util.py': 'old'}))
+        self.assertEqual(result['findings'], [{'rule': 'source_path_missing', 'path': 'copy.py'},
+                                             {'rule': 'source_path_missing', 'path': 'util.py'}])
+
     def test_excluded_content_marks_incomplete(self):
         result = self.compare({'main.py': 'x', 'dist/index.js': 'generated'}, archive({'r/main.py': 'x'}))
         self.assertEqual(result['result'], 'incomplete')
