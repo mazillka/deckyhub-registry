@@ -187,14 +187,21 @@ class DiscoverTests(unittest.TestCase):
         self.assertEqual([entry["repo"] for entry in found], ["o/a", "o/b"])
 
     def test_pick_skips_zip_names_already_listed_and_renames_clashing_ids(self):
-        apps = [{"id": "a", "repo": "o/listed", "detect": {"names": ["Taken"]}}]
+        apps = [{"id": "a", "repo": "o/listed", "description": "Listed.", "detect": {"names": ["Taken"]}}]
         passed = [
-            {"id": "x", "name": "taken", "repo": "o/x"},
-            {"id": "a", "name": "New", "repo": "p/a"},
-            {"id": "y", "name": "NEW", "repo": "o/y"},
-            {"id": "z", "name": "Last", "repo": "o/z"},
+            {"id": "x", "name": "taken", "repo": "o/x", "description": "D."},
+            {"id": "a", "name": "New", "repo": "p/a", "description": "D."},
+            {"id": "y", "name": "NEW", "repo": "o/y", "description": "D."},
+            {"id": "z", "name": "Last", "repo": "o/z", "description": "D."},
         ]
         self.assertEqual([(entry["id"], entry["name"]) for entry in pick(passed, apps, 1)], [("p-a", "New")])
+
+    def test_pick_gives_a_taken_description_the_plugins_name(self):
+        apps = [{"id": "a", "repo": "o/listed", "description": "Edit your artwork.", "detect": {"names": ["Artworks"]}}]
+        passed = [{"id": name, "name": name, "repo": f"o/{name}", "description": text}
+                  for name, text in (("Armory", "edit your artwork."), ("One", "Does a thing."), ("Two", "Does a thing."))]
+        self.assertEqual([entry["description"] for entry in pick(passed, apps, 3)],
+                         ["Armory: edit your artwork.", "Does a thing.", "Two: Does a thing."])
 
     def test_category_takes_the_first_matching_rule_and_defaults_to_utilities(self):
         self.assertEqual(category("Fan curve and TDP control"), "Performance")
