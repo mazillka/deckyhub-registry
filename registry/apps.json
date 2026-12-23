@@ -11182,6 +11182,78 @@
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Steam Link Gyro"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "handheld-opt-decky",
+      "name": "HandheldOpt",
+      "description": "Adaptive focus-aware TDP, voltage-knee telemetry, thermal guard, and safe DX12 VKD3D optimization for SteamOS / Bazzite handhelds.",
+      "repo": "Micuks/handheld-opt-decky",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["HandheldOpt"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "moonpause",
+      "name": "MoonPause",
+      "description": "Pause/Resume games to redirect resources and even play/stop apps that don't natively have an immediate option to do so.",
+      "repo": "CocoShun/MoonPause",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["MoonPause"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckysleepinhibitor",
+      "name": "Sleep Inhibitor",
+      "description": "Adds the missing sleep-inhibition paths in Steam Game Mode, so that apps can reliably prevent system sleep.",
+      "repo": "addmix/DeckySleepInhibitor",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Sleep Inhibitor"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "tabmaster-lock",
+      "name": "TabMaster Lock",
+      "description": "TabMaster fork with six-digit PIN protection for individual library tabs.",
+      "repo": "ChronoStriker1/TabMaster-Lock",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["TabMaster Lock"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "eternal-armory",
+      "name": "Armory",
+      "description": "Find, edit and complete the artwork in your Steam library.",
+      "repo": "M2ljay/Eternal-Armory",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Armory"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "sdh-audioloader-encore",
+      "name": "Audio Loader Encore",
+      "description": "Unofficial fork of Audio Loader.",
+      "repo": "jwvdqx/SDH-AudioLoader-Encore",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Audio Loader Encore"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamgriddb",
+      "name": "Shattered Grid",
+      "description": "Hannah's take on the SteamGridDB plugin: SteamGridDB artwork, plus a square capsule kept per game beside the vertical one.",
+      "repo": "BigHalalChickenProductions/steamgriddb",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Shattered Grid"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "dafr0n-romm-emudecky",
+      "name": "EmuRomm Sync",
+      "description": "Sync RomM favourites to Steam through EmuDeck, with optional automatic downloads of default ROM versions, artwork, BIOS management...",
+      "repo": "DaFr0n/Romm-emudecky",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["EmuRomm Sync"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
