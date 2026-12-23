@@ -11263,6 +11263,15 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["TailRemote"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "kitsune-steamcord-plus",
+      "name": "Steamcord Plus",
+      "description": "Discord in Steam Gaming Mode: voice chat, DMs and screen sharing, with server nicknames and free overlay placement",
+      "repo": "K1tsune12/kitsune-steamcord-plus",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Steamcord Plus"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

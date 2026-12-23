@@ -1366,6 +1366,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Shattered Grid | Utilities | [BigHalalChickenProductions/steamgriddb](https://github.com/BigHalalChickenProductions/steamgriddb) |
 | EmuRomm Sync | Game Libraries | [DaFr0n/Romm-emudecky](https://github.com/DaFr0n/Romm-emudecky) |
 | TailRemote | Performance | [gooob5/tailremote-decky](https://github.com/gooob5/tailremote-decky) |
+| Steamcord Plus | Utilities | [K1tsune12/kitsune-steamcord-plus](https://github.com/K1tsune12/kitsune-steamcord-plus) |
 
 ## Where the plugins come from
 
