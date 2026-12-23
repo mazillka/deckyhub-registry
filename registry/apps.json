@@ -11222,7 +11222,7 @@
     {
       "id": "eternal-armory",
       "name": "Armory",
-      "description": "Find, edit and complete the artwork in your Steam library.",
+      "description": "Playhub Artworks fork by Eternal: find, edit and complete the artwork in your Steam library.",
       "repo": "M2ljay/Eternal-Armory",
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Armory"] },
