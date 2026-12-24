@@ -549,7 +549,7 @@
       "id": "decky-controller",
       "name": "Decky Controller",
       "description": "Uses the Steam Deck as a USB controller for another PC.",
-      "repo": "flexlug/decky-controller",
+      "repo": "Flexlug/decky-controller",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Decky Controller"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -2608,7 +2608,7 @@
       "id": "deckpad",
       "name": "DeckPad",
       "description": "Use your Steam Deck as a Bluetooth game controller for a PC, phone, or tablet.",
-      "repo": "thedavidweng/DeckPad",
+      "repo": "thedavidweng/deckpad",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["DeckPad"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -9782,7 +9782,7 @@
       "id": "steamos-chromoting",
       "name": "SteamOS Chromoting",
       "description": "Control your device from another one with Chrome Remote Desktop, in Gaming Mode and Desktop Mode, without root.",
-      "repo": "georgesak/SteamOS-Chromoting",
+      "repo": "georgesak/steamos-chromoting",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SteamOS Chromoting"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -10196,7 +10196,7 @@
       "id": "decklevel",
       "name": "DeckLevel",
       "description": "A motion-sickness horizon drawn over every game, driven by the device's motion sensors.",
-      "repo": "theory0452/MangoHud",
+      "repo": "Theory0452/MangoHud",
       "releaseTagInclude": "decklevel-v",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckLevel"] },

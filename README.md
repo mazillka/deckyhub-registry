@@ -194,7 +194,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Vibrance HDR | Customization | [Rayekkk/DeckyVibranceHDR](https://github.com/Rayekkk/DeckyVibranceHDR) |
 | Achievement Companion | Utilities | [parvagans/achievement-companion](https://github.com/parvagans/achievement-companion) |
 | DeckTools | Game Libraries | [lopesleo/DeckTools](https://github.com/lopesleo/DeckTools) |
-| Decky Controller | Controllers | [flexlug/decky-controller](https://github.com/flexlug/decky-controller) |
+| Decky Controller | Controllers | [Flexlug/decky-controller](https://github.com/Flexlug/decky-controller) |
 | Deck Shelves | Customization | [santojon/Deck-Shelves](https://github.com/santojon/Deck-Shelves) |
 | Cheat Engine Launcher | Utilities | [LucifersCircle/Decky-Cheat-Engine-Launcher](https://github.com/LucifersCircle/Decky-Cheat-Engine-Launcher) |
 | Quick Tab | Customization | [moi952/decky-quick-tab](https://github.com/moi952/decky-quick-tab) |
@@ -411,7 +411,7 @@ python scripts/build_decky_store.py releases.json out/store
 | AirDeck | Utilities | [chebmann/AirDeck](https://github.com/chebmann/AirDeck) |
 | TetherBoost | Utilities | [ProblemFactory/decky-plugins](https://github.com/ProblemFactory/decky-plugins) |
 | Manifest Downloader | Controllers | [Hintay/decky-manifest-downloader](https://github.com/Hintay/decky-manifest-downloader) |
-| DeckPad | Controllers | [thedavidweng/DeckPad](https://github.com/thedavidweng/DeckPad) |
+| DeckPad | Controllers | [thedavidweng/deckpad](https://github.com/thedavidweng/deckpad) |
 | Game Presence | Utilities | [YAHUkhannan/decky-game-presence](https://github.com/YAHUkhannan/decky-game-presence) |
 | StripMine | Customization | [Alyenax/StripMine](https://github.com/Alyenax/StripMine) |
 | Shoehorn | Performance | [catvitalio/shoehorn](https://github.com/catvitalio/shoehorn) |
@@ -1201,7 +1201,7 @@ python scripts/build_decky_store.py releases.json out/store
 | DeckyPlex | Controllers | [opstormhq/DeckyPlex](https://github.com/opstormhq/DeckyPlex) |
 | CheevoViewer | Game Libraries | [JDLKMR/Decky-CheevoViewer](https://github.com/JDLKMR/Decky-CheevoViewer) |
 | Satur8 | Customization | [NtrpyDev/satur8](https://github.com/NtrpyDev/satur8) |
-| SteamOS Chromoting | Utilities | [georgesak/SteamOS-Chromoting](https://github.com/georgesak/SteamOS-Chromoting) |
+| SteamOS Chromoting | Utilities | [georgesak/steamos-chromoting](https://github.com/georgesak/steamos-chromoting) |
 | gg.deals | Utilities | [Marshy-Madness/gg-deals](https://github.com/Marshy-Madness/gg-deals) |
 | Deck Stats | Game Libraries | [iwsen/deck-stats](https://github.com/iwsen/deck-stats) |
 | Replay Clips | Performance | [TomZandt/decky-replay-clips](https://github.com/TomZandt/decky-replay-clips) |
@@ -1247,7 +1247,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Keyboard Layout Switcher | Utilities | [dehemka/kls](https://github.com/dehemka/kls) |
 | Master Browser | Utilities | [soullegacyvn-ux/Master-Browser](https://github.com/soullegacyvn-ux/Master-Browser) |
 | DeckScapes | Customization | [mrkingjaydee/DeckScapes](https://github.com/mrkingjaydee/DeckScapes) |
-| DeckLevel | Utilities | [theory0452/MangoHud](https://github.com/theory0452/MangoHud) |
+| DeckLevel | Utilities | [Theory0452/MangoHud](https://github.com/Theory0452/MangoHud) |
 | Linux Auto SR | Frame Generation | [nobrainmonkey/Decky-NNSR](https://github.com/nobrainmonkey/Decky-NNSR) |
 | Domus | Utilities | [cchrkk/decky-domus](https://github.com/cchrkk/decky-domus) |
 | Deck Hotspot | Utilities | [kjames2001/decky-hotspot](https://github.com/kjames2001/decky-hotspot) |
