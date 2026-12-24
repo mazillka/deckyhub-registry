@@ -200,14 +200,6 @@
     "plugin/src/updater.ts:61: // Argument order matches decky's utilities/install_plugin route."
    ]
   },
-  "enzodiloreto/helixsr-decky-plugin-muse": {
-   "method": "decky",
-   "evidence": [
-    "main.py:35: RELEASES_URL = f\"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases?per_page=30\"",
-    "src/index.tsx:71: apiStartPluginUpdate,",
-    "src/index.tsx:977: await bridge.call(\"utilities/install_plugin\", url, \"HelixSR Muse Plugin\", tag, \"\", 2);"
-   ]
-  },
   "evoluketion/decky-compat-loader": {
    "method": "decky",
    "evidence": [
@@ -543,8 +535,8 @@
    "method": "decky",
    "evidence": [
     "main.py:100: RELEASES_API = \"https://api.github.com/repos/ludocky/kumo-decky/releases/latest\"",
-    "src/index.tsx:11: import { checkUpdate, installUpdate, notifyUpdate, UpdateInfo } from \"./update\";",
-    "src/update.ts:19: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", info.url, \"Kumo\", info.latest, false, UPDATE);"
+    "src/index.tsx:11: import { betaChannelOn, checkUpdate, installUpdate, notifyUpdate, setBetaChannelOn, UpdateInfo } from \"./update\";",
+    "src/update.ts:51: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", info.url, \"Kumo\", info.latest, false, UPDATE);"
    ]
   },
   "m4rz3r0/vistazo-decky": {
