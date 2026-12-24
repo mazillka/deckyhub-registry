@@ -483,7 +483,6 @@ python scripts/build_decky_store.py releases.json out/store
 | DeckaTV | Utilities | [jeanbottein/DeckaTV](https://github.com/jeanbottein/DeckaTV) |
 | eGPU-Switch | Performance | [TiPSilva/egpu-switch](https://github.com/TiPSilva/egpu-switch) |
 | TrailerHero | Game Libraries | [LoZazaMastro/TrailerHero](https://github.com/LoZazaMastro/TrailerHero) |
-| HelixSR Muse Plugin | Frame Generation | [enzodiloreto/helixsr-decky-plugin-muse](https://github.com/enzodiloreto/helixsr-decky-plugin-muse) |
 | Now Playing | Game Libraries | [LoZazaMastro/Now-Playing](https://github.com/LoZazaMastro/Now-Playing) |
 | SDC Benchmark | Performance | [Steamdeckchecker/SDC-Benchmark-](https://github.com/Steamdeckchecker/SDC-Benchmark-) |
 | Stormbreaker | Utilities | [FAILINATOR5000/decky-stormbreaker](https://github.com/FAILINATOR5000/decky-stormbreaker) |
@@ -1366,6 +1365,8 @@ python scripts/build_decky_store.py releases.json out/store
 | Shattered Grid | Utilities | [BigHalalChickenProductions/steamgriddb](https://github.com/BigHalalChickenProductions/steamgriddb) |
 | EmuRomm Sync | Game Libraries | [DaFr0n/Romm-emudecky](https://github.com/DaFr0n/Romm-emudecky) |
 | TailRemote | Performance | [gooob5/tailremote-decky](https://github.com/gooob5/tailremote-decky) |
+| Mighty Mouse | Utilities | [SKIMMMILK/MightyMouse](https://github.com/SKIMMMILK/MightyMouse) |
+| PS Chat | Utilities | [deamos/steamos-ps-chat](https://github.com/deamos/steamos-ps-chat) |
 
 ## Where the plugins come from
 

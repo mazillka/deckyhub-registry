@@ -3261,15 +3261,6 @@
       "asset": { "include": ["installer"], "exclude": ["source"] }
     },
     {
-      "id": "helixsr-decky-plugin-muse",
-      "name": "HelixSR Muse Plugin",
-      "description": "Download HelixSR releases, build the network, and install it into compatible games.",
-      "repo": "enzodiloreto/helixsr-decky-plugin-muse",
-      "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["HelixSR Muse Plugin"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "now-playing",
       "name": "Now Playing",
       "description": "A console-style Windows music companion with Spotify, YouTube Music, local playback, SMTC controls and fullscreen visuals.",
@@ -11262,6 +11253,24 @@
       "repo": "gooob5/tailremote-decky",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["TailRemote"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "mightymouse",
+      "name": "Mighty Mouse",
+      "description": "Use Steam's Gaming Mode with only a mouse: clickable row arrows, middle-button drag scrolling, a dock, and an on-screen keyboard that opens on text fields.",
+      "repo": "SKIMMMILK/MightyMouse",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Mighty Mouse"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamos-ps-chat",
+      "name": "PS Chat",
+      "description": "PlayStation text chat, party voice chat and online friends in Gaming Mode. Uses unofficial PSN endpoints; its author advises testing with a secondary account.",
+      "repo": "deamos/steamos-ps-chat",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["PS5 Chat", "PS Chat"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
