@@ -1366,6 +1366,7 @@ python scripts/build_decky_store.py releases.json out/store
 | TailRemote | Performance | [gooob5/tailremote-decky](https://github.com/gooob5/tailremote-decky) |
 | Mighty Mouse | Utilities | [SKIMMMILK/MightyMouse](https://github.com/SKIMMMILK/MightyMouse) |
 | PS Chat | Utilities | [deamos/steamos-ps-chat](https://github.com/deamos/steamos-ps-chat) |
+| Steamcord Plus | Utilities | [K1tsune12/kitsune-steamcord-plus](https://github.com/K1tsune12/kitsune-steamcord-plus) |
 
 ## Where the plugins come from
 
