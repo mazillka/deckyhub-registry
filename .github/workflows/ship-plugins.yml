@@ -37,7 +37,7 @@ jobs:
           # With the time, so a rerun the same day doesn't clash with a closed PR's branch.
           branch="ship-plugins/$(date -u +%Y-%m-%d-%H%M)"
           git switch -c "$branch"
-          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qam "release: plugins $(date -u +%Y-%m-%d)"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "release: plugins $(date -u +%Y-%m-%d)"
           git push -q origin "$branch"
           {
             echo "develop's plugin list (registry/apps.json and the README's Repositories table), without develop's other changes: $(cat "$RUNNER_TEMP/summary.txt")."

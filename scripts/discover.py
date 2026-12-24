@@ -296,12 +296,20 @@ def taken_names(apps: list[dict]) -> set[str]:
     return {name.casefold() for app in apps for name in app["detect"]["names"]} | {"deckyhub"}
 
 
+def usable(items: list[dict]) -> list[dict]:
+    """The records with an owner/name repo and a text (or missing) plugin name: catalogs and searches carry other apps'
+    plugin.json files too, and one of another shape must not stop the run."""
+    return [item for item in items
+            if isinstance(item.get("repo"), str) and re.fullmatch(r"[\w.-]+/[\w.-]+", item["repo"])
+            and isinstance(item.get("plugin") or {}, dict) and isinstance((item.get("plugin") or {}).get("name") or "", str)]
+
+
 def same_name(items: list[dict], apps: list[dict]) -> list[dict]:
     """Unlisted repos whose plugin name an entry already has, one record per repo. candidates() drops
     them; the active forks among them are reported for a person to decide (same-name-plugins skill)."""
     listed = {app["repo"].casefold() for app in apps}
     names = taken_names(apps)
-    return list({item["repo"].casefold(): item for item in items
+    return list({item["repo"].casefold(): item for item in usable(items)
                  if item["repo"].casefold() not in listed
                  and ((item.get("plugin") or {}).get("name") or "").strip().casefold() in names}.values())
 
@@ -311,9 +319,7 @@ def candidates(explorer: list[dict], apps: list[dict], now: datetime, ignored: s
     listed = {app["repo"].casefold() for app in apps} | ignored
     names = taken_names(apps)
     by_repo = {}
-    for item in explorer:
-        if not isinstance(item.get("repo"), str) or not item["repo"]:
-            continue
+    for item in usable(explorer):
         name = ((item.get("plugin") or {}).get("name") or "").strip()
         release = item.get("latest_release")
         published = None

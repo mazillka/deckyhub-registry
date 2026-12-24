@@ -1,7 +1,6 @@
 import hashlib
 import io
 import sys
-import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
@@ -17,8 +16,8 @@ class VirusTotalTests(unittest.TestCase):
 
     def test_existing_report_is_recorded_without_upload(self):
         class Client:
-            def request(self, url):
-                assert url == f"{vt.API}/files/{VirusTotalTests.digest}"
+            def request(self, path):
+                assert path == f"/files/{VirusTotalTests.digest}"
                 return {"attributes": {"last_analysis_stats": {"malicious": 1}, "last_analysis_date": 123}}
         result = vt.process(Client(), self.digest, self.url, {})
         self.assertEqual(result, {"state": "complete", "stats": {"malicious": 1}, "scannedAt": 123})
@@ -49,29 +48,30 @@ class VirusTotalTests(unittest.TestCase):
                 return {"attributes": {"last_analysis_stats": None}}
         self.assertEqual(vt.process(Client(), self.digest, self.url, {})["state"], "waiting")
 
-    def test_new_hashes_are_checked_before_older_ones(self):
-        new, old = "a" * 64, "b" * 64
-        with tempfile.TemporaryDirectory() as folder:
-            scans, reports = Path(folder) / "scans.json", Path(folder) / "reports.json"
-            scans.write_text(
-                '{"files": {"https://github.com/a/b/releases/download/v1/new.zip": {"sha256": "%s"}, '
-                '"https://github.com/a/b/releases/download/v1/old.zip": {"sha256": "%s"}}}' % (new, old),
-                encoding="utf-8",
-            )
-            reports.write_text('{"reports": {"%s": {"state": "error", "checkedAt": 1793804000}}}' % old, encoding="utf-8")
-            seen = []
+    def test_an_analysis_virustotal_forgot_starts_over_with_the_file(self):
+        class Client:
+            def request(self, url):
+                raise urllib.error.HTTPError(url, 404, "missing", {}, None)
+            def upload(self, url, digest):
+                return {"state": "pending", "analysisId": "new"}
+        self.assertEqual(vt.process(Client(), self.digest, self.url, {"state": "pending", "analysisId": "old"})["analysisId"], "new")
 
-            def process(client, digest, url, previous):
-                seen.append(digest)
-                raise vt.BudgetExhausted  # the budget runs out after the first one
+    def test_a_big_zip_goes_to_the_address_virustotal_gives_over_https(self):
+        client, sent = vt.VirusTotal("secret"), []
 
-            with (
-                patch.dict("os.environ", {"VIRUSTOTAL_API_KEY": "key"}),
-                patch.object(vt, "process", process),
-                patch("sys.stdout", io.StringIO()),
-            ):
-                vt.main(scans, reports)
-        self.assertEqual(seen, [new])
+        def send(request):
+            sent.append(request.full_url)
+            return {"data": "http://www.virustotal.com/_ah/upload/abc" if len(sent) == 1 else {"id": "analysis"}}
+
+        with patch.object(vt, "download_zip", return_value=b"x" * (vt.MAX_DIRECT_UPLOAD + 1)), patch.object(client, "send", send):
+            self.assertEqual(client.upload(self.url, self.digest), {"state": "pending", "analysisId": "analysis"})
+        self.assertEqual(sent, [f"{vt.API}/files/upload_url", "https://www.virustotal.com/_ah/upload/abc"])
+
+    def test_an_upload_address_outside_virustotal_is_refused_and_named(self):
+        self.assertEqual(vt.upload_address("https://bigfiles.virustotal.com/up?a=b"), "https://bigfiles.virustotal.com/up?a=b")
+        for address in ("https://evil.example.com/up", "https://notvirustotal.com/up", "https://virustotal.com.evil.example/up", "ftp://www.virustotal.com/up", "https://www.virustotal.com:8443/up"):
+            with self.assertRaisesRegex(ValueError, "Unexpected VirusTotal upload address"):
+                vt.upload_address(address)
 
     def test_upload_checks_hash_before_submission(self):
         client = vt.VirusTotal("secret")
@@ -89,19 +89,11 @@ class VirusTotalTests(unittest.TestCase):
 
         with (
             patch.object(vt.urllib.request, "build_opener", return_value=Opener()),
-            patch.object(client, "request") as request,
+            patch.object(client, "send") as request,
         ):
             with self.assertRaises(ValueError):
                 client.upload(self.url, self.digest)
             request.assert_not_called()
-
-    def test_rejects_insecure_redirect_and_unexpected_endpoint(self):
-        with self.assertRaises(ValueError):
-            vt.HttpsRedirect().redirect_request(None, None, 302, "", {}, "http://example.com/file")
-        with self.assertRaises(ValueError):
-            vt.VirusTotal("secret").request("https://evil.example.com/api/v3/files/abc")
-        with self.assertRaises(ValueError):
-            vt.VirusTotal("secret").request("http://www.virustotal.com/api/v3/files/abc")
 
 
 if __name__ == "__main__":

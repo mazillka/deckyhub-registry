@@ -31,7 +31,7 @@ def with_section(readme: str, section: str) -> str:
 
 
 def show(ref: str, path: str) -> str:
-    return subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, text=True, check=True).stdout
+    return subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, encoding="utf-8", check=True).stdout
 
 
 def main() -> int:
@@ -40,8 +40,8 @@ def main() -> int:
     apps, readme = show(ref, REGISTRY.relative_to(root).as_posix()), show(ref, README.relative_to(root).as_posix())
     before = {app["id"] for app in load_registry_apps(REGISTRY)}
     after = {app["id"] for app in json.loads(apps)["apps"]}
-    REGISTRY.write_text(apps, encoding="utf-8")
-    README.write_text(with_section(README.read_text(encoding="utf-8"), repositories_section(readme)), encoding="utf-8")
+    REGISTRY.write_text(apps, encoding="utf-8", newline="\n")
+    README.write_text(with_section(README.read_text(encoding="utf-8"), repositories_section(readme)), encoding="utf-8", newline="\n")
     if after != before:
         print(f"{len(after - before)} added, {len(before - after)} removed, {len(after)} plugins")
     return 0

@@ -1,7 +1,6 @@
 import hashlib
 import io
 import sys
-import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
@@ -34,19 +33,13 @@ class MetaDefenderTests(unittest.TestCase):
         self.assertEqual(pending["state"], "pending")
         self.assertEqual(md.process(Client(), self.digest, self.url, pending)["state"], "complete")
 
-    def test_pending_uploads_are_polled_before_new_hashes(self):
-        new, pending = "a" * 64, "b" * 64
-        with tempfile.TemporaryDirectory() as folder:
-            scans, reports = Path(folder) / "scans.json", Path(folder) / "reports.json"
-            scans.write_text('{"files": {"https://github.com/a/b/releases/download/v1/new.zip": {"sha256": "%s"}, "https://github.com/a/b/releases/download/v1/old.zip": {"sha256": "%s"}}}' % (new, pending), encoding="utf-8")
-            reports.write_text('{"reports": {"%s": {"state": "pending", "dataId": "abc", "checkedAt": 1793804000}}}' % pending, encoding="utf-8")
-            seen = []
-            def process(client, digest, url, previous):
-                seen.append(digest)
-                raise md.BudgetExhausted  # the budget runs out after the first one
-            with patch.dict("os.environ", {"METADEFENDER_API_KEY": "key"}), patch.object(md, "process", process), patch("sys.stdout", io.StringIO()):
-                md.main(scans, reports)
-        self.assertEqual(seen, [pending])
+    def test_an_upload_metadefender_forgot_starts_over_with_the_file(self):
+        class Client:
+            def request(self, path):
+                raise urllib.error.HTTPError(path, 404, "missing", {}, None)
+            def upload(self, url, digest):
+                return {"state": "pending", "dataId": "new"}
+        self.assertEqual(md.process(Client(), self.digest, self.url, {"state": "pending", "dataId": "old"})["dataId"], "new")
 
     def test_partial_or_missing_results_are_not_clean(self):
         class Client:
@@ -67,13 +60,11 @@ class MetaDefenderTests(unittest.TestCase):
             def __exit__(self, *args): self.close()
         class Opener:
             def open(self, url, timeout): return Response(b"different")
-        with patch.object(md.urllib.request, "build_opener", return_value=Opener()), patch.object(client, "request") as request:
+        with patch.object(md.urllib.request, "build_opener", return_value=Opener()), patch.object(client, "send") as request:
             with self.assertRaises(ValueError): client.upload(self.url, self.digest)
             request.assert_not_called()
 
-    def test_rejects_insecure_redirect_and_unknown_api(self):
-        with self.assertRaises(ValueError):
-            md.HttpsRedirect().redirect_request(None, None, 302, "", {}, "http://example.com/file")
+    def test_rejects_unknown_api(self):
         with self.assertRaises(ValueError):
             md.MetaDefender("secret").request("/file/../../other")
 

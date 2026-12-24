@@ -8,6 +8,8 @@ on:
     paths:
       - ".github/workflows/virustotal-scan.yml"
       - "scripts/virustotal_scan.py"
+      - "scripts/external_scan.py"
+      - "scripts/published.py"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +23,7 @@ jobs:
   scan:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Update VirusTotal reports
@@ -32,14 +34,13 @@ jobs:
             echo "::notice::Set the registry VIRUSTOTAL_API_KEY secret to enable public ZIP submissions."
             exit 0
           fi
-          git fetch --depth 1 origin virus-scans
-          git show FETCH_HEAD:scans.json > "$RUNNER_TEMP/scans.json"
-          if git fetch --depth 1 origin virustotal-reports; then
-            git show FETCH_HEAD:reports.json > "$RUNNER_TEMP/reports.json"
-            git branch virustotal-reports FETCH_HEAD
-          fi
+          python3 scripts/published.py virus-scans "$RUNNER_TEMP" scans.json
+          python3 scripts/published.py virustotal-reports "$RUNNER_TEMP" reports.json
+          [ ! -f "$RUNNER_TEMP/reports.json" ] || git branch virustotal-reports FETCH_HEAD
           python3 scripts/virustotal_scan.py "$RUNNER_TEMP/scans.json" "$RUNNER_TEMP/reports.json"
+      # Also after a scan that stopped early (the service refused the key): what it learned before is kept.
       - name: Publish reports
+        if: ${{ !cancelled() }}
         run: |
           [ -f "$RUNNER_TEMP/reports.json" ] || exit 0
           if git show-ref --verify --quiet refs/heads/virustotal-reports; then
