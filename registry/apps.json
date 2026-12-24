@@ -2581,7 +2581,7 @@
       "id": "airdeck",
       "name": "AirDeck",
       "description": "Control music playing from your phone over Bluetooth on Steam Deck.",
-      "repo": "matthieupoupin3704-alt/AirDeck",
+      "repo": "chebmann/AirDeck",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["AirDeck"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -3552,7 +3552,7 @@
       "id": "armada-installer",
       "name": "Armada Installer",
       "description": "Decky plugin for installing Armada onto the internal disk from the SD-card installer environment",
-      "repo": "mydanyi/armada-installer",
+      "repo": "mydanyi/Armada-Installer-Decky",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Armada Installer"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -5411,7 +5411,7 @@
       "id": "deck-animations",
       "name": "Deck Animations",
       "description": "Boot, suspend and screensaver videos in one place: steamdeckrepo.com, GIPHY, generated classics and your own files, with rotation...",
-      "repo": "K1tsune12/deck-animations",
+      "repo": "K1tsune12/decky-animations",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Deck Animations", "Decky Animations"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -5962,7 +5962,7 @@
       "id": "decky-xbox-wireless",
       "name": "Xbox Wireless",
       "description": "Pair and monitor Xbox wireless controllers using the xone driver: connected devices, battery levels, pairing and guide-button LED.",
-      "repo": "humzakh/Decky-Xbox-Wireless",
+      "repo": "HK-Decky-Plugins/Xbox-Wireless",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Xbox Wireless"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -8386,7 +8386,7 @@
       "id": "kytyps5-native-beta",
       "name": "KytyPS5-Native",
       "description": "PS5 games natively on the BC-250/PS5 under Linux",
-      "repo": "dmorazasanchez/KytyPS5-Native-beta",
+      "repo": "dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["KytyPS5-Native"] },
       "asset": { "include": ["native"], "exclude": ["source"] }
@@ -8864,7 +8864,7 @@
       "id": "steamdeck-plugins",
       "name": "DeckPiP",
       "description": "Picture-in-Picture of arbitrary Linux GUI applications over a running game in Gaming Mode.",
-      "repo": "NelleYn/Steamdeck-Plugins",
+      "repo": "NelleYn/deck-pip",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckPiP"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
