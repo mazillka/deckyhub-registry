@@ -61,7 +61,7 @@
         "deprecatedUrl": { "type": "string", "description": "Where that can be read." },
         "replacedBy": { "type": "string", "description": "owner/name of the repository named as the replacement, when one is." },
         "rust": { "const": true, "description": "The repo ships Rust code; written only when true." },
-        "formerRepos": { "type": "array", "items": { "type": "string" }, "description": "Old owner/name addresses, lowercase, that release ZIPs declare and GitHub takes to this repository; written only when there are some." },
+        "formerRepos": { "type": "array", "items": { "type": "string" }, "description": "Old owner/name addresses, lowercase, that GitHub takes to this repository and that release ZIPs declare or the registry listed before; written only when there are some." },
         "warnings": { "$ref": "#/$defs/warnings" },
         "prereleaseWarnings": { "$ref": "#/$defs/warnings" }
       }

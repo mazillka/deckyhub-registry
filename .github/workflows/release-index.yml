@@ -72,6 +72,12 @@ jobs:
           git fetch -q --depth 1 origin store-lists
           mkdir -p "$RUNNER_TEMP/store"
           for file in plugins.json testing.json; do git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/store/$file"; done
+      # The checkout has one commit. A renamed plugin's old address is only in the history of registry/apps.json
+      # (formerRepos in build_release_index.py); the branch's whole history is about 2 MB.
+      - if: steps.same.outputs.copied != 'true'
+        run: git fetch -q --unshallow --no-tags origin "$MATRIX_BRANCH"
+        env:
+          MATRIX_BRANCH: ${{ matrix.branch }}
       - if: steps.same.outputs.copied != 'true'
         run: python3 scripts/build_release_index.py "$RUNNER_TEMP/index" "$RUNNER_TEMP/old/stats.json" "$RUNNER_TEMP/old/downloads-history.json"
         env:

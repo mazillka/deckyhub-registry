@@ -1,12 +1,14 @@
 import sys
 import json
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, keep_unread_stats, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
 from build_release_index import add_downloads_week, download_history
-from build_release_index import declared_repositories, former_repos
+from build_release_index import declared_repositories, former_repos, listed_before
 from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
 from validate import REGISTRY, load_registry_apps
 from validate import rest_shape  # noqa: E402
@@ -328,20 +330,59 @@ class FormerRepos(unittest.TestCase):
         zips = iter([({}, {"repository": "https://github.com/Old/Repo"}), ({}, {"repository": "github:new/repo"})])
         self.assertEqual(declared_repositories(entry(), releases, lambda asset: next(zips)), {"old/repo", "new/repo"})
 
-    def test_a_declared_address_counts_only_when_github_takes_it_to_the_listed_repo(self):
-        current = {"o/a": "o/a", "old/a": "o/a", "other/a": "other/a", "listed/b": "o/a"}
-        declared = {"o/a": {"o/a", "old/a", "other/a", "gone/a", "listed/b"}, "listed/b": set()}
-        self.assertEqual(former_repos(declared, {}, lambda repos: current), {"o/a": ["old/a"]})
+    def test_an_old_address_counts_only_when_github_takes_it_to_the_listed_repo(self):
+        now = {"o/a": "o/a", "listed/b": "listed/b"}
+        current = {"zip/a": "o/a", "before/a": "o/a", "other/a": "other/a", "listed/b": "o/a"}
+        declared = {"o/a": {"o/a", "zip/a", "other/a", "gone/a", "listed/b"}, "listed/b": set()}
+        # other/a: an entry deliberately switched to another project doesn't get the old one's address.
+        before = {"o/a", "before/a", "other/a", "gone/a", "listed/b"}
+        self.assertEqual(former_repos(declared, now, before, {}, lookup=lambda repos: current), {"o/a": ["before/a", "zip/a"]})
+
+    def test_only_unlisted_addresses_are_looked_up(self):
+        asked = []
+        former_repos({"o/a": {"o/a", "zip/a"}}, {"o/a": "o/a"}, {"o/a", "listed/unread", "before/a"}, {"o/a": {"formerRepos": ["kept/a"]}},
+                     {"o/a", "listed/unread"}, lambda repos: asked.extend(repos) or {})
+        self.assertEqual(asked, ["before/a", "kept/a", "zip/a"])
 
     def test_it_also_counts_when_the_listed_address_is_the_old_one(self):
-        current = {"o/a": "moved/a", "moved/a": "moved/a"}
-        self.assertEqual(former_repos({"o/a": {"moved/a"}}, {}, lambda repos: current), {"o/a": ["moved/a"]})
+        self.assertEqual(former_repos({"o/a": {"moved/a"}}, {"o/a": "moved/a"}, {"before/a"}, {}, lookup=lambda repos: {"moved/a": "moved/a", "before/a": "moved/a"}),
+                         {"o/a": ["before/a", "moved/a"]})
 
-    def test_an_address_found_before_is_kept_when_github_or_the_zip_no_longer_says_it(self):
+    def test_an_address_found_before_is_kept_when_github_doesnt_answer_for_it(self):
         old = {"o/a": {"formerRepos": ["old/a", "listed/b"]}}
         def down(repos):
             raise OSError("rate limit")
-        self.assertEqual(former_repos({"o/a": {"older/a"}, "listed/b": set()}, old, down), {"o/a": ["old/a"]})
+        now = {"o/a": "o/a", "listed/b": "listed/b"}
+        self.assertEqual(former_repos({"o/a": {"older/a"}, "listed/b": set()}, now, set(), old, lookup=down), {"o/a": ["old/a"]})
+        self.assertEqual(former_repos({"o/a": set(), "listed/b": set()}, now, set(), old, lookup=lambda repos: {}), {"o/a": ["old/a"]})
+
+    def test_an_address_found_before_is_dropped_once_it_is_another_repository(self):
+        old = {"o/a": {"formerRepos": ["old/a"]}}
+        self.assertEqual(former_repos({"o/a": set()}, {"o/a": "o/a"}, {"old/a"}, old, lookup=lambda repos: {"old/a": "old/a"}), {})
+
+    def test_addresses_found_before_follow_an_entry_to_its_new_address(self):
+        old = {"o/a": {"formerRepos": ["older/a"]}}
+        self.assertEqual(former_repos({"new/a": set()}, {"new/a": "new/a"}, {"o/a", "new/a"}, old, lookup=lambda repos: {name: "new/a" for name in repos}),
+                         {"new/a": ["o/a", "older/a"]})
+
+    def test_the_git_history_remembers_every_address_apps_json_listed(self):
+        text = REGISTRY.read_text(encoding="utf-8")
+        listed = {app["repo"].casefold() for app in load_registry_apps(REGISTRY)}
+        first = load_registry_apps(REGISTRY)[0]["repo"]
+        with tempfile.TemporaryDirectory() as folder:
+            registry = Path(folder) / "apps.json"
+            git = lambda *args: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", *args], cwd=folder, check=True, capture_output=True)  # noqa: E731
+            git("init", "-q")
+            for repo in ("Old/Address", first):
+                registry.write_text(text.replace(json.dumps(first), json.dumps(repo)), encoding="utf-8")
+                git("add", "apps.json")
+                git("commit", "-qm", repo)
+            self.assertEqual(listed_before(registry), listed | {"old/address"})
+
+    def test_the_workflow_fetches_the_whole_history_before_it_builds(self):
+        # A shallow checkout has no history: a renamed entry's old address would be lost without an error.
+        workflow = (REGISTRY.parents[1] / ".github/workflows/release-index.yml").read_text(encoding="utf-8")
+        self.assertIn("--unshallow", workflow[:workflow.index("run: python3 scripts/build_release_index.py")])
 
 
 if __name__ == "__main__":
