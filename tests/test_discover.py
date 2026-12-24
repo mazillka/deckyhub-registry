@@ -170,6 +170,12 @@ class DiscoverTests(unittest.TestCase):
         found = candidates([no_repo, wrong_type, item("o/good", "Good")], LISTED, NOW)
         self.assertEqual([entry["repo"] for entry in found], ["o/good"])
 
+    def test_a_record_of_another_shape_does_not_stop_the_run(self):
+        good = item("a/good", "Good")
+        bad = [{"repo": None}, {"repo": "no-slash"}, {**item("a/b", "x"), "plugin": {"name": {"en": "Other app"}}}, {**item("a/c", "x"), "plugin": "text"}]
+        self.assertEqual(candidates([*bad, good], [], datetime(2026, 10, 2, tzinfo=timezone.utc)), [good])
+        self.assertEqual(discover.same_name([*bad, good], [{"repo": "z/z", "detect": {"names": ["good"]}}]), [good])
+
     def test_extended_items_take_the_main_repo_and_store_details(self):
         storefront = {"plugins": {
             "a": {"name": "A", "versions": [{"repository": "o/a"}, {"repository": "o/a"}, {"repository": "fork/a"}]},

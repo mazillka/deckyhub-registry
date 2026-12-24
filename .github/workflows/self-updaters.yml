@@ -49,7 +49,7 @@ jobs:
           branch="self-updaters/$(date -u +%Y-%m-%d-%H%M)"
           git switch -c "$branch"
           git add registry/self-updaters.json
-          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qm "chore: update the self-updater marks"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "chore: update the self-updater marks"
           git push -q origin "$branch"
           {
             echo "What \`scripts/scan_self_updaters.py\` found since the last run. The detector reads source from each default branch and can be wrong both ways."

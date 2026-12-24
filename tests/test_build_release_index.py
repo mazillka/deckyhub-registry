@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
+from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, keep_unread_stats, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
 from build_release_index import add_downloads_week, download_history
 from build_release_index import declared_repositories, former_repos
 from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
@@ -276,6 +276,11 @@ class BuildReleaseIndexTests(unittest.TestCase):
         stats = {"o/a": {"downloads": 1}, "o/b": {"downloads": 2}, "o/new": {"downloads": 3}}
         keep_old_warnings(stats, {"o/a": {"warnings": ["blocked"], "prereleaseWarnings": ["obfuscated"], "downloads": 0}, "o/b": {"warnings": "odd"}, "o/gone": {"warnings": ["blocked"]}})
         self.assertEqual(stats, {"o/a": {"downloads": 1, "warnings": ["blocked"], "prereleaseWarnings": ["obfuscated"]}, "o/b": {"downloads": 2}, "o/new": {"downloads": 3}})
+
+    def test_a_listed_repo_github_did_not_answer_for_keeps_its_published_entry(self):
+        stats, old = {"o/a": {"downloads": 1}}, {"o/a": {"downloads": 0}, "o/b": {"root": True, "warnings": ["blocked"]}, "o/unlisted": {"root": True}}
+        keep_unread_stats(stats, old, {"o/a", "o/b", "o/new"})
+        self.assertEqual(stats, {"o/a": {"downloads": 1}, "o/b": {"root": True, "warnings": ["blocked"]}})
 
     def test_graphql_releases_take_the_rest_shape(self):
         node = {"tagName": "v1", "name": "One", "isDraft": False, "isPrerelease": True, "publishedAt": "2026-01-01T00:00:00Z", "url": "u", "description": "notes",

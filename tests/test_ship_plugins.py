@@ -1,9 +1,10 @@
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from ship_plugins import repositories_section, with_section  # noqa: E402
+from ship_plugins import repositories_section, show, with_section  # noqa: E402
 from validate import README  # noqa: E402
 
 MAIN = "# Registry\n\nIntro.\n\n## Repositories\n\n| Tool | Category | Repository |\n| --- | --- | --- |\n| A | X | [o/a](https://github.com/o/a) |\n\n## Branches\n\nmain's own text.\n"
@@ -21,6 +22,12 @@ class ShipPluginsTests(unittest.TestCase):
 
     def test_a_last_section_runs_to_the_end(self):
         self.assertEqual(repositories_section("x\n## Repositories\n\n| t |\n"), "## Repositories\n\n| t |\n")
+
+    def test_files_from_git_are_read_as_utf8_whatever_the_computers_language(self):
+        done = mock.Mock(stdout="")
+        with mock.patch("ship_plugins.subprocess.run", return_value=done) as run:
+            show("origin/develop", "README.md")
+        self.assertEqual(run.call_args.kwargs["encoding"], "utf-8")
 
     def test_the_real_readme_has_the_section(self):
         section = repositories_section(README.read_text(encoding="utf-8"))

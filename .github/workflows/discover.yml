@@ -47,7 +47,7 @@ jobs:
           # With the time, so a rerun the same day doesn't clash with a closed PR's branch.
           branch="discover/$(date -u +%Y-%m-%d-%H%M)"
           git switch -c "$branch"
-          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qam "feat: add plugins found by community catalogs"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "feat: add plugins found by community catalogs"
           git push -q origin "$branch"
           {
             echo "Plugins found by [Decky Plugins Explorer](https://github.com/SafetZahirovic/decky-plugins-explorer), [Decky Extended Plugins](https://decky-extended-plugins.beallio.com/), our own GitHub search, and Reddit's r/deckyloader when approved API credentials are configured, that pass \`validate.py\`'s checks and have an installable release. Opened by the discover workflow, which never merges."

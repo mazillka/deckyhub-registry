@@ -48,6 +48,12 @@ class DependencyAuditTests(unittest.TestCase):
         self.assertEqual(result["packages"], [])
         self.assertTrue(any("metadata" in i for i in result["issues"]))
 
+    def test_a_package_json_that_is_not_an_object_is_an_issue_not_a_crash(self):
+        path = self.archive({"p/node_modules/x/package.json": "[]"})
+        result = audit_deps.audit_dependencies(path, lambda queries: {"results": []})
+        self.assertEqual(result["result"], "incomplete")
+        self.assertIn("Some installed package metadata could not be read or identified.", result["issues"])
+
     def test_query_failure_and_pagination_are_incomplete(self):
         path = self.archive({"node_modules/foo/package.json": '{"name":"foo","version":"1.2.3"}'})
         def failure(_):
