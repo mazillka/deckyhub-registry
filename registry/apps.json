@@ -549,7 +549,7 @@
       "id": "decky-controller",
       "name": "Decky Controller",
       "description": "Uses the Steam Deck as a USB controller for another PC.",
-      "repo": "flexlug/decky-controller",
+      "repo": "Flexlug/decky-controller",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Decky Controller"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -2581,7 +2581,7 @@
       "id": "airdeck",
       "name": "AirDeck",
       "description": "Control music playing from your phone over Bluetooth on Steam Deck.",
-      "repo": "matthieupoupin3704-alt/AirDeck",
+      "repo": "chebmann/AirDeck",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["AirDeck"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -2608,7 +2608,7 @@
       "id": "deckpad",
       "name": "DeckPad",
       "description": "Use your Steam Deck as a Bluetooth game controller for a PC, phone, or tablet.",
-      "repo": "thedavidweng/DeckPad",
+      "repo": "thedavidweng/deckpad",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["DeckPad"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -3552,7 +3552,7 @@
       "id": "armada-installer",
       "name": "Armada Installer",
       "description": "Decky plugin for installing Armada onto the internal disk from the SD-card installer environment",
-      "repo": "mydanyi/armada-installer",
+      "repo": "mydanyi/Armada-Installer-Decky",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Armada Installer"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -5411,7 +5411,7 @@
       "id": "deck-animations",
       "name": "Deck Animations",
       "description": "Boot, suspend and screensaver videos in one place: steamdeckrepo.com, GIPHY, generated classics and your own files, with rotation...",
-      "repo": "K1tsune12/deck-animations",
+      "repo": "K1tsune12/decky-animations",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Deck Animations", "Decky Animations"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -5962,7 +5962,7 @@
       "id": "decky-xbox-wireless",
       "name": "Xbox Wireless",
       "description": "Pair and monitor Xbox wireless controllers using the xone driver: connected devices, battery levels, pairing and guide-button LED.",
-      "repo": "humzakh/Decky-Xbox-Wireless",
+      "repo": "HK-Decky-Plugins/Xbox-Wireless",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Xbox Wireless"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -8386,7 +8386,7 @@
       "id": "kytyps5-native-beta",
       "name": "KytyPS5-Native",
       "description": "PS5 games natively on the BC-250/PS5 under Linux",
-      "repo": "dmorazasanchez/KytyPS5-Native-beta",
+      "repo": "dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["KytyPS5-Native"] },
       "asset": { "include": ["native"], "exclude": ["source"] }
@@ -8864,7 +8864,7 @@
       "id": "steamdeck-plugins",
       "name": "DeckPiP",
       "description": "Picture-in-Picture of arbitrary Linux GUI applications over a running game in Gaming Mode.",
-      "repo": "NelleYn/Steamdeck-Plugins",
+      "repo": "NelleYn/deck-pip",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckPiP"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -9782,7 +9782,7 @@
       "id": "steamos-chromoting",
       "name": "SteamOS Chromoting",
       "description": "Control your device from another one with Chrome Remote Desktop, in Gaming Mode and Desktop Mode, without root.",
-      "repo": "georgesak/SteamOS-Chromoting",
+      "repo": "georgesak/steamos-chromoting",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SteamOS Chromoting"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -10196,7 +10196,7 @@
       "id": "decklevel",
       "name": "DeckLevel",
       "description": "A motion-sickness horizon drawn over every game, driven by the device's motion sensors.",
-      "repo": "theory0452/MangoHud",
+      "repo": "Theory0452/MangoHud",
       "releaseTagInclude": "decklevel-v",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckLevel"] },
