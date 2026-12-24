@@ -83,7 +83,10 @@ def body(old: dict, new: dict, names: dict[str, str], generated: str) -> tuple[s
 
 
 def main() -> int:
-    old, new = (json.loads(Path(path).read_text(encoding="utf-8")) for path in sys.argv[1:3])
+    old_file, new_file = map(Path, sys.argv[1:3])
+    # The first run has no earlier stats.json.
+    old = json.loads(old_file.read_text(encoding="utf-8")) if old_file.exists() else {}
+    new = json.loads(new_file.read_text(encoding="utf-8"))
     names = {app["repo"].casefold(): app["name"] for app in load_registry_apps(REGISTRY)}
     action, text = body(old.get("plugins", {}), new.get("plugins", {}), names, new.get("generatedAt", "?"))
     Path(sys.argv[3]).write_text(text, encoding="utf-8")

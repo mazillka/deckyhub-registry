@@ -549,7 +549,7 @@
       "id": "decky-controller",
       "name": "Decky Controller",
       "description": "Uses the Steam Deck as a USB controller for another PC.",
-      "repo": "flexlug/decky-controller",
+      "repo": "Flexlug/decky-controller",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Decky Controller"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -2581,7 +2581,7 @@
       "id": "airdeck",
       "name": "AirDeck",
       "description": "Control music playing from your phone over Bluetooth on Steam Deck.",
-      "repo": "matthieupoupin3704-alt/AirDeck",
+      "repo": "chebmann/AirDeck",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["AirDeck"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -2608,7 +2608,7 @@
       "id": "deckpad",
       "name": "DeckPad",
       "description": "Use your Steam Deck as a Bluetooth game controller for a PC, phone, or tablet.",
-      "repo": "thedavidweng/DeckPad",
+      "repo": "thedavidweng/deckpad",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["DeckPad"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -3261,15 +3261,6 @@
       "asset": { "include": ["installer"], "exclude": ["source"] }
     },
     {
-      "id": "helixsr-decky-plugin-muse",
-      "name": "HelixSR Muse Plugin",
-      "description": "Download HelixSR releases, build the network, and install it into compatible games.",
-      "repo": "enzodiloreto/helixsr-decky-plugin-muse",
-      "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["HelixSR Muse Plugin"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "now-playing",
       "name": "Now Playing",
       "description": "A console-style Windows music companion with Spotify, YouTube Music, local playback, SMTC controls and fullscreen visuals.",
@@ -3561,7 +3552,7 @@
       "id": "armada-installer",
       "name": "Armada Installer",
       "description": "Decky plugin for installing Armada onto the internal disk from the SD-card installer environment",
-      "repo": "mydanyi/armada-installer",
+      "repo": "mydanyi/Armada-Installer-Decky",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Armada Installer"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -5420,7 +5411,7 @@
       "id": "deck-animations",
       "name": "Deck Animations",
       "description": "Boot, suspend and screensaver videos in one place: steamdeckrepo.com, GIPHY, generated classics and your own files, with rotation...",
-      "repo": "K1tsune12/deck-animations",
+      "repo": "K1tsune12/decky-animations",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Deck Animations", "Decky Animations"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -5971,7 +5962,7 @@
       "id": "decky-xbox-wireless",
       "name": "Xbox Wireless",
       "description": "Pair and monitor Xbox wireless controllers using the xone driver: connected devices, battery levels, pairing and guide-button LED.",
-      "repo": "humzakh/Decky-Xbox-Wireless",
+      "repo": "HK-Decky-Plugins/Xbox-Wireless",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Xbox Wireless"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -6263,15 +6254,6 @@
       "repo": "Pochowan/decky-autohdr",
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["AutoHDR Gamescope"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "decky-projetos",
-      "name": "SaveBackupSD",
-      "description": "Lista seus jogos instalados, faz backup dos saves para o microSD e restaura quando precisar.",
-      "repo": "hayahsc3/decky-projetos",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["SaveBackupSD"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
@@ -7458,7 +7440,7 @@
       "id": "jdlkmr-decky-window-switcher",
       "name": "Window Switcher",
       "description": "A fork of Window Switcher: bind L4, L5, R4 and R5 to focus a window or cycle between open windows, on the Steam Deck and the Steam Controller.",
-      "repo": "JDLKMR/decky-window-switcher",
+      "repo": "JDLKMR/Decky-Window-Switcher",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Window Switcher"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -8395,7 +8377,7 @@
       "id": "kytyps5-native-beta",
       "name": "KytyPS5-Native",
       "description": "PS5 games natively on the BC-250/PS5 under Linux",
-      "repo": "dmorazasanchez/KytyPS5-Native-beta",
+      "repo": "dmorazasanchez/KytyPS5-Native---BC-250-HelixSR-",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["KytyPS5-Native"] },
       "asset": { "include": ["native"], "exclude": ["source"] }
@@ -8873,7 +8855,7 @@
       "id": "steamdeck-plugins",
       "name": "DeckPiP",
       "description": "Picture-in-Picture of arbitrary Linux GUI applications over a running game in Gaming Mode.",
-      "repo": "NelleYn/Steamdeck-Plugins",
+      "repo": "NelleYn/deck-pip",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckPiP"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -9791,7 +9773,7 @@
       "id": "steamos-chromoting",
       "name": "SteamOS Chromoting",
       "description": "Control your device from another one with Chrome Remote Desktop, in Gaming Mode and Desktop Mode, without root.",
-      "repo": "georgesak/SteamOS-Chromoting",
+      "repo": "georgesak/steamos-chromoting",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SteamOS Chromoting"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
@@ -10205,7 +10187,7 @@
       "id": "decklevel",
       "name": "DeckLevel",
       "description": "A motion-sickness horizon drawn over every game, driven by the device's motion sensors.",
-      "repo": "theory0452/MangoHud",
+      "repo": "Theory0452/MangoHud",
       "releaseTagInclude": "decklevel-v",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["DeckLevel"] },
@@ -11262,6 +11244,24 @@
       "repo": "gooob5/tailremote-decky",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["TailRemote"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "mightymouse",
+      "name": "Mighty Mouse",
+      "description": "Use Steam's Gaming Mode with only a mouse: clickable row arrows, middle-button drag scrolling, a dock, and an on-screen keyboard that opens on text fields.",
+      "repo": "SKIMMMILK/MightyMouse",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Mighty Mouse"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamos-ps-chat",
+      "name": "PS Chat",
+      "description": "PlayStation text chat, party voice chat and online friends in Gaming Mode. Uses unofficial PSN endpoints; its author advises testing with a secondary account.",
+      "repo": "deamos/steamos-ps-chat",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["PS5 Chat", "PS Chat"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {

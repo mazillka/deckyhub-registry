@@ -103,6 +103,8 @@ def _package(zf, info):
         if len(relative) not in (1, 2) or (len(relative) == 2 and not relative[0].startswith("@")):
             return None
         obj = json.loads(_metadata(zf, info))
+        if not isinstance(obj, dict):
+            raise ValueError("invalid installed npm identity")
         name, version = obj.get("name"), obj.get("version")
         if (not isinstance(name, str) or not isinstance(version, str) or
                 len(name) > 214 or len(version) > 100 or not _NAME.fullmatch(name) or not _NPM_VERSION.fullmatch(version) or
@@ -148,7 +150,7 @@ def audit_dependencies(zip_path, query=None):
                     issue("A binary header could not be read or was truncated.")
                 try:
                     pkg = _package(zf, info)
-                except (ValueError, TypeError, UnicodeError, KeyError, OSError, RuntimeError, zipfile.BadZipFile):
+                except (ValueError, TypeError, UnicodeError, KeyError, OSError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error):
                     issue("Some installed package metadata could not be read or identified.")
                     continue
                 if pkg and pkg not in seen:

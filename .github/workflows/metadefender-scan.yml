@@ -8,6 +8,8 @@ on:
     paths:
       - ".github/workflows/metadefender-scan.yml"
       - "scripts/metadefender_scan.py"
+      - "scripts/external_scan.py"
+      - "scripts/published.py"
   workflow_dispatch:
 
 permissions:
@@ -32,14 +34,13 @@ jobs:
             echo "::notice::Set the registry METADEFENDER_API_KEY secret to enable public ZIP submissions."
             exit 0
           fi
-          git fetch --depth 1 origin virus-scans
-          git show FETCH_HEAD:scans.json > "$RUNNER_TEMP/scans.json"
-          if git fetch --depth 1 origin metadefender-reports; then
-            git show FETCH_HEAD:reports.json > "$RUNNER_TEMP/reports.json"
-            git branch metadefender-reports FETCH_HEAD
-          fi
+          python3 scripts/published.py virus-scans "$RUNNER_TEMP" scans.json
+          python3 scripts/published.py metadefender-reports "$RUNNER_TEMP" reports.json
+          [ ! -f "$RUNNER_TEMP/reports.json" ] || git branch metadefender-reports FETCH_HEAD
           python3 scripts/metadefender_scan.py "$RUNNER_TEMP/scans.json" "$RUNNER_TEMP/reports.json"
+      # Also after a scan that stopped early (the service refused the key): what it learned before is kept.
       - name: Publish reports
+        if: ${{ !cancelled() }}
         run: |
           [ -f "$RUNNER_TEMP/reports.json" ] || exit 0
           if git show-ref --verify --quiet refs/heads/metadefender-reports; then
