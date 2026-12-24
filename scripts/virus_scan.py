@@ -113,12 +113,9 @@ def now() -> str:
 
 
 def read_json(path: str | None) -> dict:
-    """A missing, empty or broken file reads as nothing: git show leaves an empty file
-    when the branch doesn't exist yet."""
-    try:
-        return json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
-    except (OSError, ValueError):
-        return {}
+    """A missing file reads as nothing: its branch doesn't exist yet (published.py). A broken one
+    fails the run: read as nothing, it would drop every published report."""
+    return json.loads(Path(path).read_text(encoding="utf-8")) if path and Path(path).exists() else {}
 
 
 def by_priority(releases: list[dict]) -> list[list[dict]]:
@@ -165,6 +162,13 @@ def wanted_assets(indexes: list[dict], entries: list[dict]) -> dict[str, dict]:
         for url, asset in found:
             wanted.setdefault(url, asset)
     return wanted
+
+
+def unread_reports(old: dict[str, dict], indexes: list[dict], entries: list[dict]) -> dict[str, dict]:
+    """The last reports of listed repos no index has: GitHub didn't answer for them when the index was
+    built. They are kept as they are until it does, rather than scanned all over again."""
+    unread = {entry["repo"].casefold() for entry in entries} - {repo.casefold() for index in indexes for repo in index.get("releases") or {}}
+    return {url: report for url, report in old.items() if "/".join(url.removeprefix("https://github.com/").split("/")[:2]).casefold() in unread}
 
 
 def release_contexts(indexes: list[dict], entries: list[dict]) -> dict[str, dict]:
@@ -751,7 +755,8 @@ def main() -> int:
         return 1
     entries = load_registry_apps(REGISTRY) + EXTRA_ENTRIES
     wanted = wanted_assets(indexes, entries)
-    kept, todo = plan(wanted, read_json(args.old).get("files") or {}, datetime.now(timezone.utc))
+    old = read_json(args.old).get("files") or {}
+    kept, todo = plan(wanted, old, datetime.now(timezone.utc))
     batches = budget(todo, wanted)
     with tempfile.TemporaryDirectory() as folder:
         yara = Yara(args.yara_rules, Path(folder)) if batches else None
@@ -761,7 +766,7 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     # Compact: DeckyHub downloads the whole file for one Manage window.
-    (out / "scans.json").write_text(json.dumps({"generatedAt": now(), "files": {url: files[url] for url in wanted if url in files}}, separators=(",", ":")), encoding="utf-8")
+    (out / "scans.json").write_text(json.dumps({"generatedAt": now(), "files": {**{url: files[url] for url in wanted if url in files}, **unread_reports(old, indexes, entries)}}, separators=(",", ":")), encoding="utf-8")
     plugins = plugin_summary(indexes, entries, files)
     (out / "plugins.json").write_text(json.dumps({"generatedAt": now(), "plugins": plugins}, separators=(",", ":")), encoding="utf-8")
     (out / "plugins-lite.json").write_text(json.dumps({"generatedAt": now(), "plugins": lite_summary(plugins)}, separators=(",", ":")), encoding="utf-8")

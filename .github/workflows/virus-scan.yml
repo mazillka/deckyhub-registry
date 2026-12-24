@@ -65,15 +65,15 @@ jobs:
           unzip -oq "$RUNNER_TEMP/yara-forge.zip" -d "$RUNNER_TEMP/yara-forge"
       - name: Get the release index and the last reports
         run: |
-          mkdir -p "$RUNNER_TEMP/in"
+          # Fails the run when one can't be read: publishing without it would drop reports.
           for branch in release-index release-index-develop; do
-            git fetch -q --depth 1 origin "$branch" && git show FETCH_HEAD:releases.json > "$RUNNER_TEMP/in/$branch.json" || true
+            python3 scripts/published.py "$branch" "$RUNNER_TEMP/in/$branch" releases.json
           done
-          git fetch -q --depth 1 origin virus-scans && git show FETCH_HEAD:scans.json > "$RUNNER_TEMP/in/scans.json" || true
+          python3 scripts/published.py virus-scans "$RUNNER_TEMP/in" scans.json
       # GH_TOKEN: `gh attestation verify` (audit_provenance.py) reads each plugin's public attestations with it.
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/virus_scan.py "$RUNNER_TEMP/out" --old "$RUNNER_TEMP/in/scans.json" --index "$RUNNER_TEMP/in/release-index.json" --index "$RUNNER_TEMP/in/release-index-develop.json" --yara-rules "$RUNNER_TEMP/yara-forge/packages/core/yara-rules-core.yar"
+        run: python3 scripts/virus_scan.py "$RUNNER_TEMP/out" --old "$RUNNER_TEMP/in/scans.json" --index "$RUNNER_TEMP/in/release-index/releases.json" --index "$RUNNER_TEMP/in/release-index-develop/releases.json" --yara-rules "$RUNNER_TEMP/yara-forge/packages/core/yara-rules-core.yar"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reports
@@ -99,5 +99,5 @@ jobs:
           git rm -rfq .
           cp -r "$RUNNER_TEMP/out/scans.json" "$RUNNER_TEMP/out/plugins.json" "$RUNNER_TEMP/out/plugins-lite.json" "$RUNNER_TEMP/out/badges" .
           git add scans.json plugins.json plugins-lite.json badges
-          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qm "Virus scan reports"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Virus scan reports"
           git push -fq origin virus-scans

@@ -33,5 +33,5 @@ jobs:
           git rm -rfq .
           cp "$RUNNER_TEMP"/{plugins,testing}.json .
           git add plugins.json testing.json
-          git -c user.name="github-actions[bot]" -c user.email="41898341+github-actions[bot]@users.noreply.github.com" commit -qm "Decky store lists"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Decky store lists"
           git push -fq origin store-lists

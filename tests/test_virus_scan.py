@@ -513,6 +513,20 @@ class MainTests(unittest.TestCase):
         finally:
             sys.argv = argv
 
+    def test_a_broken_reports_file_fails_the_run_and_a_missing_one_does_not(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "scans.json"
+            self.assertEqual(virus_scan.read_json(str(path)), {})
+            path.write_text("", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                virus_scan.read_json(str(path))
+
+    def test_reports_of_a_listed_repo_no_index_has_are_kept(self):
+        url = "https://github.com/{}/releases/download/v1/p.zip"
+        old = {url.format(repo): {"result": "clean"} for repo in ("O/Unread", "o/read", "o/unlisted")}
+        entries = [{"repo": "o/unread"}, {"repo": "o/read"}]
+        self.assertEqual(list(virus_scan.unread_reports(old, [{"releases": {"o/read": []}}], entries)), [url.format("O/Unread")])
+
 
 class LiteSummaryTests(unittest.TestCase):
     def test_only_the_source_findings_stay_in_a_release_audit(self):

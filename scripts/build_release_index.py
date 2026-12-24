@@ -48,6 +48,8 @@ It also writes stats.json for the catalog page, per plugin:
   (and in a newer pre-release, if any) that's worth warning about (see WARNINGS). Matched
   by the ZIP's sha256, else by tag. Missing when there's nothing to warn about.
   When the audit can't be read, they're copied from OLD_STATS_JSON (the stats.json published last).
+A listed repo GitHub didn't answer for keeps its whole entry from OLD_STATS_JSON; releases.json leaves it out, so
+DeckyHub asks GitHub for its releases itself.
 
 Each channel's newest release in releases.json (the one DeckyHub's card compares with)
 also gets pluginVersion: the version its ZIP installs as (plugin.json's, else
@@ -305,6 +307,14 @@ def keep_old_warnings(stats: dict, old: dict) -> None:
                 stat[key] = previous[key]
 
 
+def keep_unread_stats(stats: dict, old: dict, listed: set[str]) -> None:
+    """A listed repo GitHub didn't answer for keeps its last published entry: without one, the app, the site and the
+    extension would show it with no warnings and not running as root until the next run that reads it."""
+    for repo in sorted(listed - stats.keys()):
+        if isinstance(old.get(repo), dict):
+            stats[repo] = old[repo]
+
+
 def warnings_of(entry: dict, release: dict | None, audits: dict) -> list[str]:
     if not release:
         return []
@@ -546,6 +556,7 @@ def main() -> int:
         keep_old_warnings(index["stats"], old_stats)
     for repo, names in former_repos(declared, old_stats).items():
         index["stats"][repo]["formerRepos"] = names
+    keep_unread_stats(index["stats"], old_stats, {entry["repo"].casefold() for entry in entries})
     try:
         old_history = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")) if len(sys.argv) > 3 else {}
     except (OSError, ValueError) as error:
