@@ -30,8 +30,10 @@ It also writes stats.json for the catalog page, per plugin:
   repo has none.
 - screenshots: up to 4 https addresses of pictures in the repo's README (readme_images in validate.py), in the order
   they appear. Missing when there are none. The author's own pictures, shown as they are; nobody checks them.
-- formerRepos: old owner/name addresses the newest release ZIPs declare that GitHub now takes to this repository (a moved or
-  renamed repo), so DeckyHub can still match an installed copy to it. Kept once found. Missing when there are none.
+- formerRepos: old owner/name addresses that GitHub now takes to this repository (a moved or renamed repo), so DeckyHub can
+  still match an installed copy to it: those the newest release ZIPs declare and those registry/apps.json listed before (its
+  git history, so the checkout must not be shallow). Kept once found, until the address is another repository's. Missing
+  when there are none.
 - rust: true when the repo ships Rust code (a Cargo.toml or rust-toolchain file at its root, or a Cargo.toml in backend/). Missing
   otherwise; it says what the plugin is written in, nothing about its quality or safety.
 - selfUpdate: how the plugin's own code updates it, missing when no updater was found (which proves nothing):
@@ -72,6 +74,7 @@ import functools
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -465,20 +468,29 @@ def declared_repositories(entry: dict, releases: list[dict], read) -> set[str]:
     return declared
 
 
-def former_repos(declared: dict[str, set[str]], old: dict, lookup=current_names) -> dict[str, list[str]]:
-    """The old addresses of each listed repo (casefolded, like the keys of declared): those
-    its ZIPs declare that GitHub now takes to the same repository. DeckyHub can then match an
-    installed plugin that still names one. An address found before is kept (old: the last
-    published stats), since copies installed from older releases go on naming it after the
-    author corrects it. A listed repo is never another's old address."""
-    unlisted = {repo: sorted(names - declared.keys()) for repo, names in declared.items()}
-    asked = sorted({name for repo, names in unlisted.items() if names for name in [repo, *names]})
+def listed_before(registry: Path = REGISTRY) -> set[str]:
+    """Every owner/name (casefolded) the registry has listed, today's included, from its git history."""
+    log = subprocess.run(["git", "log", "-m", "-p", "-U0", "--format=", "--", registry.name], cwd=registry.parent, check=True, capture_output=True, encoding="utf-8").stdout
+    return {name.casefold() for name in re.findall(r'^\+\s*"repo":\s*"([^"/]+/[^"/]+)"', log, re.MULTILINE)}
+
+
+def former_repos(declared: dict[str, set[str]], now: dict[str, str], before: set[str], old: dict, listed: set[str] = frozenset(), lookup=current_names) -> dict[str, list[str]]:
+    """The old addresses of each listed repo GitHub answered for (the keys of declared and now,
+    casefolded like every address here): those its ZIPs declare, the registry listed before or
+    the last published stats (old) had, that GitHub now takes to the same repository (now: where
+    each listed one is). DeckyHub can then match an installed plugin that still names one. GitHub's
+    answer alone ties an address to a plugin, so an entry switched to another project doesn't get
+    the old project's. An address found before is kept while GitHub doesn't answer for it (copies
+    installed from it stay the same plugin), and dropped once it's another repository's: a copy
+    from there isn't this plugin. A listed repo is never another's old address."""
+    listed = listed | declared.keys()
+    kept = {repo: set((old.get(repo) or {}).get("formerRepos") or []) - listed for repo in declared}
+    published = {name for stat in old.values() for name in stat.get("formerRepos") or []}
+    asked = sorted(set().union(before, published, *declared.values()) - listed)
     current = best_effort(lookup, asked) or {} if asked else {}
     result = {}
-    for repo, names in unlisted.items():
-        kept = (old.get(repo) or {}).get("formerRepos") or []
-        moved = [name for name in names if repo in current and current.get(name) == current[repo]]
-        if found := sorted((set(kept) | set(moved)) - declared.keys()):
+    for repo in declared:
+        if found := sorted(name for name in asked if (current[name] == now[repo] if name in current else name in kept[repo])):
             result[repo] = found
     return result
 
@@ -554,9 +566,11 @@ def main() -> int:
         old_stats = {}
     if audits is None:
         keep_old_warnings(index["stats"], old_stats)
-    for repo, names in former_repos(declared, old_stats).items():
+    now = {repo: data["full_name"].casefold() for repo, data in github.items()}
+    listed = {entry["repo"].casefold() for entry in entries}
+    for repo, names in former_repos(declared, now, best_effort(listed_before) or set(), old_stats, listed).items():
         index["stats"][repo]["formerRepos"] = names
-    keep_unread_stats(index["stats"], old_stats, {entry["repo"].casefold() for entry in entries})
+    keep_unread_stats(index["stats"], old_stats, listed)
     try:
         old_history = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")) if len(sys.argv) > 3 else {}
     except (OSError, ValueError) as error:

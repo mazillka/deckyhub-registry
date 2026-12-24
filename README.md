@@ -813,7 +813,6 @@ python scripts/build_decky_store.py releases.json out/store
 | NetFence | Utilities | [androettop/netfence](https://github.com/androettop/netfence) |
 | Collection Creator | Game Libraries | [foXaCe/decky-collection-creator](https://github.com/foXaCe/decky-collection-creator) |
 | AutoHDR Gamescope | Customization | [Pochowan/decky-autohdr](https://github.com/Pochowan/decky-autohdr) |
-| SaveBackupSD | Utilities | [hayahsc3/decky-projetos](https://github.com/hayahsc3/decky-projetos) |
 | PS3 Pair | Controllers | [Remper1997/decky-ps3-pair](https://github.com/Remper1997/decky-ps3-pair) |
 | Ayaneo 3 Decky | Controllers | [sknowledge1/Ayaneo3-Decky](https://github.com/sknowledge1/Ayaneo3-Decky) |
 | Emu-Hub | Game Libraries | [lauridskern/decky-emu-hub](https://github.com/lauridskern/decky-emu-hub) |
@@ -945,7 +944,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Family View Numpad | Controllers | [JamesDAdams/decky-family-pin-code](https://github.com/JamesDAdams/decky-family-pin-code) |
 | Midnight Glass Overlay | Customization | [K1tsune12/decky-midnight-glass-overlay](https://github.com/K1tsune12/decky-midnight-glass-overlay) |
 | Picture in Picture | Utilities | [nemico/decky-pip](https://github.com/nemico/decky-pip) |
-| Window Switcher | Controllers | [JDLKMR/decky-window-switcher](https://github.com/JDLKMR/decky-window-switcher) |
+| Window Switcher | Controllers | [JDLKMR/Decky-Window-Switcher](https://github.com/JDLKMR/Decky-Window-Switcher) |
 | Download All+ | Utilities | [sharkusmanch/decky-download-all-plus](https://github.com/sharkusmanch/decky-download-all-plus) |
 | Audio Hook Plugin | Customization | [Mujtaba-Alsaleh/Decky-Game-Theme-Music-On-Home](https://github.com/Mujtaba-Alsaleh/Decky-Game-Theme-Music-On-Home) |
 | Decky Trophy Toasts | Game Libraries | [K1tsune12/decky-trophy-toasts](https://github.com/K1tsune12/decky-trophy-toasts) |
