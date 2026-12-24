@@ -6257,15 +6257,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-projetos",
-      "name": "SaveBackupSD",
-      "description": "Lista seus jogos instalados, faz backup dos saves para o microSD e restaura quando precisar.",
-      "repo": "hayahsc3/decky-projetos",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["SaveBackupSD"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-ps3-pair",
       "name": "PS3 Pair",
       "description": "Pair PS3 controllers by cable in Game Mode and keep them paired across SteamOS updates.",
@@ -7449,7 +7440,7 @@
       "id": "jdlkmr-decky-window-switcher",
       "name": "Window Switcher",
       "description": "A fork of Window Switcher: bind L4, L5, R4 and R5 to focus a window or cycle between open windows, on the Steam Deck and the Steam Controller.",
-      "repo": "JDLKMR/decky-window-switcher",
+      "repo": "JDLKMR/Decky-Window-Switcher",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Window Switcher"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
