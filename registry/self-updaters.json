@@ -115,6 +115,30 @@
     "src/updater.ts:108: \"utilities/install_plugin\","
    ]
   },
+  "bryanpuckettgh/glowy-lights": {
+   "method": "decky",
+   "evidence": [
+    "install.sh:7: /github.com/BryanPuckettGH/glowy-lights/releases/latest/download/GlowyLights.zip\"",
+    "src/update.tsx:1: import { ButtonItem, PanelSection } from \"@decky/ui\";",
+    "src/update.tsx:25: await decky.call(\"utilities/install_plugin\", `file://${file.path}`, file.name, file.version, file.hash, app ? INSTALL : UPDATE);"
+   ]
+  },
+  "bryanpuckettgh/remappy-buttons": {
+   "method": "decky",
+   "evidence": [
+    "install.sh:7: thub.com/BryanPuckettGH/remappy-buttons/releases/latest/download/RemappyButtons.zip\"",
+    "src/update.tsx:1: import { ButtonItem, PanelSection } from \"@decky/ui\";",
+    "src/update.tsx:25: await decky.call(\"utilities/install_plugin\", `file://${file.path}`, file.name, file.version, file.hash, file.again ? UPDATE : IN"
+   ]
+  },
+  "bryanpuckettgh/steamy-power": {
+   "method": "decky",
+   "evidence": [
+    "install.sh:7: /github.com/BryanPuckettGH/steamy-power/releases/latest/download/SteamyPower.zip\"",
+    "src/update.tsx:1: import { ButtonItem, PanelSection } from \"@decky/ui\";",
+    "src/update.tsx:25: await decky.call(\"utilities/install_plugin\", `file://${file.path}`, file.name, file.version, file.hash, other ? INSTALL : UPDATE"
+   ]
+  },
   "cenadros/sweetspot-decky": {
    "method": "decky",
    "evidence": [
@@ -138,6 +162,14 @@
     "main.py:721: async def do_update(self) -> dict:",
     "calls: do_update -> _apply_zip",
     "main.py:753: z.extractall(tmp)"
+   ]
+  },
+  "dasloh/decky-deckount": {
+   "method": "decky",
+   "evidence": [
+    "src/service/UpdateService.ts:19: const MANIFEST_URL = `${REPO}/releases/latest/download/update.json`;",
+    "src/components/UpdateSection.tsx:8: installUpdate,",
+    "src/service/UpdateService.ts:73: \"utilities/install_plugin\","
    ]
   },
   "davnozdu/decky-framegen-hub": {
@@ -184,6 +216,14 @@
     "src/updates.ts:196: await router.call(\"utilities/install_plugin\", nd.url, PLUGIN, nd.version, nd.sha256, UPDATE_INSTALL);"
    ]
   },
+  "doctordefector/lyrenne-decky": {
+   "method": "decky",
+   "evidence": [
+    "src/update.tsx:7: const LATEST = \"https://api.github.com/repos/Doctordefector/Lyrenne-Decky/releases/latest\";",
+    "src/update.tsx:1: import { ButtonItem, PanelSection, PanelSectionRow } from \"@decky/ui\";",
+    "src/update.tsx:59: DeckyBackend.call(\"utilities/install_plugin\", u.url, \"Lyrenne\", u.version, u.hash, DECKY_UPDATE)"
+   ]
+  },
   "drew1522/fsr4-lite-steamos": {
    "method": "decky",
    "evidence": [
@@ -212,7 +252,7 @@
    "method": "decky",
    "evidence": [
     "catalogue.py:537: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
-    "src/launcher/LauncherPage.tsx:31: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
+    "src/launcher/LauncherPage.tsx:36: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
     "src/launcher/Updates.tsx:59: await backend.call(\"utilities/install_plugin\", status.url, PLUGIN_NAME, status.latest, \"\", INSTALL_UPDATE);"
    ]
   },
@@ -286,15 +326,6 @@
     "main.py:331: subprocess.check_call([\"unzip\", \"-o\", zip_path, \"-d\", extract_path])"
    ]
   },
-  "hayahsc3/decky-projetos": {
-   "method": "own",
-   "evidence": [
-    "save-backup-sd/main.py:1334: il = _http_json(f\"https://api.github.com/repos/{repo}/releases?per_page=30\", token)",
-    "save-backup-sd/main.py:1364: def _install_update(version: str) -> Dict[str, Any]:",
-    "calls: _install_update",
-    "save-backup-sd/main.py:1416: package.extractall(extracted)"
-   ]
-  },
   "heric-olier/deckysense": {
    "method": "own",
    "evidence": [
@@ -302,6 +333,14 @@
     "main.py:70: async def install_update(self) -> dict[str, Any]:",
     "calls: install_update -> install",
     "py_modules/deckysense/updater/self_updater.py:250: def install() -> dict[str, Any]:"
+   ]
+  },
+  "heyjoeway/nonsteamclipfix": {
+   "method": "decky",
+   "evidence": [
+    "src/update.ts:5: const LATEST = \"https://api.github.com/repos/heyjoeway/NonSteamClipFix/releases/latest\";",
+    "src/index.tsx:6: import { Update, findUpdate, installUpdate } from \"./update\";",
+    "src/update.ts:34: await backend.call(\"utilities/install_plugin\", url, name, version, hash, INSTALL_TYPE_UPDATE);"
    ]
   },
   "hffgzktbcc-blip/deckstream": {
@@ -398,6 +437,14 @@
     "src/update.ts:51: \"utilities/install_plugin\","
    ]
   },
+  "jinthagerman/prism-deck": {
+   "method": "decky",
+   "evidence": [
+    "py_modules/prism_deck/core.py:122: ease = get_json(f\"https://api.github.com/repos/{REPO}/releases/latest\")",
+    "src/index.tsx:10: import { installUpdate } from \"./selfUpdate\";",
+    "src/selfUpdate.ts:9: await decky.call(\"utilities/install_plugin\", update.url, \"Prism Deck\", update.version, update.sha256, UPDATE);"
+   ]
+  },
   "joeysretrohandhelds/autocheatdeck": {
    "method": "own",
    "evidence": [
@@ -423,12 +470,21 @@
     "src/updater.ts:77: await backend.call(\"utilities/install_plugin\", info.url, \"Spindeck\", info.version, info.hash, INSTALL_TYPE_UPDATE);"
    ]
   },
+  "k1tsune12/kitsune-steamcord-plus": {
+   "method": "own",
+   "evidence": [
+    "defaults/updater.py:52: RELEASES_API = f\"https://api.github.com/repos/{GITHUB_REPO}/releases/latest\"",
+    "main.py:1306: async def apply_update(cls, url):",
+    "calls: apply_update -> apply -> _apply_blocking",
+    "defaults/updater.py:306: def _apply_blocking(url: str) -> None:"
+   ]
+  },
   "kaal31/benderthemes": {
    "method": "decky",
    "evidence": [
-    "main.py:555: VGM_RELEASES = \"https://api.github.com/repos/vgmstream/vgmstream/releases/latest\"",
-    "src/Updates.tsx:1: import { ButtonItem, DropdownItem, PanelSection, PanelSectionRow, ProgressBarWithInfo } from \"@decky/ui\";",
-    "src/Updates.tsx:38: await api.call(\"utilities/install_plugin\", release.assetUrl, NAME, release.version, \"\", order > 0 ? 2 : order < 0 ? 3 : 1);"
+    "main.py:566: VGM_RELEASES = \"https://api.github.com/repos/vgmstream/vgmstream/releases/latest\"",
+    "src/Updates.tsx:1: import { SpotlightUpdates } from \"./SpotlightUpdates\";",
+    "src/Updates.tsx:70: await api.call(\"utilities/install_plugin\", release.assetUrl, NAME, release.version, \"\", installType(release,status));"
    ]
   },
   "kaal31/slsdeck": {
@@ -534,7 +590,7 @@
   "ludocky/kumo-decky": {
    "method": "decky",
    "evidence": [
-    "main.py:100: RELEASES_API = \"https://api.github.com/repos/ludocky/kumo-decky/releases/latest\"",
+    "main.py:104: RELEASES_API = \"https://api.github.com/repos/ludocky/kumo-decky/releases/latest\"",
     "src/index.tsx:11: import { betaChannelOn, checkUpdate, installUpdate, notifyUpdate, setBetaChannelOn, UpdateInfo } from \"./update\";",
     "src/update.ts:51: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", info.url, \"Kumo\", info.latest, false, UPDATE);"
    ]
@@ -773,46 +829,6 @@
     "main.py:3924: def _apply_update_blocking(self, expected_version: str) -> Dict[str, Any]:",
     "calls: _apply_update_blocking",
     "main.py:3968: archive.extractall(str(extracted_directory))"
-   ]
-  },
-  "rayekkk/ayaneo3companion": {
-   "method": "decky",
-   "evidence": [
-    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
-    "src/index.tsx:44: const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
-    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
-   ]
-  },
-  "rayekkk/deckyls": {
-   "method": "decky",
-   "evidence": [
-    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
-    "src/index.tsx:57: const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
-    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
-   ]
-  },
-  "rayekkk/deckyreshade": {
-   "method": "decky",
-   "evidence": [
-    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
-    "src/api.ts:101: export const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
-    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
-   ]
-  },
-  "rayekkk/deckyvibrancehdr": {
-   "method": "decky",
-   "evidence": [
-    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
-    "src/index.tsx:75: const performUpdate = callable<[string], UpdateDownload>(\"perform_update\");",
-    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
-   ]
-  },
-  "rayekkk/fsr4injector": {
-   "method": "decky",
-   "evidence": [
-    "dk_update.py:143: self.api_url = f\"https://api.github.com/repos/{repo}/releases/latest\"",
-    "src/api.ts:74: export const performUpdate = rpc<[string], UpdateDownload>(\"perform_update\");",
-    "src/about.tsx:110: await loader().call(\"utilities/install_plugin\", `file://${path}`, plugin, version, sha256, 2);"
    ]
   },
   "redranger14/decky-nexus": {
