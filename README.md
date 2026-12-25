@@ -1367,6 +1367,18 @@ python scripts/build_decky_store.py releases.json out/store
 | Mighty Mouse | Utilities | [SKIMMMILK/MightyMouse](https://github.com/SKIMMMILK/MightyMouse) |
 | PS Chat | Utilities | [deamos/steamos-ps-chat](https://github.com/deamos/steamos-ps-chat) |
 | Steamcord Plus | Utilities | [K1tsune12/kitsune-steamcord-plus](https://github.com/K1tsune12/kitsune-steamcord-plus) |
+| solodeck | Utilities | [maximilian1121/solodeck](https://github.com/maximilian1121/solodeck) |
+| Atlas Control | Frame Generation | [SafetZahirovic/atlas-control](https://github.com/SafetZahirovic/atlas-control) |
+| Prism Deck | Mod Managers | [jinthagerman/prism-deck](https://github.com/jinthagerman/prism-deck) |
+| Steamy Power | Performance | [BryanPuckettGH/steamy-power](https://github.com/BryanPuckettGH/steamy-power) |
+| GPD Back Menu | Utilities | [Tmoyhatt/gpd-back-menu](https://github.com/Tmoyhatt/gpd-back-menu) |
+| Remappy Buttons | Controllers | [BryanPuckettGH/remappy-buttons](https://github.com/BryanPuckettGH/remappy-buttons) |
+| Non-Steam Clip Fix | Game Libraries | [heyjoeway/NonSteamClipFix](https://github.com/heyjoeway/NonSteamClipFix) |
+| DeckySurf | Utilities | [Berna1337/DeckySurf](https://github.com/Berna1337/DeckySurf) |
+| Decky Blackout | Utilities | [Rayekkk/DeckyBlackout](https://github.com/Rayekkk/DeckyBlackout) |
+| Glowy Lights | Customization | [BryanPuckettGH/glowy-lights](https://github.com/BryanPuckettGH/glowy-lights) |
+| Deckount | Utilities | [Dasloh/decky-deckount](https://github.com/Dasloh/decky-deckount) |
+| WebBrowserPlus | Controllers | [Nolyek/DeckWebBrowser](https://github.com/Nolyek/DeckWebBrowser) |
 
 ## Where the plugins come from
 

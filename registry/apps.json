@@ -11272,6 +11272,114 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Steamcord Plus"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "solodeck",
+      "name": "solodeck",
+      "description": "Run a Spotify Connect receiver on your Steam Deck.",
+      "repo": "maximilian1121/solodeck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["solodeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "atlas-control",
+      "name": "Atlas Control",
+      "description": "Power modes, lighting, charge limit and fan speeds for the Acer Predator Atlas 8",
+      "repo": "SafetZahirovic/atlas-control",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["Atlas Control"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "prism-deck",
+      "name": "Prism Deck",
+      "description": "Create, update and mod Prism Launcher Minecraft instances from Game Mode.",
+      "repo": "jinthagerman/prism-deck",
+      "category": "Mod Managers",
+      "detect": { "type": "decky-plugin", "names": ["Prism Deck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steamy-power",
+      "name": "Steamy Power",
+      "description": "Fan and power for handhelds, in plain words. Made on the Legion Go, and it checks the real fan speed.",
+      "repo": "BryanPuckettGH/steamy-power",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Steamy Power"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "gpd-back-menu",
+      "name": "GPD Back Menu",
+      "description": "GPD Win 4 rear-button menu remapping with independent switches and safe input release.",
+      "repo": "Tmoyhatt/gpd-back-menu",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["GPD Back Menu"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "remappy-buttons",
+      "name": "Remappy Buttons",
+      "description": "Back buttons, vibration and touchpad for your handheld: Legion Go, ROG Ally, MSI Claw and more.",
+      "repo": "BryanPuckettGH/remappy-buttons",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Remappy Buttons"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "nonsteamclipfix",
+      "name": "Non-Steam Clip Fix",
+      "description": "Makes Steam's save clip shortcut work in non-Steam games.",
+      "repo": "heyjoeway/NonSteamClipFix",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Non-Steam Clip Fix"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckysurf",
+      "name": "DeckySurf",
+      "description": "A Gaming Mode browser with four tabs, fullscreen and picture-in-picture.",
+      "repo": "Berna1337/DeckySurf",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckySurf"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckyblackout",
+      "name": "Decky Blackout",
+      "description": "Turns an OLED handheld's screen black on demand while the console keeps running.",
+      "repo": "Rayekkk/DeckyBlackout",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Blackout"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "glowy-lights",
+      "name": "Glowy Lights",
+      "description": "Stick lights and startup movies for your handheld: Legion Go, ROG Ally, MSI Claw, Steam Deck and more.",
+      "repo": "BryanPuckettGH/glowy-lights",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Glowy Lights"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-deckount",
+      "name": "Deckount",
+      "description": "Steam store prices from GG.deals (unofficial).",
+      "repo": "Dasloh/decky-deckount",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Deckount"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "nolyek-deckwebbrowser",
+      "name": "WebBrowserPlus",
+      "description": "A fork of Jesse Bofill's Web Browser with tabs, favorites, a search/url bar and controller fixes for the new Steam client.",
+      "repo": "Nolyek/DeckWebBrowser",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["WebBrowserPlus"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
