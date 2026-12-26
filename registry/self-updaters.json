@@ -221,7 +221,7 @@
    "evidence": [
     "src/update.tsx:7: const LATEST = \"https://api.github.com/repos/Doctordefector/Lyrenne-Decky/releases/latest\";",
     "src/update.tsx:1: import { ButtonItem, PanelSection, PanelSectionRow } from \"@decky/ui\";",
-    "src/update.tsx:59: DeckyBackend.call(\"utilities/install_plugin\", u.url, \"Lyrenne\", u.version, u.hash, DECKY_UPDATE)"
+    "src/update.tsx:65: DeckyBackend.call(\"utilities/install_plugin\", u.url, \"Lyrenne\", u.version, u.hash, DECKY_UPDATE)"
    ]
   },
   "drew1522/fsr4-lite-steamos": {
@@ -252,7 +252,7 @@
    "method": "decky",
    "evidence": [
     "catalogue.py:537: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
-    "src/launcher/LauncherPage.tsx:36: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
+    "src/launcher/LauncherPage.tsx:37: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
     "src/launcher/Updates.tsx:59: await backend.call(\"utilities/install_plugin\", status.url, PLUGIN_NAME, status.latest, \"\", INSTALL_UPDATE);"
    ]
   },
@@ -592,7 +592,7 @@
    "evidence": [
     "main.py:104: RELEASES_API = \"https://api.github.com/repos/ludocky/kumo-decky/releases/latest\"",
     "src/index.tsx:11: import { betaChannelOn, checkUpdate, installUpdate, notifyUpdate, setBetaChannelOn, UpdateInfo } from \"./update\";",
-    "src/update.ts:51: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", info.url, \"Kumo\", info.latest, false, UPDATE);"
+    "src/update.ts:54: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", info.url, \"Kumo\", info.latest, info.sha256 || \"\", UPDATE);"
    ]
   },
   "m4rz3r0/vistazo-decky": {
@@ -609,6 +609,14 @@
     "installer/install-deckyhub.sh:38: ZIP_URL=\"https://github.com/${REPO}/releases/download/${TAG}/DeckyHub-${TAG}.zip\"",
     "src/components/DeckyHubUpdate.tsx:20: function selfUpdate(t: TFunc, release: Version[\"release\"]) {",
     "src/install.ts:121: \"utilities/install_plugin\","
+   ]
+  },
+  "mazillka/spindeck-plus": {
+   "method": "decky",
+   "evidence": [
+    "src/updater.ts:11: t RELEASES_API = \"https://api.github.com/repos/mazillka/Spindeck-Plus/releases/latest\";",
+    "src/updater.ts:1: // In-panel update: \"Check for updates\" asks GitHub's public API for the latest",
+    "src/updater.ts:119: await backend.call(\"utilities/install_plugin\", info.url, \"Spindeck Plus\", info.version, info.hash, INSTALL_TYPE_UPDATE);"
    ]
   },
   "mdeguzis/decky-proton-pulse": {
