@@ -1379,6 +1379,16 @@ python scripts/build_decky_store.py releases.json out/store
 | Glowy Lights | Customization | [BryanPuckettGH/glowy-lights](https://github.com/BryanPuckettGH/glowy-lights) |
 | Deckount | Utilities | [Dasloh/decky-deckount](https://github.com/Dasloh/decky-deckount) |
 | WebBrowserPlus | Controllers | [Nolyek/DeckWebBrowser](https://github.com/Nolyek/DeckWebBrowser) |
+| vkPost | Performance | [KowabungaOfficial/vkPost](https://github.com/KowabungaOfficial/vkPost) |
+| QuickLayer | Utilities | [santojon/QuickLayer](https://github.com/santojon/QuickLayer) |
+| Decky Flatpaks | Utilities | [Rayekkk/DeckyFlatpaks](https://github.com/Rayekkk/DeckyFlatpaks) |
+| Clip Fixer | Frame Generation | [koammudo43-star/decky-clip-fixer](https://github.com/koammudo43-star/decky-clip-fixer) |
+| Happ Decky | Utilities | [dredodel/Happ-Decky](https://github.com/dredodel/Happ-Decky) |
+| Phone Media Controller | Controllers | [ShuvalovIvan/SteamDeckPhoneMediaController](https://github.com/ShuvalovIvan/SteamDeckPhoneMediaController) |
+| ActivityWatch | Customization | [GoblinCwl/aw-steamos](https://github.com/GoblinCwl/aw-steamos) |
+| Super Deck Logs | Utilities | [SuperSkypper/Super-Deck-Logs](https://github.com/SuperSkypper/Super-Deck-Logs) |
+| Super Deck Recorder | Utilities | [SuperSkypper/super-deck-recording](https://github.com/SuperSkypper/super-deck-recording) |
+| Context Sorter | Utilities | [JDLKMR/Decky-Context-Sorter](https://github.com/JDLKMR/Decky-Context-Sorter) |
 
 ## Where the plugins come from
 
