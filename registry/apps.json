@@ -158,7 +158,7 @@
       "id": "spindeck-plus",
       "name": "Spindeck Plus",
       "description": "Fork of Spindeck, the rotary-wheel home screen, with more wheel positions, touch, launching games with A and 10 languages.",
-      "repo": "mazillka/spindeck",
+      "repo": "mazillka/Spindeck-Plus",
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["Spindeck Plus"] },
       "asset": { "include": ["spindeckplus", ".zip"], "exclude": ["source"] }
