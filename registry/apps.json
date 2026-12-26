@@ -11492,7 +11492,7 @@
     {
       "id": "decky-2p",
       "name": "2P",
-      "description": "Ask about the current game screen, dictate with local Whisper, or work on code in a folder you choose.",
+      "description": "An AI agent built for Steam Deck. Ask about your current game screen, dictate with local Whisper, and edit code from Quick Access.",
       "repo": "zxypro1/decky-2p",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["2P"] },
