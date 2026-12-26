@@ -11488,6 +11488,15 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Context Sorter"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-2p",
+      "name": "2P",
+      "description": "Ask about the current game screen, dictate with local Whisper, or work on code in a folder you choose.",
+      "repo": "zxypro1/decky-2p",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["2P"] },
+      "asset": { "include": ["2p-", ".zip"], "exclude": ["source"] }
     }
   ]
 }

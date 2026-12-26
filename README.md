@@ -1391,6 +1391,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Super Deck Logs | Utilities | [SuperSkypper/Super-Deck-Logs](https://github.com/SuperSkypper/Super-Deck-Logs) |
 | Super Deck Recorder | Utilities | [SuperSkypper/super-deck-recording](https://github.com/SuperSkypper/super-deck-recording) |
 | Context Sorter | Utilities | [JDLKMR/Decky-Context-Sorter](https://github.com/JDLKMR/Decky-Context-Sorter) |
+| 2P | Utilities | [zxypro1/decky-2p](https://github.com/zxypro1/decky-2p) |
 
 ## Where the plugins come from
 
