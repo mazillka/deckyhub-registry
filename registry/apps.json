@@ -155,6 +155,15 @@
       "knownIssues": [{ "title": "Installed plugin identity could not be verified: the 1.4.1 release ZIP does not declare its GitHub repository.", "url": "https://github.com/justinca92/spindeck/issues/5" }]
     },
     {
+      "id": "spindeck-plus",
+      "name": "Spindeck Plus",
+      "description": "Fork of Spindeck, the rotary-wheel home screen, with more wheel positions, touch, launching games with A and 10 languages.",
+      "repo": "mazillka/spindeck",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Spindeck Plus"] },
+      "asset": { "include": ["spindeckplus", ".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "game-glance",
       "name": "Game Glance",
       "description": "Immersive game page with full-screen art, HowLongToBeat times, descriptions and store info.",
