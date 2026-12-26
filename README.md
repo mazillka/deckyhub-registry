@@ -151,6 +151,7 @@ python scripts/build_decky_store.py releases.json out/store
 | BGFX | Frame Generation | [andrewmd5/decky-bgfx](https://github.com/andrewmd5/decky-bgfx) |
 | ThemeHub | Customization | [Kaal31/benderthemes](https://github.com/Kaal31/benderthemes) |
 | Spindeck | Customization | [justinca92/spindeck](https://github.com/justinca92/spindeck) |
+| Spindeck Plus | Customization | [mazillka/spindeck](https://github.com/mazillka/spindeck) |
 | Game Glance | Customization | [michpalm/game-glance](https://github.com/michpalm/game-glance) |
 | Decky MultiFrameGen | Frame Generation | [MWGIH/DeckyMultiFrameGen](https://github.com/MWGIH/DeckyMultiFrameGen) |
 | Finally Achievement Plugin | Customization | [otisabiburada/finally-decky-achievements](https://github.com/otisabiburada/finally-decky-achievements) |
