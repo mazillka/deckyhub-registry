@@ -151,6 +151,7 @@ python scripts/build_decky_store.py releases.json out/store
 | BGFX | Frame Generation | [andrewmd5/decky-bgfx](https://github.com/andrewmd5/decky-bgfx) |
 | ThemeHub | Customization | [Kaal31/benderthemes](https://github.com/Kaal31/benderthemes) |
 | Spindeck | Customization | [justinca92/spindeck](https://github.com/justinca92/spindeck) |
+| Spindeck Plus | Customization | [mazillka/Spindeck-Plus](https://github.com/mazillka/Spindeck-Plus) |
 | Game Glance | Customization | [michpalm/game-glance](https://github.com/michpalm/game-glance) |
 | Decky MultiFrameGen | Frame Generation | [MWGIH/DeckyMultiFrameGen](https://github.com/MWGIH/DeckyMultiFrameGen) |
 | Finally Achievement Plugin | Customization | [otisabiburada/finally-decky-achievements](https://github.com/otisabiburada/finally-decky-achievements) |
@@ -1367,6 +1368,28 @@ python scripts/build_decky_store.py releases.json out/store
 | Mighty Mouse | Utilities | [SKIMMMILK/MightyMouse](https://github.com/SKIMMMILK/MightyMouse) |
 | PS Chat | Utilities | [deamos/steamos-ps-chat](https://github.com/deamos/steamos-ps-chat) |
 | Steamcord Plus | Utilities | [K1tsune12/kitsune-steamcord-plus](https://github.com/K1tsune12/kitsune-steamcord-plus) |
+| solodeck | Utilities | [maximilian1121/solodeck](https://github.com/maximilian1121/solodeck) |
+| Atlas Control | Frame Generation | [SafetZahirovic/atlas-control](https://github.com/SafetZahirovic/atlas-control) |
+| Prism Deck | Mod Managers | [jinthagerman/prism-deck](https://github.com/jinthagerman/prism-deck) |
+| Steamy Power | Performance | [BryanPuckettGH/steamy-power](https://github.com/BryanPuckettGH/steamy-power) |
+| GPD Back Menu | Utilities | [Tmoyhatt/gpd-back-menu](https://github.com/Tmoyhatt/gpd-back-menu) |
+| Remappy Buttons | Controllers | [BryanPuckettGH/remappy-buttons](https://github.com/BryanPuckettGH/remappy-buttons) |
+| Non-Steam Clip Fix | Game Libraries | [heyjoeway/NonSteamClipFix](https://github.com/heyjoeway/NonSteamClipFix) |
+| DeckySurf | Utilities | [Berna1337/DeckySurf](https://github.com/Berna1337/DeckySurf) |
+| Decky Blackout | Utilities | [Rayekkk/DeckyBlackout](https://github.com/Rayekkk/DeckyBlackout) |
+| Glowy Lights | Customization | [BryanPuckettGH/glowy-lights](https://github.com/BryanPuckettGH/glowy-lights) |
+| Deckount | Utilities | [Dasloh/decky-deckount](https://github.com/Dasloh/decky-deckount) |
+| WebBrowserPlus | Controllers | [Nolyek/DeckWebBrowser](https://github.com/Nolyek/DeckWebBrowser) |
+| vkPost | Performance | [KowabungaOfficial/vkPost](https://github.com/KowabungaOfficial/vkPost) |
+| QuickLayer | Utilities | [santojon/QuickLayer](https://github.com/santojon/QuickLayer) |
+| Decky Flatpaks | Utilities | [Rayekkk/DeckyFlatpaks](https://github.com/Rayekkk/DeckyFlatpaks) |
+| Clip Fixer | Frame Generation | [koammudo43-star/decky-clip-fixer](https://github.com/koammudo43-star/decky-clip-fixer) |
+| Happ Decky | Utilities | [dredodel/Happ-Decky](https://github.com/dredodel/Happ-Decky) |
+| Phone Media Controller | Controllers | [ShuvalovIvan/SteamDeckPhoneMediaController](https://github.com/ShuvalovIvan/SteamDeckPhoneMediaController) |
+| ActivityWatch | Customization | [GoblinCwl/aw-steamos](https://github.com/GoblinCwl/aw-steamos) |
+| Super Deck Logs | Utilities | [SuperSkypper/Super-Deck-Logs](https://github.com/SuperSkypper/Super-Deck-Logs) |
+| Super Deck Recorder | Utilities | [SuperSkypper/super-deck-recording](https://github.com/SuperSkypper/super-deck-recording) |
+| Context Sorter | Utilities | [JDLKMR/Decky-Context-Sorter](https://github.com/JDLKMR/Decky-Context-Sorter) |
 
 ## Where the plugins come from
 
