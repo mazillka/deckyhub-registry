@@ -1390,6 +1390,14 @@ python scripts/build_decky_store.py releases.json out/store
 | Super Deck Logs | Utilities | [SuperSkypper/Super-Deck-Logs](https://github.com/SuperSkypper/Super-Deck-Logs) |
 | Super Deck Recorder | Utilities | [SuperSkypper/super-deck-recording](https://github.com/SuperSkypper/super-deck-recording) |
 | Context Sorter | Utilities | [JDLKMR/Decky-Context-Sorter](https://github.com/JDLKMR/Decky-Context-Sorter) |
+| RP5 Speaker Tune | Game Libraries | [OunissiDhiaEddine/RP5-AOSAF](https://github.com/OunissiDhiaEddine/RP5-AOSAF) |
+| Unabridged Remote | Utilities | [svchostexe/decky-unabridged-remote](https://github.com/svchostexe/decky-unabridged-remote) |
+| Emuchievements Plus | Game Libraries | [MrKiirya/Emuchievements-Plus](https://github.com/MrKiirya/Emuchievements-Plus) |
+| Decky Levels | Customization | [Rayekkk/DeckyLevels](https://github.com/Rayekkk/DeckyLevels) |
+| Steam PiP | Utilities | [zaskadev/SteamPiP](https://github.com/zaskadev/SteamPiP) |
+| Decky-ZeroFG-VK | Frame Generation | [sherkovpt/Decky-ZeroFG-VK](https://github.com/sherkovpt/Decky-ZeroFG-VK) |
+| ReelDeck | Performance | [ilsoloro-dotcom/ReelDeck](https://github.com/ilsoloro-dotcom/ReelDeck) |
+| Decky Mod 管理器 | Mod Managers | [renyumeng1/decky-mod-manager](https://github.com/renyumeng1/decky-mod-manager) |
 
 ## Where the plugins come from
 
