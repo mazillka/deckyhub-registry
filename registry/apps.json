@@ -11479,6 +11479,78 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Context Sorter"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "rp5-aosaf",
+      "name": "RP5 Speaker Tune",
+      "description": "One-tap speaker correction for the Retroid Pocket 5 and Flip 2 on Armada OS.",
+      "repo": "OunissiDhiaEddine/RP5-AOSAF",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["RP5 Speaker Tune"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-unabridged-remote",
+      "name": "Unabridged Remote",
+      "description": "Quick Access controls for the Unabridged audiobook app.",
+      "repo": "svchostexe/decky-unabridged-remote",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Unabridged Remote"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "emuchievements-plus",
+      "name": "Emuchievements Plus",
+      "description": "Fork of Emuchievements that fills the game page tabs with RetroAchievements data",
+      "repo": "MrKiirya/Emuchievements-Plus",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Emuchievements Plus"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckylevels",
+      "name": "Decky Levels",
+      "description": "Matching brightness and volume bars for Steam, in games too.",
+      "repo": "Rayekkk/DeckyLevels",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Decky Levels"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "steampip",
+      "name": "Steam PiP",
+      "description": "Floating picture-in-picture video and music while you play.",
+      "repo": "zaskadev/SteamPiP",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Steam PiP"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-zerofg-vk",
+      "name": "Decky-ZeroFG-VK",
+      "description": "ZeroFG frame generation for Vulkan games, for Steam Deck and ArmadaOS handhelds.",
+      "repo": "sherkovpt/Decky-ZeroFG-VK",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["Decky-ZeroFG-VK"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "reeldeck",
+      "name": "ReelDeck",
+      "description": "Browse Steam Deck Repo and switch local animations.",
+      "repo": "ilsoloro-dotcom/ReelDeck",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["ReelDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "renyumeng1-decky-mod-manager",
+      "name": "Decky Mod 管理器",
+      "description": "原生 SteamOS 风格 Decky Loader 中文 Mod 管理器：自动识别全部已装游戏与封面、硬链接无损部署、局域网拖放传包",
+      "repo": "renyumeng1/decky-mod-manager",
+      "category": "Mod Managers",
+      "detect": { "type": "decky-plugin", "names": ["Decky Mod 管理器"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
