@@ -11560,6 +11560,15 @@
       "category": "Mod Managers",
       "detect": { "type": "decky-plugin", "names": ["Decky Mod 管理器"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "recompdeck",
+      "name": "RecompDeck",
+      "description": "Update and install RecompLauncher recomps from Decky Loader's Quick Access Menu.",
+      "repo": "Cobesz/RecompDeck",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["RecompDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }

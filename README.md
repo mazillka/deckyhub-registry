@@ -1399,6 +1399,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky-ZeroFG-VK | Frame Generation | [sherkovpt/Decky-ZeroFG-VK](https://github.com/sherkovpt/Decky-ZeroFG-VK) |
 | ReelDeck | Performance | [ilsoloro-dotcom/ReelDeck](https://github.com/ilsoloro-dotcom/ReelDeck) |
 | Decky Mod 管理器 | Mod Managers | [renyumeng1/decky-mod-manager](https://github.com/renyumeng1/decky-mod-manager) |
+| RecompDeck | Game Libraries | [Cobesz/RecompDeck](https://github.com/Cobesz/RecompDeck) |
 
 ## Where the plugins come from
 
