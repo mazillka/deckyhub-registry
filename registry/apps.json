@@ -11535,6 +11535,159 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
+      "id": "mime-steam",
+      "name": "Mime",
+      "description": "Adds Mime as a Steam Play compatibility tool. Mime itself must be installed separately.",
+      "repo": "vexcited/mime-steam",
+      "category": "Launch Options",
+      "detect": { "type": "decky-plugin", "names": ["Mime"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "exiledeck",
+      "name": "ExileDeck",
+      "description": "Path of Exile 2 interactive price-checker overlay and Runeshape scanner for Steam Deck.",
+      "repo": "skonuksal/ExileDeck",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["ExileDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "cyangata-decky-discord-integration",
+      "name": "Decky Discord Integration",
+      "description": "Runs Flatpak Discord in the background in Game Mode, shows your current game as Rich Presence and turns Discord notifications into Steam toasts.",
+      "repo": "Cyangata/Decky-Discord-Integration",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Discord Integration"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-brightness-control",
+      "name": "Decky Brightness Control",
+      "description": "Adds a brightness slider for external monitors and TVs (DDC/CI) to Steam's Quick Settings.",
+      "repo": "Cyangata/Decky-Brightness-Control",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Brightness Control"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-picture-in-picture",
+      "name": "Picture-in-Picture",
+      "description": "Shows a web page or stream in a small window over your game, with saved addresses and size and position sliders. A fork of Picture in Picture.",
+      "repo": "JDLKMR/Decky-Picture-in-Picture",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Picture-in-Picture"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckpalette",
+      "name": "DeckPalette",
+      "description": "Color looks, sliders and screen effects, with separate colors for each game.",
+      "repo": "jyennes/deckpalette",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["DeckPalette"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-atlas8",
+      "name": "Atlas 8",
+      "description": "Fan, stick-ring and logo lighting, and rumble controls for the Acer Predator Atlas 8 handheld.",
+      "repo": "Mezigore/decky-atlas8",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Atlas 8"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "perigeo",
+      "name": "Perigeo",
+      "description": "Turns your gaming PC on and off from the Steam Deck and plays its games with Moonlight.",
+      "repo": "jfrmorales/perigeo",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Perigeo"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "claude-decky",
+      "name": "Claude Ally",
+      "description": "Opens Claude Code in a game's folder, by text or voice, to install mods and fix compatibility. Unofficial.",
+      "repo": "DeliVali/claude-decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Claude Ally"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-speeddial",
+      "name": "decky-speeddial",
+      "description": "A speed dial page for your browser favorites. Needs the decky-web-server plugin.",
+      "repo": "binarygeek119/decky-speeddial",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["decky-speeddial"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-throne",
+      "name": "Throne VPN",
+      "description": "Controls the Throne VPN client (sing-box) from Game Mode: connect and pick a server.",
+      "repo": "solidkeffir/decky-throne",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Throne VPN"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "couchside-decky",
+      "name": "Couchside",
+      "description": "Installs and manages the Couchside service, which turns your phone into a dashboard, remote console and game controller for your Deck.",
+      "repo": "emerytech/couchside-decky",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Couchside"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-bitwarden",
+      "name": "Decky Bitwarden",
+      "description": "Access your Bitwarden or Vaultwarden vault directly from your Steam Deck.",
+      "repo": "binarygeek119/decky-bitwarden",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Bitwarden"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-hdr-manager",
+      "name": "HDR Manager",
+      "description": "Remembers HDR on/off per game on external HDR displays.",
+      "repo": "jdobes/decky-hdr-manager",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["HDR Manager"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-shortcut-editor",
+      "name": "Shortcut Editor",
+      "description": "Edit the target and start directory of non-Steam shortcuts in Game Mode.",
+      "repo": "Presswerk65/decky-shortcut-editor",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Shortcut Editor"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "hide-family-recent-games",
+      "name": "hide family recent games",
+      "description": "Hides Steam Family games from Recent Games on the home screen.",
+      "repo": "Hashiphoto/hide-family-recent-games",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["hide family recent games"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "malory",
+      "name": "Malory",
+      "description": "Experimental memory scanner and debugger for offline, single-player games, built on Reroll.",
+      "repo": "sterling0x1/malory",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Malory"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "friend-activity",
       "name": "Friend Activity",
       "description": "Native Steam Friend Activity feed in the Quick Access Menu, with Rate up, comments, status posts, and game tags.",
