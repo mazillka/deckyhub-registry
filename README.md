@@ -1398,6 +1398,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Decky Mod 管理器 | Mod Managers | [renyumeng1/decky-mod-manager](https://github.com/renyumeng1/decky-mod-manager) |
 | Friend Activity | Utilities | [destradess/friend-activity-decky](https://github.com/destradess/friend-activity-decky) |
 | ScreenBlank | Utilities | [brunocasado/decky-screen-blank](https://github.com/brunocasado/decky-screen-blank) |
+| 2P | Utilities | [zxypro1/decky-2p](https://github.com/zxypro1/decky-2p) |
 
 ## Where the plugins come from
 
