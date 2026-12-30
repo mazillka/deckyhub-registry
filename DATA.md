@@ -10,6 +10,7 @@ Addresses start with `https://raw.githubusercontent.com/mazillka/deckyhub-regist
 | `registry/icons.json` and `registry/icons/<owner>/<repo>.png` | `main`, `develop` | pull requests | plugin | [lowercase repository names and square PNGs](PLUGIN_AUTHORS.md#plugin-icons) |
 | `apps.json` on a `registry-*` release | releases | `registry-release.yml` | plugin | [apps](registry/apps.schema.json) |
 | `releases.json` | `release-index`, `release-index-develop` | `release-index.yml` | plugin, site, registry workflows | [releases](registry/releases.schema.json) |
+| `releases-lite.json` | `release-index`, `release-index-develop` | `release-index.yml` | nothing of ours: for other plugin loaders and tools. `releases.json` without the release notes | [releases](registry/releases.schema.json) |
 | `stats.json` | `release-index`, `release-index-develop` | `release-index.yml` | plugin, site, extension (`release-index` only), registry workflows | [stats](registry/stats.schema.json) |
 | `plugins.json`, `testing.json` | `store-lists` | `store-lists.yml` | `release-index.yml` | the Decky store's own format |
 | `scans.json` | `virus-scans` | `virus-scan.yml` | plugin, external scan workflows, people (the extension links to it) | [scans](registry/scans.schema.json) |

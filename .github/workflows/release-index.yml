@@ -1,7 +1,7 @@
 name: Release index
 
-# Publishes releases.json and stats.json (scripts/build_release_index.py), which DeckyHub
-# reads instead of asking GitHub's API once per listed repo: main's on the release-index
+# Publishes releases.json (releases-lite.json: the same without notes, for other readers) and
+# stats.json (scripts/build_release_index.py), which DeckyHub reads instead of asking GitHub's API once per listed repo: main's on the release-index
 # branch for everyone, develop's on release-index-develop for DeckyHub's pre-release
 # registry setting. Neither branch is protected, so this job can replace each one's
 # single commit every run.
@@ -48,8 +48,10 @@ jobs:
             git fetch -q --depth 1 origin release-index
             mkdir -p "$RUNNER_TEMP/index"
             for file in releases.json stats.json; do git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/index/$file"; done
-            # Missing until main's index has run once with it.
-            git show FETCH_HEAD:downloads-history.json > "$RUNNER_TEMP/index/downloads-history.json" || rm -f "$RUNNER_TEMP/index/downloads-history.json"
+            # Missing until main's index has run once with them.
+            for file in downloads-history.json releases-lite.json; do
+              git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/index/$file" || rm -f "$RUNNER_TEMP/index/$file"
+            done
             echo "copied=true" >> "$GITHUB_OUTPUT"
           fi
       # The stats.json published last: its warnings stand in when the audit can't be read
@@ -123,7 +125,7 @@ jobs:
           git rm -rfq .
           cp "$RUNNER_TEMP"/index/*.json .
           git add releases.json stats.json
-          [[ ! -f downloads-history.json ]] || git add downloads-history.json
+          for file in downloads-history.json releases-lite.json; do [[ ! -f "$file" ]] || git add "$file"; done
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Release index ($MATRIX_BRANCH)"
           git push -fq origin "$TARGET"
         env:
