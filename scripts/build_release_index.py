@@ -64,6 +64,9 @@ the entry's plugin ZIP), plus the 3 newest stable and 3 newest pre-releases when
 Stable channel always finds it. DeckyHub skips the others anyway; leaving them out keeps
 the file it downloads small.
 
+releases-lite.json is releases.json without the release notes (body), about a third of the download, for readers that
+only need versions and files, such as other plugin loaders.
+
 downloads-history.json keeps the first downloads count of each UTC day, per plugin, for the last
 HISTORY_DAYS days: {"days": {"YYYY-MM-DD": {"owner/name": downloads}}}. OLD_HISTORY_JSON is the one
 published last; the release-index branch has no commit history, so the file carries it.
@@ -269,6 +272,11 @@ def slim(release: dict, full_notes: bool = True) -> dict:
         "body": release.get("body") if full_notes else trim_notes(release.get("body")),
         "assets": [{key: asset.get(key) for key in ("name", "browser_download_url", "size", "digest")} for asset in release.get("assets", [])],
     }
+
+
+def without_notes(releases: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """The releases of releases-lite.json: every field but the notes."""
+    return {repo: [{key: value for key, value in release.items() if key != "body"} for release in kept] for repo, kept in releases.items()}
 
 
 def best_effort(lookup, *args):
@@ -584,6 +592,7 @@ def main() -> int:
     (out / "downloads-history.json").write_text(json.dumps(history, separators=(",", ":")), encoding="utf-8")
     # DeckyHub reads releases; the catalog page reads the much smaller stats file.
     (out / "releases.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "releases": index["releases"]}, separators=(",", ":")), encoding="utf-8")
+    (out / "releases-lite.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "releases": without_notes(index["releases"])}, separators=(",", ":")), encoding="utf-8")
     (out / "stats.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "plugins": index["stats"]}, separators=(",", ":")), encoding="utf-8")
     print(f"{len(index['releases'])} repos indexed, {sum(stat['downloads'] for stat in index['stats'].values())} downloads")
     return 0

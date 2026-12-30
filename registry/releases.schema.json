@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/mazillka/deckyhub-registry/main/registry/releases.schema.json",
-  "title": "DeckyHub releases.json (published on the release-index branches)",
-  "description": "Each plugin's recent installable releases, shaped like GitHub's REST releases list, keyed by lowercase owner/name.",
+  "title": "DeckyHub releases.json and releases-lite.json (published on the release-index branches)",
+  "description": "Each plugin's recent installable releases, shaped like GitHub's REST releases list, keyed by lowercase owner/name. releases-lite.json has the same shape without body (the release notes); releases.json always has it.",
   "type": "object",
   "required": [
     "generatedAt",
@@ -35,7 +35,6 @@
         "prerelease",
         "published_at",
         "html_url",
-        "body",
         "assets"
       ],
       "properties": {
