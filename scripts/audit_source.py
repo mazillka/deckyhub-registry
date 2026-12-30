@@ -2,6 +2,7 @@
 
 Matching files do not establish that a release was built from this source.
 """
+import hashlib
 import io
 import re
 import stat
@@ -89,8 +90,13 @@ def _excluded(path):
             parts[-1].endswith(('.min.js', '.bundle.js', '.map')))
 
 
-def _identity(path, entry):
-    return path.rsplit('/', 1)[-1], entry.file_size, entry.CRC
+def _digest(archive, entry):
+    # Git and Windows editors change line endings without changing the code.
+    return hashlib.sha256(archive.read(entry).replace(b'\r\n', b'\n')).digest()
+
+
+def _name(path):
+    return path.rsplit('/', 1)[-1]
 
 
 def compare_source(plugin_zip_path, repo, tag, fetch=None):
@@ -98,6 +104,7 @@ def compare_source(plugin_zip_path, repo, tag, fetch=None):
 
     A file absent at its own path matches a source file of the same name and
     content, since release packaging may move files (backend/ to the root).
+    Line endings (CRLF or LF) don't count as a difference.
 
     Findings mean only that an eligible file differs at its path, or was absent
     there and from every other path under its name.
@@ -123,7 +130,8 @@ def compare_source(plugin_zip_path, repo, tag, fetch=None):
                 roots = {path.split('/', 1)[0] for path in paths}
                 if len(roots) == 1 and any(path.split('/', 1)[1] == 'plugin.json' for path in paths):
                     plugin = {path.split('/', 1)[1]: entry for path, entry in plugin.items()}
-            moved = {_identity(path, entry): entry for path, entry in source.items()}
+            source = {path: _digest(source_zip, entry) for path, entry in source.items()}
+            moved = {(_name(path), digest) for path, digest in source.items()}
             findings = []
             skipped = False
             checked = 0
@@ -136,13 +144,13 @@ def compare_source(plugin_zip_path, repo, tag, fetch=None):
                     skipped = True
                     continue
                 checked += 1
-                other = source.get(path) or moved.get(_identity(path, entry))
-                if other is None:
+                digest = _digest(plugin_zip, entry)
+                if path not in source and (_name(path), digest) not in moved:
                     if len(findings) < MAX_FINDINGS:
                         findings.append({'rule': 'source_path_missing', 'path': path})
                     else:
                         truncated = True
-                elif plugin_zip.read(entry) != source_zip.read(other):
+                elif path in source and digest != source[path]:
                     if len(findings) < MAX_FINDINGS:
                         findings.append({'rule': 'source_file_differs', 'path': path})
                     else:
