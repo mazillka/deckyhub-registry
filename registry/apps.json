@@ -2063,15 +2063,6 @@
       "asset": { "include": ["decky"], "exclude": ["source"] }
     },
     {
-      "id": "steamdeck-discord-status",
-      "name": "Decky Status",
-      "description": "Displays current Steam Deck game in Discord without needing Discord running in the background.",
-      "repo": "sadxpc/steamdeck-discord-status",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["Decky Status"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-dns-unblock",
       "name": "DNS Unblock",
       "description": "Bypass ISP DNS blocking on any Wi-Fi using encrypted DNS (DoH), with safe fallback to the network default.",
@@ -3486,15 +3477,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-wifi-streaming-optimizer",
-      "name": "WiFi Optimizer Streaming",
-      "description": "WiFi optimizations for game streaming, applied automatically only while a streaming app runs.",
-      "repo": "bassobr/Decky-Wifi-Streaming-Optimizer",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["WiFi Optimizer Streaming"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-auto-ac3",
       "name": "Dolby Digital 5.1",
       "description": "Activa transcodificación AC-3 5.1 en tiempo real para HDMI en SteamOS.",
@@ -4655,15 +4637,6 @@
       "repo": "aaron-pengx/ntfs-mount-keeper",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["NTFS Mount Keeper"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "decky-cachyos-updater",
-      "name": "CachyOS Updater",
-      "description": "Check for and install CachyOS Handheld Edition system updates from Game Mode - no Desktop Mode needed.",
-      "repo": "bassobr/Decky-CachyOS-Updater",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["CachyOS Updater"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
