@@ -48,6 +48,12 @@ class SourceComparisonTests(unittest.TestCase):
         self.assertEqual(result['findings'], [{'rule': 'source_path_missing', 'path': 'copy.py'},
                                              {'rule': 'source_path_missing', 'path': 'util.py'}])
 
+    def test_line_endings_are_not_a_difference(self):
+        # A ZIP packed on Windows, its files at the same path and moved; a real change is still reported.
+        result = self.compare({'main.py': 'a\r\nb\r\n', 'util.py': 'c\r\n', 'evil.py': 'a\r\nX\r\n'},
+                              archive({'r/main.py': 'a\nb\n', 'r/backend/util.py': 'c\n', 'r/evil.py': 'a\nb\n'}))
+        self.assertEqual(result['findings'], [{'rule': 'source_file_differs', 'path': 'evil.py'}])
+
     def test_excluded_content_marks_incomplete(self):
         result = self.compare({'main.py': 'x', 'dist/index.js': 'generated'}, archive({'r/main.py': 'x'}))
         self.assertEqual(result['result'], 'incomplete')
