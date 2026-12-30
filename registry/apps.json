@@ -9181,6 +9181,7 @@
       "description": "Replaces Steam's Home and Library with its own for your Steam games, and adds a For You page with deals, charts and play stats.",
       "repo": "bertology1/mortred",
       "category": "Customization",
+      "releaseTagInclude": "steamos-v",
       "detect": { "type": "decky-plugin", "names": ["Game Atlas"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
@@ -11713,6 +11714,42 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["2P"] },
       "asset": { "include": ["2p-", ".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "recompdeck",
+      "name": "RecompDeck",
+      "description": "Installs and updates RecompLauncher recompiled games from the Quick Access Menu, and syncs their saves with RomM.",
+      "repo": "Cobesz/RecompDeck",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["RecompDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckyoptimako",
+      "name": "OptiMako",
+      "description": "Sets up MAKO frame generation and OptiScaler FSR 4 upscaling for each game, on their own or together, and manages the launch options.",
+      "repo": "Fing3rSalad/DeckyOptiMako",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["OptiMako"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "slim-home",
+      "name": "Slim Home",
+      "description": "Replaces the Steam home screen with a console-style one in eight looks, and restyles the game page to match.",
+      "repo": "jyennes/slim-home",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Slim Home"] },
+      "asset": { "include": ["SlimHome.zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-proton-fsr",
+      "name": "Decky Proton FSR",
+      "description": "Sets up FSR 4 upscaling, MAKO or LSFG-VK frame generation, OptiScaler, Eclipse mods and a performance overlay for each game.",
+      "repo": "sunim87/decky-proton-fsr",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Decky Proton FSR"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
