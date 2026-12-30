@@ -351,7 +351,6 @@ python scripts/build_decky_store.py releases.json out/store
 | YouTube PiP | Utilities | [otisabiburada/decky-video-pip](https://github.com/otisabiburada/decky-video-pip) |
 | slipstream | Utilities | [vindeckyy/slipstream](https://github.com/vindeckyy/slipstream) |
 | Open Game Launcher | Performance | [MikeAdamRGB/Open-Game-Launcher](https://github.com/MikeAdamRGB/Open-Game-Launcher) |
-| Decky Status | Utilities | [sadxpc/steamdeck-discord-status](https://github.com/sadxpc/steamdeck-discord-status) |
 | DNS Unblock | Utilities | [Ch1mpleo/decky-dns-unblock](https://github.com/Ch1mpleo/decky-dns-unblock) |
 | OMFG | Frame Generation | [xXJSONDeruloXx/omfg-deck](https://github.com/xXJSONDeruloXx/omfg-deck) |
 | Nested Desktop | Utilities | [xXJSONDeruloXx/decky-nested-desktop](https://github.com/xXJSONDeruloXx/decky-nested-desktop) |
@@ -508,7 +507,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Handheld RGB | Controllers | [drewano/decky-handheld-rgb](https://github.com/drewano/decky-handheld-rgb) |
 | WaydroidToolbox | Utilities | [linkj-r/decky-waydroid-toolbox](https://github.com/linkj-r/decky-waydroid-toolbox) |
 | STT Keyboard | Utilities | [sebastianuxd/decky-stt-keyboard](https://github.com/sebastianuxd/decky-stt-keyboard) |
-| WiFi Optimizer Streaming | Utilities | [bassobr/Decky-Wifi-Streaming-Optimizer](https://github.com/bassobr/Decky-Wifi-Streaming-Optimizer) |
 | Dolby Digital 5.1 | Utilities | [inthe92/decky-auto-ac3](https://github.com/inthe92/decky-auto-ac3) |
 | Decky LLM Translator | Utilities | [Raindropx/Decky-LLM-Translator](https://github.com/Raindropx/Decky-LLM-Translator) |
 | Translator LLM | Utilities | [worldnine/Decky-Translator-LLM](https://github.com/worldnine/Decky-Translator-LLM) |
@@ -579,7 +577,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Mihomo | Customization | [ccc007ccc/mihomo-decky](https://github.com/ccc007ccc/mihomo-decky) |
 | DeckBridge | Utilities | [Janleyx/DeckBridge](https://github.com/Janleyx/DeckBridge) |
 | AutoWhite | Utilities | [GaricST/AutoWhite](https://github.com/GaricST/AutoWhite) |
-| WoW Addons | Launch Options | [bassobr/decky-wowup](https://github.com/bassobr/decky-wowup) |
 | BootVolume | Customization | [branchingjade/boot-volume](https://github.com/branchingjade/boot-volume) |
 | DeckyAlly | Controllers | [XiaoMinghui/DeckyAlly](https://github.com/XiaoMinghui/DeckyAlly) |
 | Hour Notifications | Utilities | [mpcallahan/DeckyHourNotifications](https://github.com/mpcallahan/DeckyHourNotifications) |
@@ -638,7 +635,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Nimo RGB | Customization | [fewtarius/nimo-rgb](https://github.com/fewtarius/nimo-rgb) |
 | 16:10 Fixes | Utilities | [nucat176/decky-16x10-fixes](https://github.com/nucat176/decky-16x10-fixes) |
 | NTFS Mount Keeper | Utilities | [aaron-pengx/ntfs-mount-keeper](https://github.com/aaron-pengx/ntfs-mount-keeper) |
-| CachyOS Updater | Utilities | [bassobr/Decky-CachyOS-Updater](https://github.com/bassobr/Decky-CachyOS-Updater) |
 | Flight Mode Prep | Performance | [Sabissimo/decky-flight-mode-prep](https://github.com/Sabissimo/decky-flight-mode-prep) |
 | Handheld Daemon | Utilities | [honjow/hhd-decky](https://github.com/honjow/hhd-decky) |
 | RayNeo Control | Customization | [YifePlayte/RayNeo-Control](https://github.com/YifePlayte/RayNeo-Control) |
@@ -1137,6 +1133,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Non-Steam Matcher | Game Libraries | [tmghd272/decky-non-steam-matcher](https://github.com/tmghd272/decky-non-steam-matcher) |
 | DiscDeck | Controllers | [zany130/DiscDeck](https://github.com/zany130/DiscDeck) |
 | Native Home | Customization | [qualbyyy/decky-native-home](https://github.com/qualbyyy/decky-native-home) |
+| Game Atlas | Customization | [bertology1/mortred](https://github.com/bertology1/mortred) |
 | Decky Claude | Utilities | [mooseses/decky-claude](https://github.com/mooseses/decky-claude) |
 | Claw Rumble Fix | Controllers | [tinghaishijie/claw-rumble-fix](https://github.com/tinghaishijie/claw-rumble-fix) |
 | GreenScaler | Frame Generation | [vaporgreen/GreenScaler](https://github.com/vaporgreen/GreenScaler) |
@@ -1390,6 +1387,38 @@ python scripts/build_decky_store.py releases.json out/store
 | Super Deck Logs | Utilities | [SuperSkypper/Super-Deck-Logs](https://github.com/SuperSkypper/Super-Deck-Logs) |
 | Super Deck Recorder | Utilities | [SuperSkypper/super-deck-recording](https://github.com/SuperSkypper/super-deck-recording) |
 | Context Sorter | Utilities | [JDLKMR/Decky-Context-Sorter](https://github.com/JDLKMR/Decky-Context-Sorter) |
+| RP5 Speaker Tune | Game Libraries | [OunissiDhiaEddine/RP5-AOSAF](https://github.com/OunissiDhiaEddine/RP5-AOSAF) |
+| Unabridged Remote | Utilities | [svchostexe/decky-unabridged-remote](https://github.com/svchostexe/decky-unabridged-remote) |
+| Emuchievements Plus | Game Libraries | [MrKiirya/Emuchievements-Plus](https://github.com/MrKiirya/Emuchievements-Plus) |
+| Decky Levels | Customization | [Rayekkk/DeckyLevels](https://github.com/Rayekkk/DeckyLevels) |
+| Steam PiP | Utilities | [zaskadev/SteamPiP](https://github.com/zaskadev/SteamPiP) |
+| Decky-ZeroFG-VK | Frame Generation | [sherkovpt/Decky-ZeroFG-VK](https://github.com/sherkovpt/Decky-ZeroFG-VK) |
+| ReelDeck | Performance | [ilsoloro-dotcom/ReelDeck](https://github.com/ilsoloro-dotcom/ReelDeck) |
+| Decky Mod 管理器 | Mod Managers | [renyumeng1/decky-mod-manager](https://github.com/renyumeng1/decky-mod-manager) |
+| Mime | Launch Options | [vexcited/mime-steam](https://github.com/vexcited/mime-steam) |
+| ExileDeck | Utilities | [skonuksal/ExileDeck](https://github.com/skonuksal/ExileDeck) |
+| Decky Discord Integration | Utilities | [Cyangata/Decky-Discord-Integration](https://github.com/Cyangata/Decky-Discord-Integration) |
+| Decky Brightness Control | Utilities | [Cyangata/Decky-Brightness-Control](https://github.com/Cyangata/Decky-Brightness-Control) |
+| Picture-in-Picture | Utilities | [JDLKMR/Decky-Picture-in-Picture](https://github.com/JDLKMR/Decky-Picture-in-Picture) |
+| DeckPalette | Customization | [jyennes/deckpalette](https://github.com/jyennes/deckpalette) |
+| Atlas 8 | Utilities | [Mezigore/decky-atlas8](https://github.com/Mezigore/decky-atlas8) |
+| Perigeo | Utilities | [jfrmorales/perigeo](https://github.com/jfrmorales/perigeo) |
+| Claude Ally | Utilities | [DeliVali/claude-decky](https://github.com/DeliVali/claude-decky) |
+| decky-speeddial | Utilities | [binarygeek119/decky-speeddial](https://github.com/binarygeek119/decky-speeddial) |
+| Throne VPN | Utilities | [solidkeffir/decky-throne](https://github.com/solidkeffir/decky-throne) |
+| Couchside | Controllers | [emerytech/couchside-decky](https://github.com/emerytech/couchside-decky) |
+| Decky Bitwarden | Utilities | [binarygeek119/decky-bitwarden](https://github.com/binarygeek119/decky-bitwarden) |
+| HDR Manager | Utilities | [jdobes/decky-hdr-manager](https://github.com/jdobes/decky-hdr-manager) |
+| Shortcut Editor | Game Libraries | [Presswerk65/decky-shortcut-editor](https://github.com/Presswerk65/decky-shortcut-editor) |
+| hide family recent games | Game Libraries | [Hashiphoto/hide-family-recent-games](https://github.com/Hashiphoto/hide-family-recent-games) |
+| Malory | Utilities | [sterling0x1/malory](https://github.com/sterling0x1/malory) |
+| Friend Activity | Utilities | [destradess/friend-activity-decky](https://github.com/destradess/friend-activity-decky) |
+| ScreenBlank | Utilities | [brunocasado/decky-screen-blank](https://github.com/brunocasado/decky-screen-blank) |
+| 2P | Utilities | [zxypro1/decky-2p](https://github.com/zxypro1/decky-2p) |
+| RecompDeck | Game Libraries | [Cobesz/RecompDeck](https://github.com/Cobesz/RecompDeck) |
+| OptiMako | Frame Generation | [Fing3rSalad/DeckyOptiMako](https://github.com/Fing3rSalad/DeckyOptiMako) |
+| Slim Home | Customization | [jyennes/slim-home](https://github.com/jyennes/slim-home) |
+| Decky Proton FSR | Performance | [sunim87/decky-proton-fsr](https://github.com/sunim87/decky-proton-fsr) |
 
 ## Where the plugins come from
 
