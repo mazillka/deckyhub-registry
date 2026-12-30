@@ -1399,6 +1399,10 @@ python scripts/build_decky_store.py releases.json out/store
 | Friend Activity | Utilities | [destradess/friend-activity-decky](https://github.com/destradess/friend-activity-decky) |
 | ScreenBlank | Utilities | [brunocasado/decky-screen-blank](https://github.com/brunocasado/decky-screen-blank) |
 | 2P | Utilities | [zxypro1/decky-2p](https://github.com/zxypro1/decky-2p) |
+| RecompDeck | Game Libraries | [Cobesz/RecompDeck](https://github.com/Cobesz/RecompDeck) |
+| OptiMako | Frame Generation | [Fing3rSalad/DeckyOptiMako](https://github.com/Fing3rSalad/DeckyOptiMako) |
+| Slim Home | Customization | [jyennes/slim-home](https://github.com/jyennes/slim-home) |
+| Decky Proton FSR | Performance | [sunim87/decky-proton-fsr](https://github.com/sunim87/decky-proton-fsr) |
 
 ## Where the plugins come from
 
