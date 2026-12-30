@@ -2063,15 +2063,6 @@
       "asset": { "include": ["decky"], "exclude": ["source"] }
     },
     {
-      "id": "steamdeck-discord-status",
-      "name": "Decky Status",
-      "description": "Displays current Steam Deck game in Discord without needing Discord running in the background.",
-      "repo": "sadxpc/steamdeck-discord-status",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["Decky Status"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-dns-unblock",
       "name": "DNS Unblock",
       "description": "Bypass ISP DNS blocking on any Wi-Fi using encrypted DNS (DoH), with safe fallback to the network default.",
@@ -3486,15 +3477,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-wifi-streaming-optimizer",
-      "name": "WiFi Optimizer Streaming",
-      "description": "WiFi optimizations for game streaming, applied automatically only while a streaming app runs.",
-      "repo": "bassobr/Decky-Wifi-Streaming-Optimizer",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["WiFi Optimizer Streaming"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-auto-ac3",
       "name": "Dolby Digital 5.1",
       "description": "Activa transcodificación AC-3 5.1 en tiempo real para HDMI en SteamOS.",
@@ -4655,15 +4637,6 @@
       "repo": "aaron-pengx/ntfs-mount-keeper",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["NTFS Mount Keeper"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "decky-cachyos-updater",
-      "name": "CachyOS Updater",
-      "description": "Check for and install CachyOS Handheld Edition system updates from Game Mode - no Desktop Mode needed.",
-      "repo": "bassobr/Decky-CachyOS-Updater",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["CachyOS Updater"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
@@ -11562,18 +11535,9 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-2p",
-      "name": "2P",
-      "description": "Player Two lets you ask AI about a game or work on a local project in Decky Quick Access.",
-      "repo": "zxypro1/decky-2p",
-      "category": "Utilities",
-      "detect": { "type": "decky-plugin", "names": ["2P"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "mime-steam",
       "name": "Mime",
-      "description": "Use Mime as a Steam Play compatibility tool.",
+      "description": "Adds Mime as a Steam Play compatibility tool. Mime itself must be installed separately.",
       "repo": "vexcited/mime-steam",
       "category": "Launch Options",
       "detect": { "type": "decky-plugin", "names": ["Mime"] },
@@ -11591,7 +11555,7 @@
     {
       "id": "cyangata-decky-discord-integration",
       "name": "Decky Discord Integration",
-      "description": "Runs Flatpak Discord headlessly in Steam Gaming Mode, reports the active game and Linux distro or device via Discord Rich Presence...",
+      "description": "Runs Flatpak Discord in the background in Game Mode, shows your current game as Rich Presence and turns Discord notifications into Steam toasts.",
       "repo": "Cyangata/Decky-Discord-Integration",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Discord Integration"] },
@@ -11600,25 +11564,16 @@
     {
       "id": "decky-brightness-control",
       "name": "Decky Brightness Control",
-      "description": "Control brightness of external monitors and TVs via DDC/CI directly above the Volume and Microphone sliders in Steam's Quick Access Menu.",
+      "description": "Adds a brightness slider for external monitors and TVs (DDC/CI) to Steam's Quick Settings.",
       "repo": "Cyangata/Decky-Brightness-Control",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Decky Brightness Control"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "deckyoptimako",
-      "name": "OptiMako",
-      "description": "Manage MAKO frame generation and OptiScaler FSR 4.1.2 Lite upscaling per game with Decky Loader on Linux",
-      "repo": "Fing3rSalad/DeckyOptiMako",
-      "category": "Frame Generation",
-      "detect": { "type": "decky-plugin", "names": ["OptiMako"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-picture-in-picture",
       "name": "Picture-in-Picture",
-      "description": "Watch your favorite stream while you game!",
+      "description": "Shows a web page or stream in a small window over your game, with saved addresses and size and position sliders. A fork of Picture in Picture.",
       "repo": "JDLKMR/Decky-Picture-in-Picture",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Picture-in-Picture"] },
@@ -11627,7 +11582,7 @@
     {
       "id": "deckpalette",
       "name": "DeckPalette",
-      "description": "Colour looks, sliders and screen effects, with separate colours per game.",
+      "description": "Color looks, sliders and screen effects, with separate colors for each game.",
       "repo": "jyennes/deckpalette",
       "category": "Customization",
       "detect": { "type": "decky-plugin", "names": ["DeckPalette"] },
@@ -11636,16 +11591,16 @@
     {
       "id": "decky-atlas8",
       "name": "Atlas 8",
-      "description": "Decky Loader plugin for the Acer Predator Atlas 8: fans, stick-ring and logo lighting, and rumble strength in Steam's Quick Access menu",
+      "description": "Fan, stick-ring and logo lighting, and rumble controls for the Acer Predator Atlas 8 handheld.",
       "repo": "Mezigore/decky-atlas8",
-      "category": "Controllers",
+      "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Atlas 8"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "perigeo",
       "name": "Perigeo",
-      "description": "Enciende y apaga tu PC de juego desde la Steam Deck y juega con Moonlight.",
+      "description": "Turns your gaming PC on and off from the Steam Deck and plays its games with Moonlight.",
       "repo": "jfrmorales/perigeo",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Perigeo"] },
@@ -11654,25 +11609,16 @@
     {
       "id": "claude-decky",
       "name": "Claude Ally",
-      "description": "Abre Claude Code en la carpeta de cada juego, con texto o voz, para instalar mods y arreglar compatibilidad. No oficial.",
+      "description": "Opens Claude Code in a game's folder, by text or voice, to install mods and fix compatibility. Unofficial.",
       "repo": "DeliVali/claude-decky",
-      "category": "Launch Options",
+      "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Claude Ally"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
-      "id": "deckystore",
-      "name": "DeckyStore",
-      "description": "DeckyStore · 面向 Steam Deck 的 Decky Loader 插件，支持整库搜索、个人云盘、下载管理和 Steam 快捷方式导入",
-      "repo": "baixiaoshengofficial/DeckyStore",
-      "category": "Game Libraries",
-      "detect": { "type": "decky-plugin", "names": ["DeckyStore"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
       "id": "decky-speeddial",
       "name": "decky-speeddial",
-      "description": "A speed dial / favorites new-tab page for Steam Deck, served via the decky-web-server plugin.",
+      "description": "A speed dial page for your browser favorites. Needs the decky-web-server plugin.",
       "repo": "binarygeek119/decky-speeddial",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["decky-speeddial"] },
@@ -11681,7 +11627,7 @@
     {
       "id": "decky-throne",
       "name": "Throne VPN",
-      "description": "Control Throne (sing-box: VLESS/Reality, XHTTP, Hysteria2, Trojan, Shadowsocks...) from Game Mode: connect, pick a server...",
+      "description": "Controls the Throne VPN client (sing-box) from Game Mode: connect and pick a server.",
       "repo": "solidkeffir/decky-throne",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Throne VPN"] },
@@ -11690,7 +11636,7 @@
     {
       "id": "couchside-decky",
       "name": "Couchside",
-      "description": "Turn your phone into your Steam Deck / SteamOS box's dashboard, console, and controller — and a remote for your TV.",
+      "description": "Installs and manages the Couchside service, which turns your phone into a dashboard, remote console and game controller for your Deck.",
       "repo": "emerytech/couchside-decky",
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Couchside"] },
@@ -11724,15 +11670,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-screen-blank",
-      "name": "ScreenBlank",
-      "description": "Turns the Deck screen off while the controller keeps working normally.",
-      "repo": "brunocasado/decky-screen-blank",
-      "category": "Controllers",
-      "detect": { "type": "decky-plugin", "names": ["ScreenBlank"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "hide-family-recent-games",
       "name": "hide family recent games",
       "description": "Hides Steam Family games from Recent Games on the home screen.",
@@ -11744,11 +11681,38 @@
     {
       "id": "malory",
       "name": "Malory",
-      "description": "Malory v0.9.6 no-Unity source prerelease. Experimental offline game diagnostics and developer tooling.",
+      "description": "Experimental memory scanner and debugger for offline, single-player games, built on Reroll.",
       "repo": "sterling0x1/malory",
-      "category": "Performance",
+      "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Malory"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "friend-activity",
+      "name": "Friend Activity",
+      "description": "Native Steam Friend Activity feed in the Quick Access Menu, with Rate up, comments, status posts, and game tags.",
+      "repo": "destradess/friend-activity-decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Friend Activity"] },
+      "asset": { "include": ["Friend-Activity-", ".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "screenblank",
+      "name": "ScreenBlank",
+      "description": "Turns the Steam Deck screen off while the controller keeps working normally.",
+      "repo": "brunocasado/decky-screen-blank",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["ScreenBlank"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-2p",
+      "name": "2P",
+      "description": "An AI agent built for Steam Deck. Ask about your current game screen, dictate with local Whisper, and edit code from Quick Access.",
+      "repo": "zxypro1/decky-2p",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["2P"] },
+      "asset": { "include": ["2p-", ".zip"], "exclude": ["source"] }
     }
   ]
 }
