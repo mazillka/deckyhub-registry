@@ -11741,6 +11741,141 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Decky Proton FSR"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "phone-bridge",
+      "name": "Phone Bridge",
+      "description": "Use your phone as a keyboard, touchpad, clipboard, file transfer and remote for the Steam Deck over Wi-Fi.",
+      "repo": "ePSI9029/phone-bridge",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Phone Bridge"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-vaultime",
+      "name": "decky-vaultime",
+      "description": "Start Vaultime's Game Mode tracker from the Quick Access Menu or automatically on Game Mode entry, and see the playtime it counts.",
+      "repo": "Clusters/decky-vaultime",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["decky-vaultime"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "aster-linux",
+      "name": "Aster",
+      "description": "Aster's Home screen for Steam Game Mode: full-screen art, game logo, cover shelf, playtime and trailers.",
+      "repo": "suservu123/aster-linux",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Aster"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-input-rate",
+      "name": "Input Rate",
+      "description": "Choose the Steam Input polling interval from Quick Access.",
+      "repo": "tomkimberlin/decky-input-rate",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Input Rate"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "gamedeck",
+      "name": "GameDeck",
+      "description": "A store and a library for PC games built into Steam, controller-first, for Decky Loader.",
+      "repo": "GaetRekt/GameDeck",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["GameDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "romdeck",
+      "name": "ROMDeck",
+      "description": "Controller-first ROM store and library for Steam Game Mode: catalogue, emulators, BIOS checks and Steam shortcuts.",
+      "repo": "GaetRekt/ROMDeck",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["ROMDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-tinytalk",
+      "name": "TinyTalk",
+      "description": "Hold a grip for offline dictation in English, Russian or Ukrainian. Recognize local Steam games and personal words.",
+      "repo": "Bezzz23/decky-tinytalk",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["TinyTalk"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "triggercalibrate",
+      "name": "Trigger Calibrate",
+      "description": "Calibrate analog trigger ranges.",
+      "repo": "InfernoEye/TriggerCalibrate",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Trigger Calibrate"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-xess",
+      "name": "decky-xess",
+      "description": "XeSS on the XMX units of Intel Xe2/Xe3 GPUs, per game, through xess-xmx-linux. Installed from GitHub only.",
+      "repo": "Mezigore/decky-xess",
+      "category": "Launch Options",
+      "detect": { "type": "decky-plugin", "names": ["decky-xess"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "novahome",
+      "name": "NovaHome",
+      "description": "Un accueil de console pour le mode Jeu de Steam (Decky) · A console home screen for Steam's Game Mode (Decky)",
+      "repo": "GaetRekt/NovaHome",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["NovaHome"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckytide",
+      "name": "DeckyTide",
+      "description": "Steam Deck Home with native game artwork, a black fallback and circular shortcuts.",
+      "repo": "Berna1337/DeckyTide",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckyTide"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "prism-decky",
+      "name": "Prism Decky",
+      "description": "Unofficial mini player for Prism Music, using its paired Web Remote.",
+      "repo": "chewygander/Prism-Decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Prism Decky"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-quickstore",
+      "name": "QuickStore",
+      "description": "Open the Steam store page from the game action row.",
+      "repo": "Kristijan22/decky-quickstore",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["QuickStore"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-toastcast",
+      "name": "ToastCast",
+      "description": "See official warnings on your game screen, and follow your favourite soccer teams live.",
+      "repo": "jweck/decky-toastcast",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["ToastCast"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "betterinstantreplay-allcontrollers",
+      "name": "Better Instant Replay – All Controllers",
+      "description": "Community fork of Better Instant Replay adding support for external and generic Linux game controllers, including Xbox...",
+      "repo": "zvinixx/BetterInstantReplay-AllControllers",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["Better Instant Replay – All Controllers"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
