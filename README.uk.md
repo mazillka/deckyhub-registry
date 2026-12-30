@@ -52,7 +52,7 @@ DeckyHub завантажує [`registry/apps.json`](registry/apps.json) при 
 
 ### Індекс релізів
 
-DeckyHub також читає останні релізи кожного плагіна зі списку з одного файлу (5 найновіших придатних до встановлення релізів плюс найновіший стабільний, якщо він старший), щоб не витрачати виклик GitHub API на кожен плагін (60 на годину без токена). [Workflow release-index](.github/workflows/release-index.yml) щогодини та після кожної зміни `apps.json` запускає [`scripts/build_release_index.py`](scripts/build_release_index.py) і публікує `releases.json` у гілці [`release-index`](https://github.com/mazillka/deckyhub-registry/tree/release-index). Новий реліз може з'явитися в DeckyHub із затримкою до години.
+DeckyHub також читає останні релізи кожного плагіна зі списку з одного файлу (5 найновіших придатних до встановлення релізів плюс найновіший стабільний, якщо він старший), щоб не витрачати виклик GitHub API на кожен плагін (60 на годину без токена). [Workflow release-index](.github/workflows/release-index.yml) щогодини та після кожної зміни `apps.json` запускає [`scripts/build_release_index.py`](scripts/build_release_index.py) і публікує `releases.json` у гілці [`release-index`](https://github.com/mazillka/deckyhub-registry/tree/release-index). `releases-lite.json` поруч містить те саме без описів релізів: для інших завантажувачів та інструментів, яким потрібні лише версії й файли. Новий реліз може з'явитися в DeckyHub із затримкою до години.
 
 ### Статистика та значки каталогу
 

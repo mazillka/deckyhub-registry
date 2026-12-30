@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_release_index import WARNINGS, plugin_stats, store_entry  # noqa: E402
+from build_release_index import WARNINGS, build, plugin_stats, store_entry, without_notes  # noqa: E402
 from virus_scan import lite_summary, plugin_summary  # noqa: E402
 
 # CI checks out the readers next to this repository; without a checkout their tests are skipped.
@@ -62,6 +62,18 @@ class SchemaTests(unittest.TestCase):
         for summary in (plugins, lite_summary(plugins)):
             schema("plugins.schema.json").validate({"generatedAt": "2026-11-27T00:00:00Z", "plugins": summary})
         schema("scans.schema.json").validate({"generatedAt": "2026-11-27T00:00:00Z", "files": files})
+
+    def test_the_release_files_match_their_schema_and_the_lite_one_lacks_only_the_notes(self):
+        asset = {"name": "plugin.zip", "browser_download_url": "https://x/plugin.zip", "size": 1, "digest": "sha256:ab"}
+        release = {"tag_name": "v1", "name": "One", "published_at": "2026-01-01T00:00:00Z", "html_url": "https://x/v1", "body": "Notes", "assets": [asset]}
+        full = build([ENTRY], lambda repo: [release], lambda entry, releases: {}, version=lambda asset: "1.0.0")["releases"]
+        lite = without_notes(full)
+        for releases in (full, lite):
+            schema("releases.schema.json").validate({"generatedAt": "2026-01-01T00:00:00Z", "releases": releases})
+        [kept] = full["o/a"]
+        self.assertEqual(kept["body"], "Notes")
+        self.assertEqual(lite, {"o/a": [{key: value for key, value in kept.items() if key != "body"}]})
+        self.assertEqual(lite["o/a"][0]["pluginVersion"], "1.0.0")
 
     def test_apps_json_matches_its_schema(self):
         APPS.validate(json.loads((ROOT / "registry" / "apps.json").read_text(encoding="utf-8")))
