@@ -11876,6 +11876,15 @@
       "category": "Controllers",
       "detect": { "type": "decky-plugin", "names": ["Better Instant Replay – All Controllers"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "auto-keyboard",
+      "name": "Auto Keyboard",
+      "description": "Opens the Steam keyboard when you tap or click a text field in browsers, Flatpak apps and other apps in Gaming Mode.",
+      "repo": "poislagarde/decky-auto-keyboard",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Auto Keyboard"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
