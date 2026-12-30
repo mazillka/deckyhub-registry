@@ -4109,15 +4109,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-wowup",
-      "name": "WoW Addons",
-      "description": "Update World of Warcraft addons from Game Mode.",
-      "repo": "bassobr/decky-wowup",
-      "category": "Launch Options",
-      "detect": { "type": "decky-plugin", "names": ["WoW Addons"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "boot-volume",
       "name": "BootVolume",
       "description": "Decky Loader plugin: lowers the system volume while the SteamOS boot animation plays, then restores it.",

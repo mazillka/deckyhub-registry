@@ -577,7 +577,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Mihomo | Customization | [ccc007ccc/mihomo-decky](https://github.com/ccc007ccc/mihomo-decky) |
 | DeckBridge | Utilities | [Janleyx/DeckBridge](https://github.com/Janleyx/DeckBridge) |
 | AutoWhite | Utilities | [GaricST/AutoWhite](https://github.com/GaricST/AutoWhite) |
-| WoW Addons | Launch Options | [bassobr/decky-wowup](https://github.com/bassobr/decky-wowup) |
 | BootVolume | Customization | [branchingjade/boot-volume](https://github.com/branchingjade/boot-volume) |
 | DeckyAlly | Controllers | [XiaoMinghui/DeckyAlly](https://github.com/XiaoMinghui/DeckyAlly) |
 | Hour Notifications | Utilities | [mpcallahan/DeckyHourNotifications](https://github.com/mpcallahan/DeckyHourNotifications) |
