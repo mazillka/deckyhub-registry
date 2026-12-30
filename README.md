@@ -1419,6 +1419,21 @@ python scripts/build_decky_store.py releases.json out/store
 | OptiMako | Frame Generation | [Fing3rSalad/DeckyOptiMako](https://github.com/Fing3rSalad/DeckyOptiMako) |
 | Slim Home | Customization | [jyennes/slim-home](https://github.com/jyennes/slim-home) |
 | Decky Proton FSR | Performance | [sunim87/decky-proton-fsr](https://github.com/sunim87/decky-proton-fsr) |
+| Phone Bridge | Utilities | [ePSI9029/phone-bridge](https://github.com/ePSI9029/phone-bridge) |
+| decky-vaultime | Game Libraries | [Clusters/decky-vaultime](https://github.com/Clusters/decky-vaultime) |
+| Aster | Game Libraries | [suservu123/aster-linux](https://github.com/suservu123/aster-linux) |
+| Input Rate | Controllers | [tomkimberlin/decky-input-rate](https://github.com/tomkimberlin/decky-input-rate) |
+| GameDeck | Controllers | [GaetRekt/GameDeck](https://github.com/GaetRekt/GameDeck) |
+| ROMDeck | Controllers | [GaetRekt/ROMDeck](https://github.com/GaetRekt/ROMDeck) |
+| TinyTalk | Utilities | [Bezzz23/decky-tinytalk](https://github.com/Bezzz23/decky-tinytalk) |
+| Trigger Calibrate | Controllers | [InfernoEye/TriggerCalibrate](https://github.com/InfernoEye/TriggerCalibrate) |
+| decky-xess | Launch Options | [Mezigore/decky-xess](https://github.com/Mezigore/decky-xess) |
+| NovaHome | Utilities | [GaetRekt/NovaHome](https://github.com/GaetRekt/NovaHome) |
+| DeckyTide | Utilities | [Berna1337/DeckyTide](https://github.com/Berna1337/DeckyTide) |
+| Prism Decky | Utilities | [chewygander/Prism-Decky](https://github.com/chewygander/Prism-Decky) |
+| QuickStore | Game Libraries | [Kristijan22/decky-quickstore](https://github.com/Kristijan22/decky-quickstore) |
+| ToastCast | Utilities | [jweck/decky-toastcast](https://github.com/jweck/decky-toastcast) |
+| Better Instant Replay – All Controllers | Controllers | [zvinixx/BetterInstantReplay-AllControllers](https://github.com/zvinixx/BetterInstantReplay-AllControllers) |
 
 ## Where the plugins come from
 
