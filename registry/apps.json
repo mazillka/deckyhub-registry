@@ -11921,6 +11921,24 @@
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["LAN Save Sync"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckygameser",
+      "name": "Decky Gameser",
+      "description": "Install game archives and add non-Steam games to your library.",
+      "repo": "xuhom/DeckyGameser",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Decky Gameser"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "wandbridge",
+      "name": "Wand Bridge",
+      "description": "Unofficial Wand setup and single-player trainer controls for SteamOS.",
+      "repo": "Elementalzx14/WandBridge",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Wand Bridge"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
