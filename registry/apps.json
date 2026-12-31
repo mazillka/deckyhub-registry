@@ -11975,6 +11975,24 @@
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Otterdated"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckydittosrmanager",
+      "name": "DittoSR Manager",
+      "description": "Install DittoSR, a light upscaler built from Snapdragon GSR 2, into Steam games in place of FSR 3.1 or XeSS, or into their OptiScaler.",
+      "repo": "PeroTuncay/DeckyDittoSRManager",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["DittoSR Manager"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-steamvr-button",
+      "name": "SteamVR Button",
+      "description": "Shows Decky's button in Steam's VR bar without a lock screen.",
+      "repo": "CiprianFlorin-Ifrim/decky-steamvr-button",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["SteamVR Button"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
