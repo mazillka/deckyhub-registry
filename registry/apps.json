@@ -11966,6 +11966,15 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Ally Crate"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "otterdated-lutris-update-checker",
+      "name": "Otterdated",
+      "description": "Notifies you when a Windows game you start with Lutris has an update or a new DLC on Steam. It installs nothing.",
+      "repo": "akrueger90/otterdated-lutris-update-checker",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Otterdated"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
