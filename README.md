@@ -1419,6 +1419,26 @@ python scripts/build_decky_store.py releases.json out/store
 | OptiMako | Frame Generation | [Fing3rSalad/DeckyOptiMako](https://github.com/Fing3rSalad/DeckyOptiMako) |
 | Slim Home | Customization | [jyennes/slim-home](https://github.com/jyennes/slim-home) |
 | Decky Proton FSR | Performance | [sunim87/decky-proton-fsr](https://github.com/sunim87/decky-proton-fsr) |
+| Phone Bridge | Utilities | [ePSI9029/phone-bridge](https://github.com/ePSI9029/phone-bridge) |
+| decky-vaultime | Game Libraries | [Clusters/decky-vaultime](https://github.com/Clusters/decky-vaultime) |
+| Aster | Game Libraries | [suservu123/aster-linux](https://github.com/suservu123/aster-linux) |
+| Input Rate | Controllers | [tomkimberlin/decky-input-rate](https://github.com/tomkimberlin/decky-input-rate) |
+| GameDeck | Controllers | [GaetRekt/GameDeck](https://github.com/GaetRekt/GameDeck) |
+| ROMDeck | Controllers | [GaetRekt/ROMDeck](https://github.com/GaetRekt/ROMDeck) |
+| TinyTalk | Utilities | [Bezzz23/decky-tinytalk](https://github.com/Bezzz23/decky-tinytalk) |
+| Trigger Calibrate | Controllers | [InfernoEye/TriggerCalibrate](https://github.com/InfernoEye/TriggerCalibrate) |
+| decky-xess | Launch Options | [Mezigore/decky-xess](https://github.com/Mezigore/decky-xess) |
+| NovaHome | Utilities | [GaetRekt/NovaHome](https://github.com/GaetRekt/NovaHome) |
+| DeckyTide | Utilities | [Berna1337/DeckyTide](https://github.com/Berna1337/DeckyTide) |
+| Prism Decky | Utilities | [chewygander/Prism-Decky](https://github.com/chewygander/Prism-Decky) |
+| QuickStore | Game Libraries | [Kristijan22/decky-quickstore](https://github.com/Kristijan22/decky-quickstore) |
+| ToastCast | Utilities | [jweck/decky-toastcast](https://github.com/jweck/decky-toastcast) |
+| Better Instant Replay – All Controllers | Controllers | [zvinixx/BetterInstantReplay-AllControllers](https://github.com/zvinixx/BetterInstantReplay-AllControllers) |
+| Auto Keyboard | Utilities | [poislagarde/decky-auto-keyboard](https://github.com/poislagarde/decky-auto-keyboard) |
+| SplitDeck | Controllers | [GaetRekt/SplitDeck](https://github.com/GaetRekt/SplitDeck) |
+| DeckLink | Utilities | [GaetRekt/DeckLink](https://github.com/GaetRekt/DeckLink) |
+| OwlTun | Utilities | [Firs-Ronnin/OwlTun](https://github.com/Firs-Ronnin/OwlTun) |
+| LAN Save Sync | Game Libraries | [vahuir/decky-lan-save-sync](https://github.com/vahuir/decky-lan-save-sync) |
 
 ## Where the plugins come from
 
@@ -1433,7 +1453,7 @@ Reddit is read only through its OAuth Data API, and only when approved access is
 
 ## Branches
 
-`main` is what DeckyHub reads: every install fetches `registry/apps.json` from it, and the release index is built from it. Changes land on `develop` first: branch from `develop`, open the pull request against `develop`, and merge it with **Squash and merge**. A pull request from `develop` into `main` then ships them; after it's merged, merge `main` back into `develop` with **Create a merge commit**, so the next one doesn't conflict. The discover workflow opens its pull requests against `develop` too. To ship only the plugin list, the [ship-plugins workflow](.github/workflows/ship-plugins.yml) (run from the Actions tab) opens a pull request into `main` with `develop`'s `registry/apps.json` and this README's Repositories table and nothing else, so new plugins don't have to wait for the scripts and workflows on `develop`; merge `main` back into `develop` after it too. `.githooks/pre-commit` blocks commits on `main` and `develop`; turn it on once per checkout with `git config core.hooksPath .githooks`.
+`main` is what DeckyHub reads: every install fetches `registry/apps.json` from it, and the release index is built from it. Changes land on `develop` first: branch from `develop`, open the pull request against `develop`, and merge it with **Squash and merge**. A pull request from `develop` into `main` then ships them (the [ship-registry workflow](.github/workflows/ship-registry.yml), run from the Actions tab, opens it); after it's merged, merge `main` back into `develop` with **Create a merge commit**, so the next one doesn't conflict. The discover workflow opens its pull requests against `develop` too. To ship only the plugin list, the [ship-plugins workflow](.github/workflows/ship-plugins.yml) (run from the Actions tab) opens a pull request into `main` with `develop`'s `registry/apps.json` and this README's Repositories table and nothing else, so new plugins don't have to wait for the scripts and workflows on `develop`; merge `main` back into `develop` after it too. `.githooks/pre-commit` blocks commits on `main` and `develop`; turn it on once per checkout with `git config core.hooksPath .githooks`.
 
 ## Adding a plugin
 

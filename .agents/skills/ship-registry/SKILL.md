@@ -47,6 +47,8 @@ Look for anything that would break installed DeckyHub: a removed or renamed fiel
 
 ## 2. Open the release PR
 
+Run the **Ship registry** workflow (`gh workflow run ship-registry.yml --ref main`). It opens the PR with the plugin changes and commits, and starts the full CI on `develop`. It stops if main already has everything, or if step 3's back-merge is missing. It only exists once it's on `main`; by hand:
+
 ```bash
 gh pr create --base main --head develop --title "release: registry $(date -u +%Y-%m-%d)" --body "<the commits from step 1, one line each>"
 ```
