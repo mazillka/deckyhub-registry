@@ -1444,6 +1444,7 @@ python scripts/build_decky_store.py releases.json out/store
 | CouchAudio | Utilities | [8ctet/decky-couchaudio](https://github.com/8ctet/decky-couchaudio) |
 | decky-chromium | Utilities | [binarygeek119/decky-chromium](https://github.com/binarygeek119/decky-chromium) |
 | Ally Crate | Performance | [IamATLS/ally-crate-decky](https://github.com/IamATLS/ally-crate-decky) |
+| Otterdated | Game Libraries | [akrueger90/otterdated-lutris-update-checker](https://github.com/akrueger90/otterdated-lutris-update-checker) |
 
 ## Where the plugins come from
 
