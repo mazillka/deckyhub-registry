@@ -1439,6 +1439,9 @@ python scripts/build_decky_store.py releases.json out/store
 | DeckLink | Utilities | [GaetRekt/DeckLink](https://github.com/GaetRekt/DeckLink) |
 | OwlTun | Utilities | [Firs-Ronnin/OwlTun](https://github.com/Firs-Ronnin/OwlTun) |
 | LAN Save Sync | Game Libraries | [vahuir/decky-lan-save-sync](https://github.com/vahuir/decky-lan-save-sync) |
+| Decky Gameser | Game Libraries | [xuhom/DeckyGameser](https://github.com/xuhom/DeckyGameser) |
+| decky-rommy | Game Libraries | [binarygeek119/decky-rommy](https://github.com/binarygeek119/decky-rommy) |
+| Wand Bridge | Utilities | [Elementalzx14/WandBridge](https://github.com/Elementalzx14/WandBridge) |
 
 ## Where the plugins come from
 
