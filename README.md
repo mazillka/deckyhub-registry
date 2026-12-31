@@ -1435,6 +1435,10 @@ python scripts/build_decky_store.py releases.json out/store
 | ToastCast | Utilities | [jweck/decky-toastcast](https://github.com/jweck/decky-toastcast) |
 | Better Instant Replay – All Controllers | Controllers | [zvinixx/BetterInstantReplay-AllControllers](https://github.com/zvinixx/BetterInstantReplay-AllControllers) |
 | Auto Keyboard | Utilities | [poislagarde/decky-auto-keyboard](https://github.com/poislagarde/decky-auto-keyboard) |
+| SplitDeck | Controllers | [GaetRekt/SplitDeck](https://github.com/GaetRekt/SplitDeck) |
+| DeckLink | Utilities | [GaetRekt/DeckLink](https://github.com/GaetRekt/DeckLink) |
+| OwlTun | Utilities | [Firs-Ronnin/OwlTun](https://github.com/Firs-Ronnin/OwlTun) |
+| LAN Save Sync | Game Libraries | [vahuir/decky-lan-save-sync](https://github.com/vahuir/decky-lan-save-sync) |
 
 ## Where the plugins come from
 

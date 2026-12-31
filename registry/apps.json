@@ -11878,12 +11878,48 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "auto-keyboard",
+      "id": "decky-auto-keyboard",
       "name": "Auto Keyboard",
       "description": "Opens the Steam keyboard when you tap or click a text field in browsers, Flatpak apps and other apps in Gaming Mode.",
       "repo": "poislagarde/decky-auto-keyboard",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Auto Keyboard"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "splitdeck",
+      "name": "SplitDeck",
+      "description": "Local multiplayer from Steam Game Mode: isolated game instances or built-in shared-screen modes, with one controller per player.",
+      "repo": "GaetRekt/SplitDeck",
+      "category": "Controllers",
+      "detect": { "type": "decky-plugin", "names": ["SplitDeck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decklink",
+      "name": "DeckLink",
+      "description": "Standalone social network for Decky: friends, presence and LAN play, with optional game-provider adapters.",
+      "repo": "GaetRekt/DeckLink",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckLink"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "owltun",
+      "name": "OwlTun",
+      "description": "VPN client for Steam Deck Game Mode. Supports VLESS, WireGuard and OpenVPN.",
+      "repo": "Firs-Ronnin/OwlTun",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["OwlTun"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-lan-save-sync",
+      "name": "LAN Save Sync",
+      "description": "Sync saves of non-Steam games and Steam games without Steam Cloud between your Steam Deck / handheld and your Windows PCs and Macs over...",
+      "repo": "vahuir/decky-lan-save-sync",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["LAN Save Sync"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
