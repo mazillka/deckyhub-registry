@@ -43,7 +43,9 @@ jobs:
             fi
             echo "## Commits"
             echo
-            git log --first-parent --no-merges --since="$since" --format='- %s' HEAD
+            # A PR merged with a merge commit (discover's) is listed by its title; back-merges aren't listed.
+            git log --first-parent --since="$since" --invert-grep --grep='^Merge pull request #[0-9]* from [^/]*/main$' --grep="^Merge .*branch '\(origin/\)\?main'" --format='%x1e%s%n%b' HEAD |
+              awk -v RS='\036' -F'\n' 'NF { title = $1; if (title ~ /^Merge pull request #/ && $2 != "") { split(title, word, " "); title = $2 " (" word[4] ")" } print "- " title }'
             echo
             echo "Opened by the ship-registry workflow, which never merges. Squash-merge it, then merge main back into develop (ship-registry skill, step 3)."
           } > "$RUNNER_TEMP/body.md"
