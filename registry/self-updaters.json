@@ -49,24 +49,6 @@
     "src/backend.ts:21: string, string, string, number], void>(\"utilities/install_plugin\");"
    ]
   },
-  "bassobr/decky-cachyos-updater": {
-   "method": "own",
-   "evidence": [
-    "install.sh:62: SON=$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" 2>/dev/null || true)",
-    "py_modules/cachyupdater/updates.py:122: async def apply_plugin_update(self) -> dict:",
-    "calls: apply_plugin_update -> _apply_plugin_update_inner -> safe_extract_zip",
-    "py_modules/cachyupdater/archives.py:37: z.extractall(dest)"
-   ]
-  },
-  "bassobr/decky-wifi-streaming-optimizer": {
-   "method": "own",
-   "evidence": [
-    "install.sh:55: SON=$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" 2>/dev/null || true)",
-    "py_modules/wifioptimizer/updates.py:180: async def apply_update(self) -> dict:",
-    "calls: apply_update -> _apply_update_inner -> safe_extract_tar",
-    "py_modules/wifioptimizer/archives.py:44: t.extractall(dest, filter=\"data\")"
-   ]
-  },
   "bertology1/mortred": {
    "method": "decky",
    "evidence": [
@@ -81,6 +63,15 @@
     "src/utils/updater.ts:11: t RELEASES_URL = 'https://api.github.com/repos/BigHalalChickenProductions/steamgriddb/releases/latest';",
     "src/utils/updater.ts:73: export const installUpdate = async (release: Release): Promise<boolean> => {",
     "src/utils/updater.ts:77: await backend.call('utilities/install_plugin', release.url, PLUGIN_NAME, release.version, release.sha256, INSTALL_TYPE_UPDATE)"
+   ]
+  },
+  "binarygeek119/decky-speeddial": {
+   "method": "own",
+   "evidence": [
+    "main.py:401: url = \"https://api.github.com/repos/binarygeek119/decky-speeddial/releases/latest\"",
+    "main.py:432: async def do_update(self):",
+    "calls: do_update",
+    "main.py:460: z.extractall(extract_dir)"
    ]
   },
   "breakmylegs/qbittorrent-monitor": {
@@ -158,9 +149,9 @@
   "daggenthal/discordio": {
    "method": "decky",
    "evidence": [
-    "defaults/discordio/updates.py:23: RELEASES_API = \"https://api.github.com/repos/Daggenthal/Discordio/releases?per_page=100\"",
+    "defaults/discordio/updates.py:19: RELEASES_API = \"https://api.github.com/repos/Daggenthal/Discordio/releases?per_page=100\"",
     "src/components/UpdatePanel.tsx:1: import { call, toaster } from \"@decky/api\";",
-    "src/components/UpdatePanel.tsx:125: \"utilities/install_plugin\","
+    "src/components/UpdatePanel.tsx:126: \"utilities/install_plugin\","
    ]
   },
   "darkwolf3411/vpn-decky": {
@@ -202,9 +193,9 @@
    "method": "own",
    "evidence": [
     "get-egpu-buddy.sh:18: TAG=$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p' | head -1)",
-    "decky-plugin/egpu-buddy/main.py:1204: def _update_plugin_files(version):",
+    "decky-plugin/egpu-buddy/main.py:1214: def _update_plugin_files(version):",
     "calls: _update_plugin_files",
-    "decky-plugin/egpu-buddy/main.py:1212: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
+    "decky-plugin/egpu-buddy/main.py:1222: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
    ]
   },
   "deviloufr-ai/rog-ally-decky": {
@@ -248,20 +239,29 @@
     "plugin/src/updater.ts:61: // Argument order matches decky's utilities/install_plugin route."
    ]
   },
+  "emerytech/couchside-decky": {
+   "method": "own",
+   "evidence": [
+    "main.py:102: RELEASE_API = f\"https://api.github.com/repos/{UPDATE_REPO}/releases/latest\"",
+    "main.py:1693: async def self_update(self):",
+    "calls: self_update -> _extract_tarball",
+    "main.py:1086: t.extractall(dest, filter=\"data\")"
+   ]
+  },
   "evoluketion/decky-compat-loader": {
    "method": "decky",
    "evidence": [
     "py_modules/decky_compat/apps.py:89: return (f\"https://api.github.com/repos/{path}/releases?per_page={per_page}\",",
-    "src/backend.ts:233: export const checkSelfUpdate = () => call<[], SelfState>(\"check_self_update\");",
-    "src/backend.ts:250: \"utilities/install_plugin\","
+    "src/backend.ts:237: export const checkSelfUpdate = () => call<[], SelfState>(\"check_self_update\");",
+    "src/backend.ts:254: \"utilities/install_plugin\","
    ]
   },
   "farfaboulette7/nier-ui": {
    "method": "decky",
    "evidence": [
-    "catalogue.py:537: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
-    "src/launcher/LauncherPage.tsx:37: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
-    "src/launcher/Updates.tsx:59: await backend.call(\"utilities/install_plugin\", status.url, PLUGIN_NAME, status.latest, \"\", INSTALL_UPDATE);"
+    "catalogue.py:733: p, f\"https://github.com/{LAUNCHER_REPO}/releases/download/{tag}/{CLI_NAME}\"], timeout=600)",
+    "src/launcher/LauncherPage.tsx:38: import { getUpdateStatus, installUpdate, type UpdateStatus } from \"./Updates\";",
+    "src/launcher/Updates.tsx:50: await backend.call(\"utilities/install_plugin\", status.url, PLUGIN_NAME, status.latest, \"\", INSTALL_UPDATE);"
    ]
   },
   "featherwolf/enhancedgv": {
@@ -308,6 +308,14 @@
     "powerdeck/updates.py:217: zf.extractall(tmpdir)"
    ]
   },
+  "firs-ronnin/owltun": {
+   "method": "decky",
+   "evidence": [
+    "py_modules/owltun/updates.py:13: ATEST_RELEASE = f\"https://api.github.com/repos/{REPOSITORY}/releases/latest\"",
+    "src/Settings.tsx:6: rofile, deleteSubscription, importFile, installUpdate, refreshSubscription, saveProfile,",
+    "src/backend.ts:73: await DeckyBackend.call(\"utilities/install_plugin\", url, \"OwlTun\", version, hash, updateType);"
+   ]
+  },
   "follenpp/lastepoch": {
    "method": "own",
    "evidence": [
@@ -323,6 +331,51 @@
     "main.py:528: f\"https://api.github.com/repos/{REPO}/releases/latest\"], env, timeout=20)",
     "src/Panel.tsx:378: onClick={() => api.installUpdate(upd.url, upd.latest)}>",
     "src/backend.ts:222: return backend.call(\"utilities/install_plugin\", url, \"Deck Mentor\", version, false, 2 /* UPDATE */);"
+   ]
+  },
+  "gaetrekt/decklink": {
+   "method": "own",
+   "evidence": [
+    "py_modules/decklink_update.py:206: url=(f'https://api.github.com/repos/{self.repo}/releases?per_page=30' if self.github",
+    "main.py:1575: async def install_plugin_update(self, tag: str = \"\") -> Dict[str, Any]:",
+    "calls: install_plugin_update -> install -> _extract",
+    "py_modules/decklink_update.py:254: bundle.extractall(stage)"
+   ]
+  },
+  "gaetrekt/gamedeck": {
+   "method": "own",
+   "evidence": [
+    "gamedeck_update.py:365: return f'https://api.github.com/repos/{owner_repo}/releases?per_page=30'",
+    "gamedeck/plugin_auto_update.py:58: async def _auto_plugin_update(self):",
+    "calls: _auto_plugin_update -> install",
+    "gamedeck_update.py:699: zf.extractall(unpack)"
+   ]
+  },
+  "gaetrekt/novahome": {
+   "method": "own",
+   "evidence": [
+    "py_modules/novahome/selfupdate.py:198: return f'{GITHUB_API}/repos/{o}/{r}/releases?per_page=30'",
+    "py_modules/novahome/selfupdate.py:1179: async def selfupdate_install(self, tag=''):",
+    "calls: selfupdate_install -> install -> _inspect",
+    "py_modules/novahome/selfupdate.py:732: zf.extractall(zip_path.parent / 'unpacked')"
+   ]
+  },
+  "gaetrekt/romdeck": {
+   "method": "own",
+   "evidence": [
+    "py_modules/romdeck/emulator_install.py:60: https://github.com/Vita3K/Vita3K-builds/releases/download/4377/Vita3K-x86_64.AppImage\",",
+    "main.py:575: async def install_plugin_update(self,tag='',confirmation_token=''):",
+    "calls: install_plugin_update -> install -> _extract",
+    "py_modules/romdeck/update.py:158: bundle.extractall(stage)"
+   ]
+  },
+  "gaetrekt/splitdeck": {
+   "method": "own",
+   "evidence": [
+    "py_modules/splitdeck/galaxy_lan.py:137: with opener(f'{UPSTREAM}/releases/download/{BUILD}/{asset}', timeout=120) as response:",
+    "py_modules/splitdeck/update.py:1: \"\"\"Small, dependency-free and transactional Decky plugin updater.\"\"\"",
+    "calls: the plugin's updater module",
+    "py_modules/splitdeck/update.py:162: bundle.extractall(stage)"
    ]
   },
   "hard/varta-decky": {
@@ -445,6 +498,14 @@
     "src/update.ts:51: \"utilities/install_plugin\","
    ]
   },
+  "jfrmorales/perigeo": {
+   "method": "decky",
+   "evidence": [
+    "src/lib/update.ts:7: nst LATEST_URL = \"https://api.github.com/repos/jfrmorales/perigeo/releases/latest\";",
+    "src/lib/update.ts:13: const INSTALL_UPDATE = 2;",
+    "src/lib/update.ts:129: const install = backend.callable(\"utilities/install_plugin\");"
+   ]
+  },
   "jinthagerman/prism-deck": {
    "method": "decky",
    "evidence": [
@@ -476,6 +537,14 @@
     "src/updater.ts:11: t RELEASES_API = \"https://api.github.com/repos/justinca92/spindeck/releases/latest\";",
     "src/updater.ts:1: // In-panel update: \"Check for updates\" asks GitHub's public API for the latest",
     "src/updater.ts:77: await backend.call(\"utilities/install_plugin\", info.url, \"Spindeck\", info.version, info.hash, INSTALL_TYPE_UPDATE);"
+   ]
+  },
+  "jyennes/slim-home": {
+   "method": "decky",
+   "evidence": [
+    "preview/steam.ts:133: : `https://github.com/jyennes/slim-home/releases/download/v${version}/SlimHome-v${version}.zip` }],",
+    "src/Panel.tsx:57: function InstallUpdate() {",
+    "src/update/updater.ts:62: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", url, \"Slim Home\", version, sha256, UPDATE);"
    ]
   },
   "k1tsune12/kitsune-steamcord-plus": {
@@ -598,7 +667,7 @@
   "ludocky/kumo-decky": {
    "method": "decky",
    "evidence": [
-    "main.py:118: RELEASES_API = \"https://api.github.com/repos/ludocky/kumo-decky/releases/latest\"",
+    "main.py:119: RELEASES_API = \"https://api.github.com/repos/ludocky/kumo-decky/releases/latest\"",
     "src/index.tsx:11: import { betaChannelOn, checkUpdate, installUpdate, onUpdatePending, setBetaChannelOn, startUpdateWatch, stopUpdateWatch, UpdateIn",
     "src/update.ts:68: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", info.url, \"Kumo\", info.latest, info.sha256 || \"\", UPDATE);"
    ]
@@ -697,6 +766,15 @@
     "decky-dualsense-wired/py_modules/updater.py:96: z.extractall(stage)"
    ]
   },
+  "mrwaip/vpn-deck": {
+   "method": "own",
+   "evidence": [
+    "install.sh:7: URL:-https://github.com/MrWaip/vpn-deck/releases/latest/download/vpn-deck.zip}\"",
+    "main.py:559: def _install_update(self, automatic: bool = False, expected_generation: Optional[int] = None) -> Json:",
+    "calls: _install_update -> install -> _install_locked -> replace_plugin_dir",
+    "py_modules/vpn_deck/updater.py:252: shutil.copytree(staging_dir, prepared_dir)"
+   ]
+  },
   "mubaraknumann/unifideck": {
    "method": "decky",
    "evidence": [
@@ -716,10 +794,10 @@
   "necrosiak/bc250-toolkit-decky": {
    "method": "own",
    "evidence": [
-    "main.py:483: /github.com/movacx/bc250-control-center/releases/download/\"",
-    "main.py:820: async def apply_update(self, url):",
+    "main.py:486: /github.com/movacx/bc250-control-center/releases/download/\"",
+    "main.py:823: async def apply_update(self, url):",
     "calls: apply_update -> apply -> _apply_blocking",
-    "updater.py:182: def _apply_blocking(url: str) -> None:"
+    "updater.py:288: z.extractall(extract_dir)"
    ]
   },
   "necrosiak/bonecast": {
@@ -733,8 +811,8 @@
   "necrosiak/skullkey": {
    "method": "own",
    "evidence": [
-    "main.py:960: ps://api.github.com/repos/{src['repo']}/releases/latest\"",
-    "main.py:1121: async def apply_update(self, url=\"\"):",
+    "main.py:961: ps://api.github.com/repos/{src['repo']}/releases/latest\"",
+    "main.py:1122: async def apply_update(self, url=\"\"):",
     "calls: apply_update -> apply -> _apply_blocking -> _unpack",
     "updater.py:164: z.extractall(dest)"
    ]
@@ -972,6 +1050,15 @@
     "src/updater.ts:58: await backend.call(\"utilities/install_plugin\", info.url, PLUGIN_NAME, info.version, \"\", INSTALL_TYPE_UPDATE);"
    ]
   },
+  "solidkeffir/decky-throne": {
+   "method": "own",
+   "evidence": [
+    "main.py:343: f\"https://api.github.com/repos/{repo}/releases/latest\",",
+    "main.py:631: async def update_plugin(self) -> dict:",
+    "calls: update_plugin -> _update_plugin_blocking -> _extract",
+    "main.py:405: def _extract(zip_path: str, dest: str, folder: str = \"Throne\") -> None:"
+   ]
+  },
   "starkka15/gamevault": {
    "method": "own",
    "evidence": [
@@ -987,6 +1074,14 @@
     "py_modules/optiscaler/constants.py:9: _RELEASES_API = f\"https://api.github.com/repos/{NIGHTLY_REPO}/releases?per_page=60\"",
     "src/hooks/usePluginUpdate.ts:27: export async function installPluginUpdate(update: PluginUpdate) {",
     "src/hooks/usePluginUpdate.ts:38: \"utilities/install_plugin\""
+   ]
+  },
+  "suservu123/aster-linux": {
+   "method": "decky",
+   "evidence": [
+    "src/core/update.ts:33: .startsWith(`https://github.com/${REPO}/releases/download/`)",
+    "src/components/notice.tsx:9: import { foundUpdate, installUpdate, watchUpdate } from \"../core/update\";",
+    "src/core/update.ts:72: (globalThis as any).DeckyBackend.call(\"utilities/install_plugin\", url, \"Aster\", version, hash, 2);"
    ]
   },
   "turiusx/quest-compendium-decky": {
