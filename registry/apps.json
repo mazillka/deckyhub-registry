@@ -5446,7 +5446,7 @@
     {
       "id": "decky-eclipse",
       "name": "Decky Eclipse",
-      "description": "Downloads, installs, backs up and restores 58 ECLIPSE optimization mods for the Steam Deck (Korean).",
+      "description": "Check game builds, install ECLIPSE optimization mods and restore original files and launch options. Available in five languages.",
       "repo": "sunim87/decky-eclipse",
       "category": "Mod Managers",
       "detect": { "type": "decky-plugin", "names": ["Decky Eclipse"] },
