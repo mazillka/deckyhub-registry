@@ -11932,15 +11932,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-rommy",
-      "name": "decky-rommy",
-      "description": "A Decky plugin for RomM - browse and manage your ROM library from Steam Deck",
-      "repo": "binarygeek119/decky-rommy",
-      "category": "Game Libraries",
-      "detect": { "type": "decky-plugin", "names": ["decky-rommy"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "wandbridge",
       "name": "Wand Bridge",
       "description": "Unofficial Wand setup and single-player trainer controls for SteamOS.",
