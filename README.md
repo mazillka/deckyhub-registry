@@ -1441,6 +1441,9 @@ python scripts/build_decky_store.py releases.json out/store
 | LAN Save Sync | Game Libraries | [vahuir/decky-lan-save-sync](https://github.com/vahuir/decky-lan-save-sync) |
 | Decky Gameser | Game Libraries | [xuhom/DeckyGameser](https://github.com/xuhom/DeckyGameser) |
 | Wand Bridge | Utilities | [Elementalzx14/WandBridge](https://github.com/Elementalzx14/WandBridge) |
+| CouchAudio | Utilities | [8ctet/decky-couchaudio](https://github.com/8ctet/decky-couchaudio) |
+| decky-chromium | Utilities | [binarygeek119/decky-chromium](https://github.com/binarygeek119/decky-chromium) |
+| Ally Crate | Performance | [IamATLS/ally-crate-decky](https://github.com/IamATLS/ally-crate-decky) |
 
 ## Where the plugins come from
 

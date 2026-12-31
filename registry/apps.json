@@ -11939,6 +11939,33 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Wand Bridge"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-couchaudio",
+      "name": "CouchAudio",
+      "description": "Play your Steam Deck's sound on two Bluetooth headphones at once.",
+      "repo": "8ctet/decky-couchaudio",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["CouchAudio"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-chromium",
+      "name": "decky-chromium",
+      "description": "A Chromium-style web browser for Steam Deck (DeckWebBrowser-based)",
+      "repo": "binarygeek119/decky-chromium",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["decky-chromium"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ally-crate-decky",
+      "name": "Ally Crate",
+      "description": "Performance modes, TDP and charge limit for ROG devices",
+      "repo": "IamATLS/ally-crate-decky",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Ally Crate"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
