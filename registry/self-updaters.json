@@ -65,6 +65,15 @@
     "src/utils/updater.ts:77: await backend.call('utilities/install_plugin', release.url, PLUGIN_NAME, release.version, release.sha256, INSTALL_TYPE_UPDATE)"
    ]
   },
+  "binarygeek119/decky-chromium": {
+   "method": "own",
+   "evidence": [
+    "main.py:55: url = \"https://api.github.com/repos/binarygeek119/decky-chromium/releases/latest\"",
+    "main.py:86: async def do_update(self):",
+    "calls: do_update",
+    "main.py:114: z.extractall(extract_dir)"
+   ]
+  },
   "binarygeek119/decky-speeddial": {
    "method": "own",
    "evidence": [
@@ -96,6 +105,15 @@
     "py_modules/advisor/protondb.py:33: return f\"https://github.com/{monorepo}/releases/download/protondb-index/{INDEX_FILE}\" if monorepo else \"\"",
     "src/shared/UpdateBadge.tsx:5: loaderBackend, requestUpdate } from \"./selfUpdate\";",
     "src/shared/selfUpdate.ts:11: export const INSTALL_ROUTE = \"utilities/install_plugin\";"
+   ]
+  },
+  "brenticusmaximus/themedeck": {
+   "method": "own",
+   "evidence": [
+    "main.py:37: \"https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp\",",
+    "main.py:974: def _extract_plugin_update(",
+    "calls: _extract_plugin_update",
+    "main.py:974: def _extract_plugin_update("
    ]
   },
   "brunoccst/claude-decky-loader-plugin": {
@@ -193,9 +211,9 @@
    "method": "own",
    "evidence": [
     "get-egpu-buddy.sh:18: TAG=$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p' | head -1)",
-    "decky-plugin/egpu-buddy/main.py:1214: def _update_plugin_files(version):",
+    "decky-plugin/egpu-buddy/main.py:1273: def _update_plugin_files(version):",
     "calls: _update_plugin_files",
-    "decky-plugin/egpu-buddy/main.py:1222: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
+    "decky-plugin/egpu-buddy/main.py:1281: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
    ]
   },
   "deviloufr-ai/rog-ally-decky": {
@@ -313,7 +331,7 @@
    "evidence": [
     "py_modules/owltun/updates.py:13: ATEST_RELEASE = f\"https://api.github.com/repos/{REPOSITORY}/releases/latest\"",
     "src/Settings.tsx:6: rofile, deleteSubscription, importFile, installUpdate, refreshSubscription, saveProfile,",
-    "src/backend.ts:73: await DeckyBackend.call(\"utilities/install_plugin\", url, \"OwlTun\", version, hash, updateType);"
+    "src/backend.ts:74: await DeckyBackend.call(\"utilities/install_plugin\", url, \"OwlTun\", version, hash, updateType);"
    ]
   },
   "follenpp/lastepoch": {
@@ -542,8 +560,8 @@
   "jyennes/slim-home": {
    "method": "decky",
    "evidence": [
-    "preview/steam.ts:133: : `https://github.com/jyennes/slim-home/releases/download/v${version}/SlimHome-v${version}.zip` }],",
-    "src/Panel.tsx:57: function InstallUpdate() {",
+    "preview/steam.ts:136: : `https://github.com/jyennes/slim-home/releases/download/v${version}/SlimHome-v${version}.zip` }],",
+    "src/Panel.tsx:59: function InstallUpdate() {",
     "src/update/updater.ts:62: wait (window as any).DeckyBackend.call(\"utilities/install_plugin\", url, \"Slim Home\", version, sha256, UPDATE);"
    ]
   },
@@ -693,7 +711,7 @@
    "evidence": [
     "src/updater.ts:11: t RELEASES_API = \"https://api.github.com/repos/mazillka/Spindeck-Plus/releases/latest\";",
     "src/updater.ts:1: // In-panel update: \"Check for updates\" asks GitHub's public API for the latest",
-    "src/updater.ts:119: await backend.call(\"utilities/install_plugin\", info.url, \"Spindeck Plus\", info.version, info.hash, INSTALL_TYPE_UPDATE);"
+    "src/updater.ts:120: await backend.call(\"utilities/install_plugin\", info.url, \"Spindeck Plus\", info.version, info.hash, INSTALL_TYPE_UPDATE);"
    ]
   },
   "mdeguzis/decky-proton-pulse": {
@@ -971,9 +989,9 @@
    "method": "own",
    "evidence": [
     "main.py:197: N_RELEASES_API = \"https://api.github.com/repos/zgauthier2000/fsr4-shader-performance-overrides/releases?per_page=30\"",
-    "main.py:5201: def _apply_plugin_update(self, latest: dict) -> list[str]:",
+    "main.py:5244: def _apply_plugin_update(self, latest: dict) -> list[str]:",
     "calls: _apply_plugin_update",
-    "main.py:5201: def _apply_plugin_update(self, latest: dict) -> list[str]:"
+    "main.py:5244: def _apply_plugin_update(self, latest: dict) -> list[str]:"
    ]
   },
   "sauliiin/jedi-reframeshade4all-armada": {
