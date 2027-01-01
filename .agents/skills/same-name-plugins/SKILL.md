@@ -31,7 +31,7 @@ A fork whose `package.json` still names the original is taken for the original o
 
 ## Check before deciding
 
-0. **That the original stays recognised once it loses the name:** the `repository` in its `package.json`, in the releases people have installed, must name the entry's `repo`. An old address doesn't match (CSS Loader's builds name `suchmememanyskill/SDH-CssLoader`, so it is recognised by name only): don't add the suffix then, and don't list the second entry. DeckyHub gives an installed fork its own card without one.
+0. **That the original stays recognised once it loses the name:** the `repository` in its `package.json`, in the releases people have installed, must name the entry's `repo`. An old address matches only when the published `stats.json` lists it in that entry's `formerRepos` and DeckyHub is 3.6.7 or newer (CSS Loader's builds name `suchmememanyskill/SDH-CssLoader`). Older DeckyHub then shows the original as not installed and the fork's card as its unverified copy. If the address isn't in `formerRepos`, don't add the suffix and don't list the second entry.
 1. **Which repository the store builds:** the submodule for the plugin in `SteamDeckHomebrew/decky-plugin-database` (`.gitmodules`, and the commit it pins). A matching name or author is not enough.
 2. `name` in each repository's `plugin.json`, and `repository` in each `package.json`, at the store's pinned commit too.
 3. Each repository's releases: which have a ZIP, and whether the tag matches the version inside.
