@@ -602,7 +602,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Nothing Ear | Performance | [Josemolivaresc/decky-nothing-ear](https://github.com/Josemolivaresc/decky-nothing-ear) |
 | Tower Control | Utilities | [matteocrippa/decky-tower-control](https://github.com/matteocrippa/decky-tower-control) |
 | Roku Remote | Utilities | [UnforgettableJuan/Decky-Roku-Remote](https://github.com/UnforgettableJuan/Decky-Roku-Remote) |
-| Game Optimizer | Performance | [jacobdonahoe/decky-game-optimizer](https://github.com/jacobdonahoe/decky-game-optimizer) |
 | Deck Cloud Saves | Game Libraries | [danielcamilo1/decky-cloud-saves](https://github.com/danielcamilo1/decky-cloud-saves) |
 | NAS Mount | Game Libraries | [joshmans/decky-nas-mount](https://github.com/joshmans/decky-nas-mount) |
 | Reboot Menu | Utilities | [divanikus/decky-reboot-menu](https://github.com/divanikus/decky-reboot-menu) |
@@ -1439,6 +1438,12 @@ python scripts/build_decky_store.py releases.json out/store
 | DeckLink | Utilities | [GaetRekt/DeckLink](https://github.com/GaetRekt/DeckLink) |
 | OwlTun | Utilities | [Firs-Ronnin/OwlTun](https://github.com/Firs-Ronnin/OwlTun) |
 | LAN Save Sync | Game Libraries | [vahuir/decky-lan-save-sync](https://github.com/vahuir/decky-lan-save-sync) |
+| Decky Gameser | Game Libraries | [xuhom/DeckyGameser](https://github.com/xuhom/DeckyGameser) |
+| Wand Bridge | Utilities | [Elementalzx14/WandBridge](https://github.com/Elementalzx14/WandBridge) |
+| CouchAudio | Utilities | [8ctet/decky-couchaudio](https://github.com/8ctet/decky-couchaudio) |
+| decky-chromium | Utilities | [binarygeek119/decky-chromium](https://github.com/binarygeek119/decky-chromium) |
+| Ally Crate | Performance | [IamATLS/ally-crate-decky](https://github.com/IamATLS/ally-crate-decky) |
+| Otterdated | Game Libraries | [akrueger90/otterdated-lutris-update-checker](https://github.com/akrueger90/otterdated-lutris-update-checker) |
 
 ## Where the plugins come from
 

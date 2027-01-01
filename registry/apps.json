@@ -4334,15 +4334,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-game-optimizer",
-      "name": "Game Optimizer",
-      "description": "Automatically fetches and applies community-sourced optimal settings for your installed Steam games.",
-      "repo": "jacobdonahoe/decky-game-optimizer",
-      "category": "Performance",
-      "detect": { "type": "decky-plugin", "names": ["Game Optimizer"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-cloud-saves",
       "name": "Deck Cloud Saves",
       "description": "Sync save files for non-Steam games to your Google Drive, with Steam Cloud style conflict resolution and a Windows companion app.",
@@ -5446,7 +5437,7 @@
     {
       "id": "decky-eclipse",
       "name": "Decky Eclipse",
-      "description": "Downloads, installs, backs up and restores 58 ECLIPSE optimization mods for the Steam Deck (Korean).",
+      "description": "Check game builds, install ECLIPSE optimization mods and restore original files and launch options. Available in five languages.",
       "repo": "sunim87/decky-eclipse",
       "category": "Mod Managers",
       "detect": { "type": "decky-plugin", "names": ["Decky Eclipse"] },
@@ -11920,6 +11911,60 @@
       "repo": "vahuir/decky-lan-save-sync",
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["LAN Save Sync"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckygameser",
+      "name": "Decky Gameser",
+      "description": "Install game archives and add non-Steam games to your library.",
+      "repo": "xuhom/DeckyGameser",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Decky Gameser"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "wandbridge",
+      "name": "Wand Bridge",
+      "description": "Unofficial Wand setup and single-player trainer controls for SteamOS.",
+      "repo": "Elementalzx14/WandBridge",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Wand Bridge"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-couchaudio",
+      "name": "CouchAudio",
+      "description": "Play your Steam Deck's sound on two Bluetooth headphones at once.",
+      "repo": "8ctet/decky-couchaudio",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["CouchAudio"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-chromium",
+      "name": "decky-chromium",
+      "description": "A Chromium-style web browser for Steam Deck (DeckWebBrowser-based)",
+      "repo": "binarygeek119/decky-chromium",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["decky-chromium"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "ally-crate-decky",
+      "name": "Ally Crate",
+      "description": "Performance modes, TDP and charge limit for ROG devices",
+      "repo": "IamATLS/ally-crate-decky",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Ally Crate"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "otterdated-lutris-update-checker",
+      "name": "Otterdated",
+      "description": "Notifies you when a Windows game you start with Lutris has an update or a new DLC on Steam. It installs nothing.",
+      "repo": "akrueger90/otterdated-lutris-update-checker",
+      "category": "Game Libraries",
+      "detect": { "type": "decky-plugin", "names": ["Otterdated"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
