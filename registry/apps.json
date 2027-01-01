@@ -10610,7 +10610,7 @@
     {
       "id": "x20-control-center",
       "name": "X20 Control Center",
-      "description": "Charge limit (80% or full), Travel Mode, per-game TDP and the stick-ring and Xbox button lights for the ROG Xbox Ally X20",
+      "description": "Per-game TDP, charge limit, Travel Mode, lights, fans, controller, vibration, speaker sound and WireGuard VPN for the ROG Xbox Ally X20",
       "repo": "kdryja/x20-control-center",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["X20 Control Center"] },
