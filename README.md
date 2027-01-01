@@ -1451,6 +1451,8 @@ python scripts/build_decky_store.py releases.json out/store
 | SFF Deck | Utilities | [harveyhu2012/sff-dd-decky](https://github.com/harveyhu2012/sff-dd-decky) |
 | Voice Typing | Utilities | [niccoreyes/decky-voice-typing](https://github.com/niccoreyes/decky-voice-typing) |
 | Beeper | Utilities | [niccoreyes/decky-beeper](https://github.com/niccoreyes/decky-beeper) |
+| Legion Center | Performance | [InnoVision-Games/legion-center](https://github.com/InnoVision-Games/legion-center) |
+| External Display Tuner | Utilities | [MvdCoer/external-display-tuner](https://github.com/MvdCoer/external-display-tuner) |
 
 ## Where the plugins come from
 
