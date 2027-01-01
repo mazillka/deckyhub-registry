@@ -49,7 +49,7 @@ jobs:
             mkdir -p "$RUNNER_TEMP/index"
             for file in releases.json stats.json; do git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/index/$file"; done
             # Missing until main's index has run once with them.
-            for file in downloads-history.json releases-lite.json; do
+            for file in downloads-history.json releases-lite.json downloads.json; do
               git show "FETCH_HEAD:$file" > "$RUNNER_TEMP/index/$file" || rm -f "$RUNNER_TEMP/index/$file"
             done
             echo "copied=true" >> "$GITHUB_OUTPUT"
@@ -125,7 +125,7 @@ jobs:
           git rm -rfq .
           cp "$RUNNER_TEMP"/index/*.json .
           git add releases.json stats.json
-          for file in downloads-history.json releases-lite.json; do [[ ! -f "$file" ]] || git add "$file"; done
+          for file in downloads-history.json releases-lite.json downloads.json; do [[ ! -f "$file" ]] || git add "$file"; done
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Release index ($MATRIX_BRANCH)"
           git push -fq origin "$TARGET"
         env:
