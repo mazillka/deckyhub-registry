@@ -1444,6 +1444,8 @@ python scripts/build_decky_store.py releases.json out/store
 | decky-chromium | Utilities | [binarygeek119/decky-chromium](https://github.com/binarygeek119/decky-chromium) |
 | Ally Crate | Performance | [IamATLS/ally-crate-decky](https://github.com/IamATLS/ally-crate-decky) |
 | Otterdated | Game Libraries | [akrueger90/otterdated-lutris-update-checker](https://github.com/akrueger90/otterdated-lutris-update-checker) |
+| DittoSR Manager | Frame Generation | [PeroTuncay/DeckyDittoSRManager](https://github.com/PeroTuncay/DeckyDittoSRManager) |
+| SteamVR Button | Utilities | [CiprianFlorin-Ifrim/decky-steamvr-button](https://github.com/CiprianFlorin-Ifrim/decky-steamvr-button) |
 
 ## Where the plugins come from
 
