@@ -12019,6 +12019,24 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["Beeper"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "legion-center",
+      "name": "Legion Center",
+      "description": "Legion Go remapping, monitored and portable fan profiles, power LED, and battery protection",
+      "repo": "InnoVision-Games/legion-center",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Legion Center"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "external-display-tuner",
+      "name": "External Display Tuner",
+      "description": "Fix a picture that is too dark on a TV or monitor, without touching the Steam Deck's own screen.",
+      "repo": "MvdCoer/external-display-tuner",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["External Display Tuner"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
