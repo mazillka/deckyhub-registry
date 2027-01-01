@@ -1453,6 +1453,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Beeper | Utilities | [niccoreyes/decky-beeper](https://github.com/niccoreyes/decky-beeper) |
 | Legion Center | Performance | [InnoVision-Games/legion-center](https://github.com/InnoVision-Games/legion-center) |
 | External Display Tuner | Utilities | [MvdCoer/external-display-tuner](https://github.com/MvdCoer/external-display-tuner) |
+| Smooth Covers | Performance | [Lucdis/decky-smooth-covers](https://github.com/Lucdis/decky-smooth-covers) |
 
 ## Where the plugins come from
 

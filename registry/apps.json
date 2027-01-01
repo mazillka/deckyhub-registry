@@ -12037,6 +12037,15 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["External Display Tuner"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "smooth-covers",
+      "name": "Smooth Covers",
+      "description": "Plays lightweight copies of animated covers and backgrounds, by default only for the focused game, to stop the library stuttering.",
+      "repo": "Lucdis/decky-smooth-covers",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Smooth Covers"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
