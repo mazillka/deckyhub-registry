@@ -4334,15 +4334,6 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
-      "id": "decky-game-optimizer",
-      "name": "Game Optimizer",
-      "description": "Automatically fetches and applies community-sourced optimal settings for your installed Steam games.",
-      "repo": "jacobdonahoe/decky-game-optimizer",
-      "category": "Performance",
-      "detect": { "type": "decky-plugin", "names": ["Game Optimizer"] },
-      "asset": { "include": [".zip"], "exclude": ["source"] }
-    },
-    {
       "id": "decky-cloud-saves",
       "name": "Deck Cloud Saves",
       "description": "Sync save files for non-Steam games to your Google Drive, with Steam Cloud style conflict resolution and a Windows companion app.",

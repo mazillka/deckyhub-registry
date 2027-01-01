@@ -602,7 +602,6 @@ python scripts/build_decky_store.py releases.json out/store
 | Nothing Ear | Performance | [Josemolivaresc/decky-nothing-ear](https://github.com/Josemolivaresc/decky-nothing-ear) |
 | Tower Control | Utilities | [matteocrippa/decky-tower-control](https://github.com/matteocrippa/decky-tower-control) |
 | Roku Remote | Utilities | [UnforgettableJuan/Decky-Roku-Remote](https://github.com/UnforgettableJuan/Decky-Roku-Remote) |
-| Game Optimizer | Performance | [jacobdonahoe/decky-game-optimizer](https://github.com/jacobdonahoe/decky-game-optimizer) |
 | Deck Cloud Saves | Game Libraries | [danielcamilo1/decky-cloud-saves](https://github.com/danielcamilo1/decky-cloud-saves) |
 | NAS Mount | Game Libraries | [joshmans/decky-nas-mount](https://github.com/joshmans/decky-nas-mount) |
 | Reboot Menu | Utilities | [divanikus/decky-reboot-menu](https://github.com/divanikus/decky-reboot-menu) |
