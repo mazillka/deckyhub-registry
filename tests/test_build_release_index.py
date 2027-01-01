@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from build_release_index import KEEP, OLD_NOTES_LIMIT, trim_notes, ai_evidence, audit_index, build, fork_of, keep_old_warnings, keep_unread_stats, merge_ai_evidence, plugin_stats, contested_names, store_activity, store_authors, store_downloads, store_entry, store_versions  # noqa: E402
-from build_release_index import add_downloads_week, download_history
+from build_release_index import add_downloads_week, download_history, downloads_badge
 from build_release_index import declared_repositories, former_repos, listed_before
 from build_release_index import DEPRECATED, contested_names, deprecation, store_entry
 from validate import REGISTRY, load_registry_apps
@@ -384,6 +384,17 @@ class FormerRepos(unittest.TestCase):
         workflow = (REGISTRY.parents[1] / ".github/workflows/release-index.yml").read_text(encoding="utf-8")
         self.assertIn("--unshallow", workflow[:workflow.index("run: python3 scripts/build_release_index.py")])
 
+
+class DownloadsBadge(unittest.TestCase):
+    def test_sums_github_and_store(self):
+        stats = {
+            "a/a": {"downloads": 1_000_000, "store": {"downloads": 90, "activity": {"downloads": 400_000, "updates": 100_000}}},
+            "b/b": {"downloads": 20, "store": {"downloads": 500_000}},
+            "c/c": {},
+        }
+        self.assertEqual(downloads_badge(stats)["message"], "2.0M")
+        self.assertEqual(downloads_badge({"a/a": {"downloads": 1200}})["message"], "1.2K")
+        self.assertEqual(downloads_badge({})["message"], "0")
 
 if __name__ == "__main__":
     unittest.main()

@@ -518,6 +518,18 @@ def ai_evidence(entry: dict, repo: dict, known) -> list[str]:
     return inherited_ai(repo.get("ai"), source, parent.get("ai") if forked_from_it else source and known(source))
 
 
+def downloads_badge(stats: dict[str, dict]) -> dict:
+    """downloads.json, a shields.io endpoint badge: every listed plugin's GitHub downloads plus the Decky store's
+    downloads and updates (the store's download count alone when it gives no activity)."""
+    total = 0
+    for stat in stats.values():
+        store = stat.get("store") or {}
+        activity = store.get("activity")
+        total += stat.get("downloads", 0) + (activity["downloads"] + activity["updates"] if activity else store.get("downloads", 0))
+    message = f"{total / 1e6:.1f}M" if total >= 1_000_000 else f"{total / 1e3:.1f}K" if total >= 1_000 else str(total)
+    return {"schemaVersion": 1, "label": "plugin downloads", "message": message, "color": "1d75cc"}
+
+
 def main() -> int:
     apps = load_registry_apps(REGISTRY)
     entries = apps + EXTRA_ENTRIES
@@ -594,6 +606,7 @@ def main() -> int:
     (out / "releases.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "releases": index["releases"]}, separators=(",", ":")), encoding="utf-8")
     (out / "releases-lite.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "releases": without_notes(index["releases"])}, separators=(",", ":")), encoding="utf-8")
     (out / "stats.json").write_text(json.dumps({"generatedAt": index["generatedAt"], "plugins": index["stats"]}, separators=(",", ":")), encoding="utf-8")
+    (out / "downloads.json").write_text(json.dumps(downloads_badge(index["stats"])), encoding="utf-8")
     print(f"{len(index['releases'])} repos indexed, {sum(stat['downloads'] for stat in index['stats'].values())} downloads")
     return 0
 

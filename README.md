@@ -12,6 +12,7 @@ English · [Українська](README.uk.md)
 
 [![validate](https://github.com/mazillka/deckyhub-registry/actions/workflows/ci.yml/badge.svg)](https://github.com/mazillka/deckyhub-registry/actions/workflows/ci.yml)
 [![plugins in registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmazillka%2Fdeckyhub-registry%2Frefs%2Fheads%2Fmain%2Fregistry%2Fapps.json&query=%24.apps.length&label=plugins%20in%20registry&color=1d75cc)](registry/apps.json)
+[![plugin downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmazillka%2Fdeckyhub-registry%2Frelease-index%2Fdownloads.json)](DATA.md)
 [![registry release](https://img.shields.io/github/v/release/mazillka/deckyhub-registry?label=registry&color=1d75cc)](https://github.com/mazillka/deckyhub-registry/releases/latest)
 [![license](https://img.shields.io/badge/license-GPL--3.0--or--later-1d75cc)](LICENSE.md)
 <br>
@@ -146,6 +147,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Non-Steam Badges | Game Libraries | [sebet/decky-nonsteam-badges](https://github.com/sebet/decky-nonsteam-badges) |
 | Decky-Undervolt | Performance | [totallynotbakadestroyer/Decky-Undervolt](https://github.com/totallynotbakadestroyer/Decky-Undervolt) |
 | ProtonDB Badges | Game Libraries | [bschelst/protondb-decky](https://github.com/bschelst/protondb-decky) |
+| CSS Loader | Customization | [beallio/SDH-CssLoader](https://github.com/beallio/SDH-CssLoader) |
 | CSS Loader | Customization | [DeckThemes/SDH-CssLoader](https://github.com/DeckThemes/SDH-CssLoader) |
 | Deck as Controller | Controllers | [jmedina21/deck-as-controller](https://github.com/jmedina21/deck-as-controller) |
 | BGFX | Frame Generation | [andrewmd5/decky-bgfx](https://github.com/andrewmd5/decky-bgfx) |
@@ -1444,6 +1446,8 @@ python scripts/build_decky_store.py releases.json out/store
 | decky-chromium | Utilities | [binarygeek119/decky-chromium](https://github.com/binarygeek119/decky-chromium) |
 | Ally Crate | Performance | [IamATLS/ally-crate-decky](https://github.com/IamATLS/ally-crate-decky) |
 | Otterdated | Game Libraries | [akrueger90/otterdated-lutris-update-checker](https://github.com/akrueger90/otterdated-lutris-update-checker) |
+| DittoSR Manager | Frame Generation | [PeroTuncay/DeckyDittoSRManager](https://github.com/PeroTuncay/DeckyDittoSRManager) |
+| SteamVR Button | Utilities | [CiprianFlorin-Ifrim/decky-steamvr-button](https://github.com/CiprianFlorin-Ifrim/decky-steamvr-button) |
 
 ## Where the plugins come from
 

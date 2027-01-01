@@ -106,16 +106,24 @@
       "asset": { "include": [".zip"], "exclude": ["source"] }
     },
     {
+      "id": "css-loader-beallio",
+      "name": "CSS Loader",
+      "description": "Fork of CSS Loader with a native backend: applies custom themes and CSS to Steam, and adds themes from links, files and custom stores.",
+      "repo": "beallio/SDH-CssLoader",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["CSS Loader"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
       "id": "css-loader",
       "name": "CSS Loader",
       "description": "Applies custom themes and CSS to the Steam interface.",
       "repo": "DeckThemes/SDH-CssLoader",
       "category": "Customization",
-      "detect": { "type": "decky-plugin", "names": ["CSS Loader"] },
+      "detect": { "type": "decky-plugin", "names": ["CSS Loader (Decky store)"] },
       "asset": { "include": [".zip"], "exclude": ["source"] },
       "knownIssues": [{ "title": "Installed plugin identity could not be verified: the 2.1.2 release ZIP declares the upstream repository instead of the DeckThemes repository.", "url": "https://github.com/DeckThemes/SDH-CssLoader/issues/133" }],
-      "store": true,
-      "githubUpdates": true
+      "store": true
     },
     {
       "id": "deck-as-controller",
@@ -11965,6 +11973,24 @@
       "repo": "akrueger90/otterdated-lutris-update-checker",
       "category": "Game Libraries",
       "detect": { "type": "decky-plugin", "names": ["Otterdated"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "deckydittosrmanager",
+      "name": "DittoSR Manager",
+      "description": "Install DittoSR, a light upscaler built from Snapdragon GSR 2, into Steam games in place of FSR 3.1 or XeSS, or into their OptiScaler.",
+      "repo": "PeroTuncay/DeckyDittoSRManager",
+      "category": "Frame Generation",
+      "detect": { "type": "decky-plugin", "names": ["DittoSR Manager"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-steamvr-button",
+      "name": "SteamVR Button",
+      "description": "Shows Decky's button in Steam's VR bar without a lock screen.",
+      "repo": "CiprianFlorin-Ifrim/decky-steamvr-button",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["SteamVR Button"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
