@@ -11992,6 +11992,33 @@
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SteamVR Button"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "sff-dd-decky",
+      "name": "SFF Deck",
+      "description": "DroidDeck 上的 Decky 插件形态 游戏获取与库管理工具",
+      "repo": "harveyhu2012/sff-dd-decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["SFF Deck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-voice-typing",
+      "name": "Voice Typing",
+      "description": "Adds a microphone key to the Steam keyboard. Speech is turned into text on your Deck and never leaves it.",
+      "repo": "niccoreyes/decky-voice-typing",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Voice Typing"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-beeper",
+      "name": "Beeper",
+      "description": "Read and answer your Beeper chats from the Quick Access Menu. Beeper runs only while you use it.",
+      "repo": "niccoreyes/decky-beeper",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Beeper"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
