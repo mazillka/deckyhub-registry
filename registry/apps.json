@@ -12046,6 +12046,24 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Smooth Covers"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "vitrine",
+      "name": "Scarlett Shell",
+      "description": "Scarlett-style Home screen and menus for Game Mode. Unofficial.",
+      "repo": "liv97-tech/Vitrine",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Scarlett Shell"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-autoflatpaks-rust",
+      "name": "AutoFlatpaks (Rust)",
+      "description": "Manage Flatpak apps and automatic updates from Steam Settings. Uninstall the original AutoFlatpaks first.",
+      "repo": "beallio/decky-autoflatpaks-rust",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["AutoFlatpaks (Rust)"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
