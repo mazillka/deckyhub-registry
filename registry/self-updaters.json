@@ -29,8 +29,8 @@
    "method": "decky",
    "evidence": [
     "src/pluginUpdate.ts:4: const RELEASES = \"https://api.github.com/repos/armcade-dev/armcade-decky/releases/latest\";",
-    "src/updates.ts:70: export async function installPluginUpdate(update: PluginUpdate) {",
-    "src/updates.ts:72: await decky().call!(\"utilities/install_plugin\", update.url, \"Armcade\", update.version, update.sha256, 2);"
+    "src/UpdateRow.tsx:13: import { installPluginUpdate, updateEmulator } from \"./updates\";",
+    "src/updates.ts:88: await decky().call!(\"utilities/install_plugin\", update.url, \"Armcade\", update.version, update.sha256, 2);"
    ]
   },
   "avivkilloz/deckyfin": {
@@ -211,9 +211,9 @@
    "method": "own",
    "evidence": [
     "get-egpu-buddy.sh:18: TAG=$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p' | head -1)",
-    "decky-plugin/egpu-buddy/main.py:1273: def _update_plugin_files(version):",
+    "decky-plugin/egpu-buddy/main.py:1278: def _update_plugin_files(version):",
     "calls: _update_plugin_files",
-    "decky-plugin/egpu-buddy/main.py:1281: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
+    "decky-plugin/egpu-buddy/main.py:1286: tmp = f\"/tmp/egpu-buddy-plugin-{version}\"; shutil.rmtree(tmp, ignore_errors=True); zipfile.ZipFile(dst).extractall(tmp)"
    ]
   },
   "deviloufr-ai/rog-ally-decky": {
@@ -261,17 +261,17 @@
    "method": "own",
    "evidence": [
     "main.py:102: RELEASE_API = f\"https://api.github.com/repos/{UPDATE_REPO}/releases/latest\"",
-    "main.py:1693: async def self_update(self):",
+    "main.py:1699: async def self_update(self):",
     "calls: self_update -> _extract_tarball",
-    "main.py:1086: t.extractall(dest, filter=\"data\")"
+    "main.py:1092: t.extractall(dest, filter=\"data\")"
    ]
   },
   "evoluketion/decky-compat-loader": {
    "method": "decky",
    "evidence": [
     "py_modules/decky_compat/apps.py:89: return (f\"https://api.github.com/repos/{path}/releases?per_page={per_page}\",",
-    "src/backend.ts:237: export const checkSelfUpdate = () => call<[], SelfState>(\"check_self_update\");",
-    "src/backend.ts:254: \"utilities/install_plugin\","
+    "src/backend.ts:242: export const checkSelfUpdate = () => call<[], SelfState>(\"check_self_update\");",
+    "src/backend.ts:259: \"utilities/install_plugin\","
    ]
   },
   "farfaboulette7/nier-ui": {
@@ -488,6 +488,15 @@
     "src/updateCheck.ts:13: \"https://api.github.com/repos/indyjamesb/decky-plex-audiobooks/releases/latest\";",
     "src/App.tsx:65: installUpdate,",
     "src/updateCheck.ts:149: \"utilities/install_plugin\","
+   ]
+  },
+  "innovision-games/legion-center": {
+   "method": "own",
+   "evidence": [
+    "install.sh:33: curl -L $(curl -s https://api.github.com/repos/InnoVision-Games/legion-center/releases/latest | grep \"browser_download_url\" | cut",
+    "main.py:465: async def ota_update(self):",
+    "calls: ota_update -> ota_update",
+    "py_modules/plugin_update.py:35: cmd = f'echo {decky.DECKY_USER_HOME}/homebrew/plugins/LegionCenter/ota_update.sh | HOME=\"{decky.DECKY_USER_HOME}\" sh'"
    ]
   },
   "ivshalenko/codex-steamdeck": {
@@ -989,9 +998,9 @@
    "method": "own",
    "evidence": [
     "main.py:197: N_RELEASES_API = \"https://api.github.com/repos/zgauthier2000/fsr4-shader-performance-overrides/releases?per_page=30\"",
-    "main.py:5244: def _apply_plugin_update(self, latest: dict) -> list[str]:",
+    "main.py:5432: def _apply_plugin_update(self, latest: dict) -> list[str]:",
     "calls: _apply_plugin_update",
-    "main.py:5244: def _apply_plugin_update(self, latest: dict) -> list[str]:"
+    "main.py:5432: def _apply_plugin_update(self, latest: dict) -> list[str]:"
    ]
   },
   "sauliiin/jedi-reframeshade4all-armada": {
@@ -1191,14 +1200,6 @@
     "py_modules/discdeck/redumper_bundle.py:26: LATEST_URL = \"https://api.github.com/repos/superg/redumper/releases/latest\"",
     "src/index.tsx:6: requestDevelopmentInstall } from \"./api/installUpdate\";",
     "src/api/installUpdate.ts:18: await call(\"utilities/install_plugin\", offer.artifactUrl, \"DiscDeck\", offer.version, offer.zipSha256, 2);"
-   ]
-  },
-  "zaskadev/steampip": {
-   "method": "decky",
-   "evidence": [
-    "backend/tools.py:53: ted = f\"https://github.com/{repository}/releases/download/{tag}/{asset}\"",
-    "src/settings/updates.ts:33: export async function installUpdate(release: Release): Promise<void> {",
-    "src/settings/updates.ts:36: await backend.callable(\"utilities/install_plugin\")(release.artifact, PLUGIN_NAME, release.version, release.hash, 2);"
    ]
   }
  }
