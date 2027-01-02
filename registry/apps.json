@@ -12046,6 +12046,42 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Smooth Covers"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-add-dict",
+      "name": "Decky Add-Dict",
+      "description": "Adds an inline microphone key to the Steam on-screen keyboard for fast, offline local speech-to-text dictation on SteamOS and Bazzite.",
+      "repo": "gtoast/decky-add-dict",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Add-Dict"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "vitrine",
+      "name": "Vitrine",
+      "description": "A different Home, menus and Quick Access for Game Mode, coloured by the selected game. Unofficial.",
+      "repo": "liv97-tech/Vitrine",
+      "category": "Customization",
+      "detect": { "type": "decky-plugin", "names": ["Scarlett Shell"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-autoflatpaks-rust",
+      "name": "AutoFlatpaks (Rust)",
+      "description": "Manage Flatpak apps and automatic updates from Steam Settings. Uninstall the original AutoFlatpaks first.",
+      "repo": "beallio/decky-autoflatpaks-rust",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["AutoFlatpaks (Rust)"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-audio-recovery",
+      "name": "DeckyAudioRecovery",
+      "description": "Detects and restores silent game audio after the Steam Deck wakes from sleep.",
+      "repo": "Wang-Yibin/DeckyAudioRecovery",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["DeckyAudioRecovery"] },
+      "asset": { "include": ["DeckyAudioRecovery.zip"], "exclude": ["source"] }
     }
   ]
 }
