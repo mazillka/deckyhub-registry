@@ -1454,6 +1454,7 @@ python scripts/build_decky_store.py releases.json out/store
 | Legion Center | Performance | [InnoVision-Games/legion-center](https://github.com/InnoVision-Games/legion-center) |
 | External Display Tuner | Utilities | [MvdCoer/external-display-tuner](https://github.com/MvdCoer/external-display-tuner) |
 | Smooth Covers | Performance | [Lucdis/decky-smooth-covers](https://github.com/Lucdis/decky-smooth-covers) |
+| Decky Add-Dict | Utilities | [gtoast/decky-add-dict](https://github.com/gtoast/decky-add-dict) |
 
 ## Where the plugins come from
 

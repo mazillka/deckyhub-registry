@@ -12046,6 +12046,15 @@
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["Smooth Covers"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-add-dict",
+      "name": "Decky Add-Dict",
+      "description": "Adds an inline microphone key to the Steam on-screen keyboard for fast, offline local speech-to-text dictation on SteamOS and Bazzite.",
+      "repo": "gtoast/decky-add-dict",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Decky Add-Dict"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
 }
