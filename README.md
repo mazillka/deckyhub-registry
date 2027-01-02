@@ -1448,6 +1448,12 @@ python scripts/build_decky_store.py releases.json out/store
 | Otterdated | Game Libraries | [akrueger90/otterdated-lutris-update-checker](https://github.com/akrueger90/otterdated-lutris-update-checker) |
 | DittoSR Manager | Frame Generation | [PeroTuncay/DeckyDittoSRManager](https://github.com/PeroTuncay/DeckyDittoSRManager) |
 | SteamVR Button | Utilities | [CiprianFlorin-Ifrim/decky-steamvr-button](https://github.com/CiprianFlorin-Ifrim/decky-steamvr-button) |
+| SFF Deck | Utilities | [harveyhu2012/sff-dd-decky](https://github.com/harveyhu2012/sff-dd-decky) |
+| Voice Typing | Utilities | [niccoreyes/decky-voice-typing](https://github.com/niccoreyes/decky-voice-typing) |
+| Beeper | Utilities | [niccoreyes/decky-beeper](https://github.com/niccoreyes/decky-beeper) |
+| Legion Center | Performance | [InnoVision-Games/legion-center](https://github.com/InnoVision-Games/legion-center) |
+| External Display Tuner | Utilities | [MvdCoer/external-display-tuner](https://github.com/MvdCoer/external-display-tuner) |
+| Smooth Covers | Performance | [Lucdis/decky-smooth-covers](https://github.com/Lucdis/decky-smooth-covers) |
 
 ## Where the plugins come from
 
