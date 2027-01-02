@@ -10610,7 +10610,7 @@
     {
       "id": "x20-control-center",
       "name": "X20 Control Center",
-      "description": "Charge limit (80% or full), Travel Mode, per-game TDP and the stick-ring and Xbox button lights for the ROG Xbox Ally X20",
+      "description": "Per-game TDP, charge limit, Travel Mode, lights, fans, controller, vibration, speaker sound and WireGuard VPN for the ROG Xbox Ally X20",
       "repo": "kdryja/x20-control-center",
       "category": "Performance",
       "detect": { "type": "decky-plugin", "names": ["X20 Control Center"] },
@@ -11991,6 +11991,60 @@
       "repo": "CiprianFlorin-Ifrim/decky-steamvr-button",
       "category": "Utilities",
       "detect": { "type": "decky-plugin", "names": ["SteamVR Button"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "sff-dd-decky",
+      "name": "SFF Deck",
+      "description": "DroidDeck 上的 Decky 插件形态 游戏获取与库管理工具",
+      "repo": "harveyhu2012/sff-dd-decky",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["SFF Deck"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-voice-typing",
+      "name": "Voice Typing",
+      "description": "Adds a microphone key to the Steam keyboard. Speech is turned into text on your Deck and never leaves it.",
+      "repo": "niccoreyes/decky-voice-typing",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Voice Typing"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "decky-beeper",
+      "name": "Beeper",
+      "description": "Read and answer your Beeper chats from the Quick Access Menu. Beeper runs only while you use it.",
+      "repo": "niccoreyes/decky-beeper",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["Beeper"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "legion-center",
+      "name": "Legion Center",
+      "description": "Legion Go remapping, monitored and portable fan profiles, power LED, and battery protection",
+      "repo": "InnoVision-Games/legion-center",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Legion Center"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "external-display-tuner",
+      "name": "External Display Tuner",
+      "description": "Fix a picture that is too dark on a TV or monitor, without touching the Steam Deck's own screen.",
+      "repo": "MvdCoer/external-display-tuner",
+      "category": "Utilities",
+      "detect": { "type": "decky-plugin", "names": ["External Display Tuner"] },
+      "asset": { "include": [".zip"], "exclude": ["source"] }
+    },
+    {
+      "id": "smooth-covers",
+      "name": "Smooth Covers",
+      "description": "Plays lightweight copies of animated covers and backgrounds, by default only for the focused game, to stop the library stuttering.",
+      "repo": "Lucdis/decky-smooth-covers",
+      "category": "Performance",
+      "detect": { "type": "decky-plugin", "names": ["Smooth Covers"] },
       "asset": { "include": [".zip"], "exclude": ["source"] }
     }
   ]
